@@ -1,5 +1,6 @@
 ﻿#pragma once
 
+#include "Services/SourceRanking.h"
 #include "ViewModels/QualityMedalPolicy.h"
 
 #include <cstddef>
@@ -73,7 +74,10 @@ namespace HaloDesktop::Sources
         StartSpeed Speed{ StartSpeed::NeedsDownload };
         // Zero when unknown.
         std::uint64_t SizeBytes{};
+        // Place in the best-first order across the whole resolve; 0 is the pick.
         std::int32_t Rank{};
+        // How the source sits on this device's line and screen.
+        Services::SourceFit Fit{ Services::SourceFit::Fits };
         // Megabits per second the file needs; zero when size or runtime is unknown.
         double NeededMbps{};
     };
@@ -125,7 +129,9 @@ namespace HaloDesktop::Sources
     [[nodiscard]] winrt::hstring LanguageName(winrt::hstring const& code);
     // The phone's medal for a source: plate, tag and metal from its quality and range.
     [[nodiscard]] ViewModels::Medal MedalOf(SourceEntry const& entry);
-    [[nodiscard]] winrt::hstring BitrateWarning(SourceEntry const& entry, double lineMbps);
+    // Said only of a source that needs more than the line's safe share. A picture
+    // larger than the screen is ranked lower but not warned about: it plays fine.
+    [[nodiscard]] winrt::hstring BitrateWarning(SourceEntry const& entry);
     // The one mono line a card prints beside its medal: codec, sound and size,
     // each left out when the release did not name it, upper case.
     [[nodiscard]] winrt::hstring MetaLine(SourceEntry const& entry);

@@ -384,19 +384,6 @@ namespace HaloDesktop::Services
         return result;
     }
 
-    int CompareStreams(ParsedStreamInfo const& left, ParsedStreamInfo const& right) noexcept
-    {
-        auto const leftCached = left.Cached == true ? 0 : 1;
-        auto const rightCached = right.Cached == true ? 0 : 1;
-        if (leftCached != rightCached) return leftCached - rightCached;
-        auto const quality = QualityRank(left.Quality) - QualityRank(right.Quality);
-        if (quality != 0) return quality;
-        auto const leftSize = left.SizeBytes.value_or(0);
-        auto const rightSize = right.SizeBytes.value_or(0);
-        if (leftSize == rightSize) return 0;
-        return leftSize > rightSize ? -1 : 1;
-    }
-
     winrt::hstring FormatStreamSize(std::optional<std::uint64_t> bytes)
     {
         if (!bytes) return L"UNKNOWN";

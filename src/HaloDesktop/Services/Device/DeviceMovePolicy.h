@@ -115,7 +115,10 @@ namespace HaloDesktop::Services::Device
             winrt::hstring catalogId,
             std::vector<std::pair<winrt::hstring, winrt::hstring>> extras = {}) override;
         [[nodiscard]] concurrency::task<Api::Dto::MetaDetail> GetMetaAsync(winrt::hstring type, winrt::hstring metaId) override;
-        [[nodiscard]] concurrency::task<Api::Dto::StreamsPayload> GetStreamsAsync(winrt::hstring type, winrt::hstring videoId) override;
+        [[nodiscard]] concurrency::task<Api::Dto::StreamsPayload> GetStreamsAsync(
+            winrt::hstring type,
+            winrt::hstring videoId,
+            Services::StreamRankingInput ranking) override;
         [[nodiscard]] concurrency::task<Api::Dto::NextEpisodePayload> GetNextEpisodeAsync(
             winrt::hstring type,
             winrt::hstring metaId,

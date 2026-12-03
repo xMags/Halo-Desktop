@@ -205,6 +205,7 @@
     <ClInclude Include="Playback\MpvScrubPreviewSource.h" />
     <ClInclude Include="Playback\NullScrubPreviewSource.h" />
     <ClInclude Include="Playback\ScrubPreviewPolicy.h" />
+    <ClInclude Include="Playback\PlaybackLineSampler.h" />
     <ClInclude Include="Playback\PlaybackPolicy.h" />
     <ClInclude Include="Playback\MpvClient.h" />
     <ClInclude Include="Playback\MpvCommand.h" />
@@ -257,6 +258,7 @@
     <ClInclude Include="Services\SettingsSyncService.h" />
     <ClInclude Include="Services\SettingsSyncPolicy.h" />
     <ClInclude Include="Services\SourceService.h" />
+    <ClInclude Include="Services\SourceRanking.h" />
     <ClInclude Include="Services\StreamInfo.h" />
     <ClInclude Include="Services\TitleActions.h" />
     <ClInclude Include="Services\WatchStateService.h" />
@@ -274,6 +276,7 @@
     <ClInclude Include="Shell\TitleBar.xaml.h">
       <DependentUpon>TitleBar.xaml</DependentUpon>
     </ClInclude>
+    <ClInclude Include="Shell\ScreenSize.h" />
     <ClInclude Include="Shell\WindowSizing.h" />
     <ClInclude Include="Shell\WindowPresentationPolicy.h" />
     <ClInclude Include="Shell\LayoutMetricsService.h" />
@@ -570,6 +573,7 @@
     </ClCompile>
     <ClCompile Include="Playback\PlaybackSessionController.cpp" />
     <ClCompile Include="Playback\PlaybackSourceResolver.cpp" />
+    <ClCompile Include="Playback\PlaybackLineSampler.cpp" />
     <ClCompile Include="Playback\PlaybackPolicy.cpp">
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
     </ClCompile>
@@ -634,6 +638,7 @@
     <ClCompile Include="Services\SettingsSyncService.cpp" />
     <ClCompile Include="Services\SettingsSyncPolicy.cpp" />
     <ClCompile Include="Services\SourceService.cpp" />
+    <ClCompile Include="Services\SourceRanking.cpp" />
     <ClCompile Include="Services\StreamInfo.cpp" />
     <ClCompile Include="Services\TitleActions.cpp" />
     <ClCompile Include="Services\WatchStateService.cpp" />
@@ -651,6 +656,7 @@
     <ClCompile Include="Shell\TitleBar.xaml.cpp">
       <DependentUpon>TitleBar.xaml</DependentUpon>
     </ClCompile>
+    <ClCompile Include="Shell\ScreenSize.cpp" />
     <ClCompile Include="Shell\WindowSizing.cpp" />
     <ClCompile Include="Shell\WindowPresentationPolicy.cpp">
       <PrecompiledHeader>NotUsing</PrecompiledHeader>

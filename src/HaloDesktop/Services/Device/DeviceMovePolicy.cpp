@@ -178,10 +178,13 @@ namespace HaloDesktop::Services::Device
         return m_inner->GetMetaAsync(std::move(type), std::move(metaId));
     }
 
-    concurrency::task<Api::Dto::StreamsPayload> OwnerCheckedBackend::GetStreamsAsync(winrt::hstring type, winrt::hstring videoId)
+    concurrency::task<Api::Dto::StreamsPayload> OwnerCheckedBackend::GetStreamsAsync(
+        winrt::hstring type,
+        winrt::hstring videoId,
+        Services::StreamRankingInput ranking)
     {
         RequireOwner();
-        return m_inner->GetStreamsAsync(std::move(type), std::move(videoId));
+        return m_inner->GetStreamsAsync(std::move(type), std::move(videoId), ranking);
     }
 
     concurrency::task<Api::Dto::NextEpisodePayload> OwnerCheckedBackend::GetNextEpisodeAsync(

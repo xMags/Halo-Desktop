@@ -34,6 +34,8 @@
 #include "Services/SearchInputPolicy.h"
 #include "Services/SettingsSyncService.h"
 #include "Services/WatchStateService.h"
+#include "Shell/ScreenSize.h"
+#include "Shell/WindowPresentationService.h"
 #include "ViewModels/ObservableHelper.h"
 #include "ViewModels/QualityMedalPolicy.h"
 #include "ViewModels/QualityMedalProjection.h"
@@ -325,6 +327,7 @@ namespace winrt::HaloDesktop::implementation
           m_settings(services.SettingsSync),
           m_downloads(services.Downloads),
           m_devicePreferences(services.DevicePreferences),
+          m_windowPresentation(services.WindowPresentation),
           m_watch(services.WatchState),
           m_magnets(services.Magnets),
           m_items(winrt::single_threaded_observable_vector<winrt::Windows::Foundation::IInspectable>()),
@@ -866,8 +869,10 @@ namespace winrt::HaloDesktop::implementation
         RaiseOffline();
         RaiseMagnet();
 
+        // A new request asks the backend to rank for this device and title.
+        ReadDevice();
         bool failed{};
-        try { co_await m_sources->LoadAsync(m_parameters, reuse); }
+        try { co_await m_sources->LoadAsync(m_parameters, reuse, RankingInput()); }
         catch (...) { failed = true; }
         try { co_await m_settings->LoadAsync(); }
         catch (...) {}
@@ -888,6 +893,21 @@ namespace winrt::HaloDesktop::implementation
     // names were parsed off the UI thread when the answer arrived.
     void SourcesViewModel::AdoptResolve()
     {
+        // Read again: the line or the window's screen may have changed while the
+        // addons answered, and the answer's ranks are used only if they still fit.
+        ReadDevice();
+
+        // A failed resolve shows none of the addons' answer, the service's last
+        // one included: it may belong to another title.
+        auto const parsed = m_sources->Current();
+        m_resolve = m_error || !parsed
+            ? Sources::Resolve{ .Summary = Sources::BuildResolveSummary(0, 0, 0) }
+            : Sources::ResolveSources(*parsed, RankingInput());
+        m_counts = Sources::CountFilters(m_resolve.Pool);
+    }
+
+    void SourcesViewModel::ReadDevice()
+    {
         m_device = {};
         m_device.LineMbps = m_devicePreferences->MeasuredLineMbps();
         if (m_parameters)
@@ -907,14 +927,22 @@ namespace winrt::HaloDesktop::implementation
                 }
             }
         }
+        m_screenHeight = 0.0;
+        if (m_windowPresentation)
+        {
+            // Unattached during teardown; the screen is then unknown, which caps nothing.
+            try { m_screenHeight = ::HaloDesktop::Shell::ScreenShortSidePixels(m_windowPresentation->WindowHandle()); }
+            catch (...) { m_screenHeight = 0.0; }
+        }
+    }
 
-        // A failed resolve shows none of the addons' answer, the service's last
-        // one included: it may belong to another title.
-        auto const parsed = m_sources->Current();
-        m_resolve = m_error || !parsed
-            ? Sources::Resolve{ .Summary = Sources::BuildResolveSummary(0, 0, 0) }
-            : Sources::ResolveSources(*parsed, m_device.DurationSeconds);
-        m_counts = Sources::CountFilters(m_resolve.Pool);
+    ::HaloDesktop::Services::StreamRankingInput SourcesViewModel::RankingInput() const noexcept
+    {
+        return ::HaloDesktop::Services::NormalizeRankingInput({
+            .LineMbps = m_device.LineMbps,
+            .ScreenHeight = m_screenHeight,
+            .RuntimeSeconds = m_device.DurationSeconds,
+        });
     }
 
     void SourcesViewModel::ReadDownloads()

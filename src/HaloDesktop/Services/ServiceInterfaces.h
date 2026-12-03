@@ -5,6 +5,7 @@
 #include "Services/Auth/SignInFailurePolicy.h"
 #include "Services/CatalogPagingPolicy.h"
 #include "Services/Downloads/DownloadTypes.h"
+#include "Services/SourceRanking.h"
 
 #include <chrono>
 #include <cstdint>
@@ -155,6 +156,9 @@ namespace HaloDesktop::Services
     {
         ::HaloDesktop::Api::Dto::StreamsPayload Payload;
         double ElapsedSeconds{};
+        // The normalized ranking input the request asked the backend to rank
+        // for, so a reader ranking for something else knows to rank itself.
+        StreamRankingInput RankedFor;
     };
 
     // Whether a resolve may adopt the answer a recent request for the same video
@@ -275,9 +279,12 @@ namespace HaloDesktop::Services
         // waiting, rather than asking the addons a second time. Release names are
         // parsed off the UI thread. A failed resolve still completes the clear: the
         // previous title's answer is dropped before the failure is rethrown.
+        // `ranking` is what a new request asks the backend to rank for; an adopted
+        // request keeps what it was asked with (ParsedResolve::RankedFor says).
         [[nodiscard]] virtual concurrency::task<void> LoadAsync(
             winrt::HaloDesktop::SourcesNavParams const& parameters,
-            StreamReuse reuse) = 0;
+            StreamReuse reuse,
+            StreamRankingInput ranking) = 0;
         // The streams for one video, shared with the sheet: one request answers
         // both. UI thread in and out. Throws when the request fails.
         [[nodiscard]] virtual concurrency::task<StreamFetch> RequestStreamsAsync(

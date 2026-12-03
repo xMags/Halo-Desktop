@@ -13,6 +13,7 @@
 #include "Services/MagnetService.h"
 #include "Services/MagnetSourcePolicy.h"
 #include "Services/ServiceInterfaces.h"
+#include "Services/SourceRanking.h"
 #include "ViewModels/SourcePresentation.h"
 #include "ViewModels/SourcesModel.h"
 
@@ -355,6 +356,10 @@ namespace winrt::HaloDesktop::implementation
         // The first resolve adopts the title page's request for the same video; Retry asks again.
         [[nodiscard]] winrt::Windows::Foundation::IAsyncAction LoadAsync(::HaloDesktop::Services::StreamReuse reuse);
         void AdoptResolve();
+        // This device's line and screen and the title's runtime, as the sheet
+        // ranks for them.
+        void ReadDevice();
+        [[nodiscard]] ::HaloDesktop::Services::StreamRankingInput RankingInput() const noexcept;
         void ReadDownloads();
         void Rebuild();
         void RebuildFooter();
@@ -389,6 +394,8 @@ namespace winrt::HaloDesktop::implementation
         std::shared_ptr<::HaloDesktop::Services::SettingsSyncService> m_settings;
         std::shared_ptr<::HaloDesktop::Services::IDownloadService> m_downloads;
         std::shared_ptr<::HaloDesktop::Services::DevicePreferencesStore> m_devicePreferences;
+        // Only asked which screen the window is on; may be null.
+        std::shared_ptr<::HaloDesktop::Shell::WindowPresentationService> m_windowPresentation;
         std::shared_ptr<::HaloDesktop::Services::WatchStateService> m_watch;
         std::shared_ptr<::HaloDesktop::Services::MagnetService> m_magnets;
         std::optional<::HaloDesktop::Api::Dto::MagnetFile> m_magnetFile;
@@ -404,6 +411,8 @@ namespace winrt::HaloDesktop::implementation
         // listing built over it rather than a fresh derivation.
         ::HaloDesktop::Sources::Resolve m_resolve;
         ::HaloDesktop::Sources::DeviceContext m_device;
+        // Physical pixels of the window's screen's shorter side; 0 when unknown.
+        double m_screenHeight{};
         ::HaloDesktop::Sources::Listing m_listing;
         ::HaloDesktop::Sources::FilterCounts m_counts;
         // This video's downloads as last read: the finished one (the saved copy

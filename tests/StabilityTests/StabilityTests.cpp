@@ -28,6 +28,7 @@
 #include "MagnetTests.h"
 #include "HistoryRowsTests.h"
 #include "DetailPageTests.h"
+#include "SourceRankingTests.h"
 #include "SourcesSheetTests.h"
 #include "WatchOutboxTests.h"
 #include "CallQueueTests.h"
@@ -1610,6 +1611,7 @@ int main()
         TestHistoryRemoval();
         RunHistoryRowsTests();
         RunDetailPageTests();
+        RunSourceRankingTests();
         RunSourcesSheetTests();
         RunWatchOutboxTests();
         RunCallQueueTests();

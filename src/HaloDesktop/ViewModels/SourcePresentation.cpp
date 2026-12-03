@@ -211,11 +211,9 @@ namespace HaloDesktop::Sources
         return ViewModels::MedalFor(View(entry.Quality), View(entry.Range));
     }
 
-    winrt::hstring BitrateWarning(SourceEntry const& entry, double lineMbps)
+    winrt::hstring BitrateWarning(SourceEntry const& entry)
     {
-        if (entry.NeededMbps <= 0.0 || lineMbps <= 0.0) return {};
-        if (entry.NeededMbps <= lineMbps) return {};
-        return L"Needs " + Whole(entry.NeededMbps) + L" Mbps, more than your line";
+        return entry.Fit == Services::SourceFit::OverBudget ? winrt::hstring{ L"May buffer on this connection" } : winrt::hstring{};
     }
 
     winrt::hstring MetaLine(SourceEntry const& entry)

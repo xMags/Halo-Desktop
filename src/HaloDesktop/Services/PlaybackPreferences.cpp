@@ -56,4 +56,10 @@ namespace HaloDesktop::Services
     {
         m_store->FillPicture(value);
     }
+
+    void PlaybackPreferences::RecordLineSession(double peakMbps, bool stalled) noexcept
+    {
+        try { m_store->FoldPlaybackLineMbps(peakMbps, stalled); }
+        catch (...) {}
+    }
 }

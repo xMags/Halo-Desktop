@@ -130,7 +130,7 @@ namespace
         }
 
         concurrency::task<Dto::MetaDetail> GetMetaAsync(winrt::hstring, winrt::hstring) override { Unexpected(); }
-        concurrency::task<Dto::StreamsPayload> GetStreamsAsync(winrt::hstring, winrt::hstring) override { Unexpected(); }
+        concurrency::task<Dto::StreamsPayload> GetStreamsAsync(winrt::hstring, winrt::hstring, HaloDesktop::Services::StreamRankingInput) override { Unexpected(); }
         concurrency::task<Dto::NextEpisodePayload> GetNextEpisodeAsync(
             winrt::hstring, winrt::hstring, winrt::hstring, winrt::hstring, winrt::hstring) override
         {
@@ -196,7 +196,7 @@ namespace
             Unexpected();
         }
         concurrency::task<Dto::MetaDetail> GetMetaAsync(winrt::hstring, winrt::hstring) override { Unexpected(); }
-        concurrency::task<Dto::StreamsPayload> GetStreamsAsync(winrt::hstring, winrt::hstring) override { Unexpected(); }
+        concurrency::task<Dto::StreamsPayload> GetStreamsAsync(winrt::hstring, winrt::hstring, HaloDesktop::Services::StreamRankingInput) override { Unexpected(); }
         concurrency::task<Dto::NextEpisodePayload> GetNextEpisodeAsync(
             winrt::hstring, winrt::hstring, winrt::hstring, winrt::hstring, winrt::hstring) override
         {

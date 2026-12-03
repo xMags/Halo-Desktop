@@ -361,7 +361,21 @@ namespace HaloDesktop::Api
         for(auto const&r:rows){winrt::Windows::Data::Json::JsonObject o;o.Insert(L"id",winrt::Windows::Data::Json::JsonValue::CreateStringValue(r.Id));o.Insert(L"type",winrt::Windows::Data::Json::JsonValue::CreateStringValue(r.Type));o.Insert(L"name",winrt::Windows::Data::Json::JsonValue::CreateStringValue(r.Name));if(r.Poster)o.Insert(L"poster",winrt::Windows::Data::Json::JsonValue::CreateStringValue(*r.Poster));o.Insert(L"addedAt",winrt::Windows::Data::Json::JsonValue::CreateNumberValue(static_cast<double>(r.AddedAt)));if(r.RemovedAt)o.Insert(L"removedAt",winrt::Windows::Data::Json::JsonValue::CreateNumberValue(static_cast<double>(*r.RemovedAt)));o.Insert(L"updatedAt",winrt::Windows::Data::Json::JsonValue::CreateNumberValue(static_cast<double>(r.UpdatedAt)));body.Append(o);}
         auto const response=co_await SendAuthenticatedJsonAsync(winrt::Windows::Web::Http::HttpMethod::Put(),L"/library",body.Stringify());co_return Mappers::ParseLibrary(response);
     }
-    concurrency::task<Dto::StreamsPayload> ApiClient::GetStreamsAsync(winrt::hstring type,winrt::hstring videoId){auto path=winrt::hstring{L"/streams?type="}+EncodeUriComponent(type)+L"&videoId="+EncodeUriComponent(videoId);auto response=co_await SendAuthenticatedJsonAsync(winrt::Windows::Web::Http::HttpMethod::Get(),path.c_str());co_return Mappers::ParseStreams(response);}
+    concurrency::task<Dto::StreamsPayload> ApiClient::GetStreamsAsync(
+        winrt::hstring type,
+        winrt::hstring videoId,
+        ::HaloDesktop::Services::StreamRankingInput ranking)
+    {
+        auto path = winrt::hstring{ L"/streams?type=" } + EncodeUriComponent(type) + L"&videoId=" + EncodeUriComponent(videoId);
+        // Unknown values are left out: the server reads a missing one as unknown,
+        // and an older server ignores all three and sends no ranks.
+        auto const device = ::HaloDesktop::Services::NormalizeRankingInput(ranking);
+        if (device.LineMbps > 0.0) path = path + L"&lineMbps=" + ::HaloDesktop::Services::FormatRankingNumber(device.LineMbps);
+        if (device.ScreenHeight > 0.0) path = path + L"&screenHeight=" + ::HaloDesktop::Services::FormatRankingNumber(device.ScreenHeight);
+        if (device.RuntimeSeconds > 0.0) path = path + L"&runtimeSeconds=" + ::HaloDesktop::Services::FormatRankingNumber(device.RuntimeSeconds);
+        auto response = co_await SendAuthenticatedJsonAsync(winrt::Windows::Web::Http::HttpMethod::Get(), path.c_str());
+        co_return Mappers::ParseStreams(response);
+    }
     concurrency::task<Dto::NextEpisodePayload> ApiClient::GetNextEpisodeAsync(winrt::hstring type,winrt::hstring metaId,winrt::hstring videoId,winrt::hstring addonId,winrt::hstring bingeGroup)
     {
         auto path=winrt::hstring{L"/next-episode?type="}+EncodeUriComponent(type)+L"&metaId="+EncodeUriComponent(metaId)+L"&videoId="+EncodeUriComponent(videoId);

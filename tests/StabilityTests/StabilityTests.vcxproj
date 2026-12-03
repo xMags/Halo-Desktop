@@ -238,6 +238,13 @@
     <ClCompile Include="..\..\src\HaloDesktop\Views\HeroLogoPolicy.cpp">
       <Link>HeroLogoPolicy.cpp</Link>
     </ClCompile>
+    <ClCompile Include="SourceRankingTests.cpp" />
+    <ClCompile Include="..\..\src\HaloDesktop\Services\SourceRanking.cpp">
+      <Link>SourceRanking.cpp</Link>
+    </ClCompile>
+    <ClCompile Include="..\..\src\HaloDesktop\Playback\PlaybackLineSampler.cpp">
+      <Link>PlaybackLineSampler.cpp</Link>
+    </ClCompile>
     <ClCompile Include="SourcesSheetTests.cpp" />
     <ClCompile Include="..\..\src\HaloDesktop\ViewModels\SourcePresentation.cpp">
       <Link>SourcePresentation.cpp</Link>
@@ -393,6 +400,8 @@
     <ClInclude Include="PeopleTests.h" />
     <ClInclude Include="HistoryRowsTests.h" />
     <ClInclude Include="DetailPageTests.h" />
+    <ClInclude Include="SourceRankingTests.h" />
+    <ClInclude Include="SourceRankingVectors.h" />
     <ClInclude Include="SourcesSheetTests.h" />
     <ClInclude Include="WatchOutboxTests.h" />
     <ClInclude Include="CallQueueTests.h" />

@@ -42,9 +42,13 @@ namespace HaloDesktop::Api
         [[nodiscard]] virtual concurrency::task<Dto::MetaDetail> GetMetaAsync(
             winrt::hstring type,
             winrt::hstring metaId) = 0;
+        // `ranking` describes this device and title (normalized, zero for
+        // unknown); a backend that ranks sends each stream's place for it back
+        // as StreamRecord::Halo. One that does not leaves it empty.
         [[nodiscard]] virtual concurrency::task<Dto::StreamsPayload> GetStreamsAsync(
             winrt::hstring type,
-            winrt::hstring videoId) = 0;
+            winrt::hstring videoId,
+            ::HaloDesktop::Services::StreamRankingInput ranking) = 0;
         // An empty addon id or binge group is left out, as the query string
         // leaves it out.
         [[nodiscard]] virtual concurrency::task<Dto::NextEpisodePayload> GetNextEpisodeAsync(

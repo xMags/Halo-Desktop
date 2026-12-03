@@ -371,7 +371,7 @@ namespace
             { L"https://invalid.test/stream/movie/tt1.json", AddonTests::Json(LR"({"nope":true})") },
         }, std::chrono::milliseconds{ 50 });
         harness.Backend->PutAddonsAsync(Urls({ StreamA, StreamB, hanging, invalid, CatalogAddon })).get();
-        auto const result = harness.Backend->GetStreamsAsync(L"movie", L"tt1").get();
+        auto const result = harness.Backend->GetStreamsAsync(L"movie", L"tt1", {}).get();
         Require(result.Results.size() == 1 && result.Results[0].AddonId == L"id-1" && result.Results[0].AddonName == L"stream-a"
                     && result.Results[0].Streams.size() == 1 && result.Results[0].Streams[0].Url == L"https://cdn.test/a.mkv"
                     && result.Results[0].Streams[0].Name == winrt::hstring{ L"A" }

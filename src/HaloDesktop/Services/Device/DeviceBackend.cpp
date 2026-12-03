@@ -312,7 +312,12 @@ namespace HaloDesktop::Services::Device
         co_return Mappers::ParseMeta(*answer);
     }
 
-    concurrency::task<Api::Dto::StreamsPayload> DeviceBackend::GetStreamsAsync(winrt::hstring type, winrt::hstring videoId)
+    // The answer carries no ranks: the sheet ranks the streams itself, by the
+    // same rule a server would use.
+    concurrency::task<Api::Dto::StreamsPayload> DeviceBackend::GetStreamsAsync(
+        winrt::hstring type,
+        winrt::hstring videoId,
+        Services::StreamRankingInput)
     {
         auto const self = shared_from_this();
         if (type.empty() || videoId.empty()) ThrowApiError(400, L"type and videoId are required");

@@ -3,6 +3,7 @@
 #include "Api/Dto.h"
 #include "Api/JsonNumberPolicy.h"
 #include "Security/ProtectedHttpHeaders.h"
+#include "Services/SourceRanking.h"
 
 #include <algorithm>
 #include <cmath>
@@ -422,6 +423,25 @@ namespace
         });
     }
 
+    // The server's `halo` annotation: where the stream ranks for the device the
+    // request described. Anything malformed reads as none, and the sheet then
+    // ranks the streams itself.
+    std::optional<::HaloDesktop::Services::SourceRank> ParseSourceRank(
+        winrt::Windows::Data::Json::JsonObject const& stream)
+    {
+        auto const halo = OptionalObject(stream, L"halo");
+        if (!halo || !halo->HasKey(L"rank") || !halo->HasKey(L"fit")) return std::nullopt;
+        auto const rank = halo->GetNamedValue(L"rank");
+        auto const fit = halo->GetNamedValue(L"fit");
+        if (rank.ValueType() != winrt::Windows::Data::Json::JsonValueType::Number
+            || fit.ValueType() != winrt::Windows::Data::Json::JsonValueType::String)
+        {
+            return std::nullopt;
+        }
+        auto const fitName = fit.GetString();
+        return ::HaloDesktop::Services::ReadSourceRank(rank.GetNumber(), std::wstring_view{ fitName.c_str(), fitName.size() });
+    }
+
     std::optional<::HaloDesktop::Api::Dto::StreamRecord> ParseStreamRecord(
         winrt::Windows::Data::Json::JsonObject const& stream)
     {
@@ -452,6 +472,7 @@ namespace
                 record.Subtitles.push_back({ *id, *urlValue, *lang });
             }
         }
+        record.Halo = ParseSourceRank(stream);
         if (!stream.HasKey(L"behaviorHints"))
         {
             return record;

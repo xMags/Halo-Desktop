@@ -1,5 +1,7 @@
 #pragma once
 
+#include "Services/SourceRanking.h"
+
 #include <chrono>
 #include <cstdint>
 #include <optional>
@@ -227,6 +229,9 @@ namespace HaloDesktop::Api::Dto
         std::optional<std::uint64_t> VideoSize;
         std::vector<std::pair<winrt::hstring,winrt::hstring>> RequestHeaders;
         std::vector<StreamSubtitleRecord> Subtitles;
+        // Where the server ranked this stream for the device the request
+        // described; empty from an older server or an on-device answer.
+        std::optional<::HaloDesktop::Services::SourceRank> Halo;
     };
     struct StreamGroup final{winrt::hstring AddonId,AddonName;std::vector<StreamRecord> Streams;};
     struct AddonFailure final{std::optional<winrt::hstring>Name,Code;};

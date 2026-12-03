@@ -215,6 +215,19 @@ namespace
             update.SwapChainAddress = address > 0 ? static_cast<std::uintptr_t>(address) : 0;
             return update;
         }
+        // Both report no value at all without a cache, which is no filling cache.
+        if (name == "cache-speed")
+        {
+            auto const available = property->format == MPV_FORMAT_DOUBLE && property->data;
+            update.CacheSpeed = available ? *static_cast<double const*>(property->data) : 0.0;
+            return update;
+        }
+        if (name == "demuxer-cache-idle")
+        {
+            auto const available = property->format == MPV_FORMAT_FLAG && property->data;
+            update.CacheIdle = available ? *static_cast<int const*>(property->data) != 0 : true;
+            return update;
+        }
         if (property->format == MPV_FORMAT_NONE || !property->data)
         {
             return std::nullopt;
@@ -388,6 +401,12 @@ namespace HaloDesktop::Playback
             CheckMpv("observe display-swapchain",
                      mpv_observe_property(handle, 0, "display-swapchain", MPV_FORMAT_INT64));
             CheckMpv("observe eof-reached", mpv_observe_property(handle, 0, "eof-reached", MPV_FORMAT_FLAG));
+            // How fast the cache fills, and whether it is filling: the line
+            // measurement (PlaybackLineSampler). The engine reads them for
+            // network streams only.
+            CheckMpv("observe cache-speed", mpv_observe_property(handle, 0, "cache-speed", MPV_FORMAT_DOUBLE));
+            CheckMpv("observe demuxer-cache-idle",
+                     mpv_observe_property(handle, 0, "demuxer-cache-idle", MPV_FORMAT_FLAG));
             return handle;
         }
         catch (...)

@@ -2,6 +2,7 @@
 
 #include "Api/Dto.h"
 #include "Services/Downloads/DownloadTypes.h"
+#include "Services/SourceRanking.h"
 #include "Services/StreamInfo.h"
 #include "ViewModels/QualityMedalPolicy.h"
 #include "ViewModels/SourcePresentation.h"
@@ -66,6 +67,9 @@ namespace HaloDesktop::Sources
     {
         std::vector<AddonStreamGroup> Groups;
         std::vector<Api::Dto::AddonFailure> Errors;
+        // What the backend was asked to rank these streams for; empty when
+        // nobody said, so no rank they carry is trusted.
+        std::optional<Services::StreamRankingInput> RankedFor;
     };
 
     // Parses every stream of a payload. Release-name parsing is regex work, so
@@ -73,7 +77,8 @@ namespace HaloDesktop::Sources
     // `group`.
     [[nodiscard]] ParsedResolve ParseResolve(
         Api::Dto::StreamsPayload const& payload,
-        std::function<winrt::hstring(std::size_t group, std::size_t index)> const& key);
+        std::function<winrt::hstring(std::size_t group, std::size_t index)> const& key,
+        std::optional<Services::StreamRankingInput> rankedFor = std::nullopt);
 
     // What playing or saving a source needs; the display entry carries none of it.
     struct SourceRecord final
@@ -113,9 +118,12 @@ namespace HaloDesktop::Sources
         std::size_t answeredProviders,
         std::size_t failedProviders);
 
-    // Ranking runs across the whole resolve, not within each addon. Streams with
-    // no address are dropped.
-    [[nodiscard]] Resolve ResolveSources(ParsedResolve const& parsed, double durationSeconds);
+    // Ranking runs across the whole resolve, not within each addon, by the one
+    // rule in SourceRanking.h: from the backend's ranks when every listed stream
+    // carries one and they were made for this same `ranking` (this device's line
+    // and screen, and the title's runtime), else computed here from the same
+    // facts. Streams with no address are dropped.
+    [[nodiscard]] Resolve ResolveSources(ParsedResolve const& parsed, Services::StreamRankingInput const& ranking);
 
     [[nodiscard]] bool MatchesFilter(SourceEntry const& entry, SourceFilter filter) noexcept;
     // Stable, so equal keys keep their rank order.

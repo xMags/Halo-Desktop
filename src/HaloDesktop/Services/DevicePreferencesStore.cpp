@@ -1,6 +1,7 @@
 #include "pch.h"
 #include "Services/DevicePreferencesStore.h"
 
+#include "Services/SourceRanking.h"
 #include "Storage/FileStorage.h"
 
 #include <algorithm>
@@ -536,6 +537,29 @@ namespace HaloDesktop::Services
         }
         std::scoped_lock const lock{ m_mutex };
         m_lineMbps = sample;
+    }
+
+    void DevicePreferencesStore::FoldPlaybackLineMbps(double sessionPeakMbps, bool stalled)
+    {
+        auto const previous = MeasuredLineMbps();
+        if (FoldLineSpeed(previous, sessionPeakMbps, stalled) == previous) return;
+        auto stored = previous;
+        try
+        {
+            // Folded again under the file lock, from what the file holds, so a
+            // reading another process wrote meanwhile is not lost.
+            Mutate(m_path, m_mutex, [sessionPeakMbps, stalled, &stored](DevicePreferences& current)
+            {
+                current.MeasuredLineMbps = FoldLineSpeed(current.MeasuredLineMbps, sessionPeakMbps, stalled);
+                stored = current.MeasuredLineMbps;
+            });
+        }
+        catch (...)
+        {
+            return;
+        }
+        std::scoped_lock const lock{ m_mutex };
+        m_lineMbps = stored;
     }
 
     std::wstring DevicePreferencesStore::LastServerAddress() const

@@ -80,7 +80,8 @@ namespace HaloDesktop::Services::Device
             winrt::hstring metaId) override;
         [[nodiscard]] concurrency::task<Api::Dto::StreamsPayload> GetStreamsAsync(
             winrt::hstring type,
-            winrt::hstring videoId) override;
+            winrt::hstring videoId,
+            Services::StreamRankingInput ranking) override;
         [[nodiscard]] concurrency::task<Api::Dto::NextEpisodePayload> GetNextEpisodeAsync(
             winrt::hstring type,
             winrt::hstring metaId,

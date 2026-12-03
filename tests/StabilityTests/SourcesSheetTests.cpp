@@ -4,6 +4,7 @@
 #include "Services/AddonNamePolicy.h"
 #include "Services/DownloadSourceMatch.h"
 #include "Services/Downloads/DownloadTypes.h"
+#include "Services/SourceRanking.h"
 #include "Services/StreamInfo.h"
 #include "ViewModels/QualityMedalPolicy.h"
 #include "ViewModels/SourcePresentation.h"
@@ -43,6 +44,9 @@ namespace
     using HaloDesktop::ViewModels::Medal;
     using HaloDesktop::ViewModels::MedalFinish;
     using SaveKind = HaloDesktop::Sources::SaveState::Kind;
+    using HaloDesktop::Services::RankingDevice;
+    using HaloDesktop::Services::SourceFit;
+    using HaloDesktop::Services::StreamRankingInput;
 
     constexpr std::uint64_t GiB = 1024ull * 1024ull * 1024ull;
     constexpr std::uint64_t MiB = 1024ull * 1024ull;
@@ -69,17 +73,38 @@ namespace
 
     // The reference keys a source `addon:index`; the app mints its own, which the
     // model never interprets.
+    // `device` is this device's line and screen; `annotatedFor` what the
+    // backend said it ranked the streams for, if it said.
     Sources::Resolve Resolve(
         std::vector<StreamGroup> groups,
         std::vector<AddonFailure> errors = {},
-        double durationSeconds = 0.0)
+        double durationSeconds = 0.0,
+        RankingDevice device = {},
+        std::optional<StreamRankingInput> annotatedFor = std::nullopt)
     {
         StreamsPayload payload{ std::move(groups), std::move(errors) };
-        auto const parsed = Sources::ParseResolve(payload, [&payload](std::size_t group, std::size_t index)
-        {
-            return payload.Results[group].AddonId + L":" + winrt::to_hstring(index);
-        });
-        return Sources::ResolveSources(parsed, durationSeconds);
+        auto const parsed = Sources::ParseResolve(
+            payload,
+            [&payload](std::size_t group, std::size_t index)
+            {
+                return payload.Results[group].AddonId + L":" + winrt::to_hstring(index);
+            },
+            annotatedFor);
+        return Sources::ResolveSources(parsed, StreamRankingInput{ device.LineMbps, device.ScreenHeight, durationSeconds });
+    }
+
+    StreamRecord Ranked(StreamRecord stream, std::uint32_t rank, SourceFit fit)
+    {
+        stream.Halo = HaloDesktop::Services::SourceRank{ rank, fit };
+        return stream;
+    }
+
+    // Each source's key and fit, in pool (rank) order.
+    std::vector<std::pair<std::wstring, SourceFit>> KeysAndFits(Sources::Resolve const& resolve)
+    {
+        std::vector<std::pair<std::wstring, SourceFit>> result;
+        for (auto const& entry : resolve.Pool) result.emplace_back(std::wstring{ entry.Key.c_str() }, entry.Fit);
+        return result;
     }
 
     VideoDownload Download()
@@ -359,21 +384,108 @@ namespace
 
     void TestBitrateWarning()
     {
+        // A 10 Mbps line leaves a 7 Mbps budget: the 20 GB hour needs about 48.
         auto const result = Resolve(
             { Group(L"a", L"Alpha", { Stream(L"A.2160p [RD+] 20 GB"), Stream(L"A.1080p [RD+] 2 GB") }) },
             {},
-            3600.0);
+            3600.0,
+            RankingDevice{ 10.0, 0.0 });
         auto const listing = Sources::BuildListing(result, Options(
             Sources::SourceFilter::All,
             Sources::SourceSort::Recommended,
             false,
             Sources::DeviceContext{ .LineMbps = 10.0, .DurationSeconds = 3600.0 }));
-        Require(listing.Best && listing.Best->Warning == L"Needs 48 Mbps, more than your line", "a source too heavy for the line did not say so");
+        Require(listing.Best && listing.Best->Entry.Key == L"a:1" && listing.Best->Entry.Fit == SourceFit::Fits,
+            "a source the line can carry did not lead one too heavy for it");
+        Require(listing.Best->Warning.empty(), "a source the line can carry carried a warning");
         auto const row = std::find_if(listing.Items.begin(), listing.Items.end(), [](Sources::ListItem const& item)
         {
             return item.Type == Sources::ListItem::Kind::Row;
         });
-        Require(row != listing.Items.end() && row->Warning.empty(), "a source the line can carry carried a warning");
+        Require(row != listing.Items.end() && row->Entry.Key == L"a:0" && row->Warning == L"May buffer on this connection",
+            "a source too heavy for the line did not say it may buffer");
+
+        // Best picture still means the biggest picture, whatever the line.
+        auto const best = Sources::BuildListing(result, Options(Sources::SourceFilter::All, Sources::SourceSort::BestPicture));
+        std::vector<std::wstring> keys;
+        for (auto const& item : best.Items)
+        {
+            if (item.Type == Sources::ListItem::Kind::Row) keys.emplace_back(item.Entry.Key.c_str());
+        }
+        Require(keys == std::vector<std::wstring>{ L"a:0", L"a:1" }, "Best picture did not put the biggest picture first");
+
+        Sources::SourceEntry entry;
+        entry.Fit = SourceFit::OverBudget;
+        Require(Sources::BitrateWarning(entry) == L"May buffer on this connection", "a source over the budget was not warned about");
+        entry.Fit = SourceFit::ExceedsScreen;
+        Require(Sources::BitrateWarning(entry).empty(), "a picture larger than the screen was warned about");
+        entry.Fit = SourceFit::Fits;
+        Require(Sources::BitrateWarning(entry).empty(), "a fitting source was warned about");
+    }
+
+    void TestUnmeasuredLine()
+    {
+        // An unmeasured line is taken as 40 Mbps. Two hours: 20 GB needs about
+        // 23.9 Mbps, 60 GB about 71.6.
+        auto const result = Resolve(
+            { Group(L"a", L"Alpha", { Stream(L"A.2160p.Remux [RD+] 60 GB"), Stream(L"A.2160p.WEB [RD+] 20 GB") }) },
+            {},
+            7200.0);
+        Require(KeysAndFits(result) == std::vector<std::pair<std::wstring, SourceFit>>{
+                    { L"a:1", SourceFit::Fits }, { L"a:0", SourceFit::OverBudget } },
+            "a 4K file within the assumed line did not lead the heavy remux");
+    }
+
+    void TestScreenSize()
+    {
+        auto const result = Resolve(
+            { Group(L"a", L"Alpha", { Stream(L"A.2160p [RD+] 20 GB"), Stream(L"A.1080p [RD+] 2 GB") }) },
+            {},
+            0.0,
+            RankingDevice{ 0.0, 1080.0 });
+        Require(KeysAndFits(result) == std::vector<std::pair<std::wstring, SourceFit>>{
+                    { L"a:1", SourceFit::Fits }, { L"a:0", SourceFit::ExceedsScreen } },
+            "a picture far larger than the screen did not rank lower");
+        auto const listing = Sources::BuildListing(result, Options());
+        auto const row = std::find_if(listing.Items.begin(), listing.Items.end(), [](Sources::ListItem const& item)
+        {
+            return item.Type == Sources::ListItem::Kind::Row;
+        });
+        Require(row != listing.Items.end() && row->Warning.empty(), "a picture larger than the screen was warned about");
+    }
+
+    void TestServedRanks()
+    {
+        StreamRankingInput const ranking{ 50.0, 2160.0, 3600.0 };
+        RankingDevice const device{ 50.0, 2160.0 };
+        // Ranks the local rule would never give (720p over 2160p), with a gap
+        // where the server ranked a stream this sheet does not list.
+        auto const groups = std::vector<StreamGroup>{ Group(L"a", L"Alpha", {
+            Ranked(Stream(L"A.2160p [RD+] 20 GB"), 3, SourceFit::OverBudget),
+            Ranked(Stream(L"A.720p 1 GB"), 0, SourceFit::Fits),
+            Ranked(Stream(L"A.1080p [RD+] 4 GB"), 2, SourceFit::Fits),
+        }) };
+        auto const served = Resolve(groups, {}, 3600.0, device, ranking);
+        Require(KeysAndFits(served) == std::vector<std::pair<std::wstring, SourceFit>>{
+                    { L"a:1", SourceFit::Fits }, { L"a:2", SourceFit::Fits }, { L"a:0", SourceFit::OverBudget } },
+            "the server's ranks for this device were not used");
+        Require(served.Pool[0].Rank == 0 && served.Pool[1].Rank == 1 && served.Pool[2].Rank == 2,
+            "the server's ranks were not closed up into positions");
+
+        // Ranked for another line: the sheet ranks the same streams itself.
+        auto const stale = Resolve(groups, {}, 3600.0, RankingDevice{ 80.0, 2160.0 }, ranking);
+        Require(KeysAndFits(stale) == std::vector<std::pair<std::wstring, SourceFit>>{
+                    { L"a:0", SourceFit::Fits }, { L"a:2", SourceFit::Fits }, { L"a:1", SourceFit::Fits } },
+            "ranks made for another line were used");
+
+        // One source without a rank, or nothing said about the ranking: the same.
+        // Locally the 20 GB hour is over the 35 Mbps budget, so the cached 1080p leads.
+        auto partialGroups = groups;
+        partialGroups.front().Streams.push_back(Stream(L"A.480p 700 MB"));
+        auto const partial = Resolve(partialGroups, {}, 3600.0, device, ranking);
+        Require(!partial.Pool.empty() && partial.Pool.front().Key == L"a:2", "ranks were used when one source had none");
+        auto const unsaid = Resolve(groups, {}, 3600.0, device);
+        Require(!unsaid.Pool.empty() && unsaid.Pool.front().Key == L"a:2", "ranks were used when nobody said what they were for");
     }
 
     void TestDetails()
@@ -523,6 +635,9 @@ void RunSourcesSheetTests()
     TestListing();
     TestMetaLine();
     TestBitrateWarning();
+    TestUnmeasuredLine();
+    TestScreenSize();
+    TestServedRanks();
     TestDetails();
     TestMedals();
     TestGluedChannels();

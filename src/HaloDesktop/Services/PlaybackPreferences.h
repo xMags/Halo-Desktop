@@ -22,6 +22,11 @@ namespace HaloDesktop::Services
         // The player fills the window with the picture rather than fitting it.
         [[nodiscard]] bool FillPicture() const noexcept;
         void FillPicture(bool value);
+        // What one network stream showed of the line while it played: its best
+        // averaged reading and whether it stalled to buffer. Feeds the line speed
+        // the sources sheet ranks for. Never throws: a reading that cannot be
+        // stored is dropped.
+        void RecordLineSession(double peakMbps, bool stalled) noexcept;
 
     private:
         std::shared_ptr<DevicePreferencesStore> m_store;

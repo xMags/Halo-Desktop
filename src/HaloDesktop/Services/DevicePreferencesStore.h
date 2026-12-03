@@ -32,8 +32,9 @@ namespace HaloDesktop::Services
         // The window as it was left at the last close, in physical pixels.
         // Empty until a window has been closed once.
         std::optional<::HaloDesktop::Shell::SavedWindowPlacement> Window;
-        // Highest download throughput this device has actually reached, in
-        // megabits per second. Zero means nothing has been measured yet.
+        // The line speed this device has shown, in megabits per second: raised by
+        // a faster download, and set by playback (FoldPlaybackLineMbps), which may
+        // also lower it after a stall. Zero means nothing has been measured yet.
         double MeasuredLineMbps{};
         // The last self-hosted server signed in to from the sign-in form,
         // offered again next time. Empty until one is.
@@ -84,6 +85,9 @@ namespace HaloDesktop::Services
         // a clear margin is dropped without touching the file, so a live transfer
         // cannot rewrite preferences on every progress tick.
         void RecordMeasuredLineMbps(double megabitsPerSecond);
+        // Folds what one playback session showed of the line into the reading,
+        // by SourceRanking.h's FoldLineSpeed. Writes only when the reading changes.
+        void FoldPlaybackLineMbps(double sessionPeakMbps, bool stalled);
         [[nodiscard]] std::wstring LastServerAddress() const;
         void LastServerAddress(std::wstring value);
         [[nodiscard]] std::wstring SessionServerUrl() const;

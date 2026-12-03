@@ -53,7 +53,8 @@ namespace
         winrt::hstring const& providerId,
         winrt::hstring const& provider,
         std::int32_t rank,
-        double durationSeconds)
+        ::HaloDesktop::Services::SourceFit fit,
+        double runtimeSeconds)
     {
         auto const& info = record.Info;
         Sources::SourceEntry entry;
@@ -76,16 +77,52 @@ namespace
         entry.Speed = Sources::SpeedOf(entry.Status);
         entry.SizeBytes = info.SizeBytes.value_or(0);
         entry.Rank = rank;
-        if (entry.SizeBytes > 0 && durationSeconds > 0.0)
-        {
-            entry.NeededMbps = static_cast<double>(entry.SizeBytes) * 8.0 / durationSeconds / 1'000'000.0;
-        }
+        entry.Fit = fit;
+        entry.NeededMbps = ::HaloDesktop::Services::NeededMbps(info.SizeBytes, runtimeSeconds);
         return entry;
     }
 
     std::wstring ToKey(winrt::hstring const& key)
     {
         return std::wstring{ key.c_str(), key.size() };
+    }
+
+    // The backend's ranks, when they can stand for this device: every listed
+    // source carries one and the backend ranked for the same line, screen and
+    // runtime as the sheet would. Otherwise empty, and the sheet ranks itself.
+    std::optional<std::vector<::HaloDesktop::Services::SourceRank>> ServedRanks(
+        std::vector<Sources::SourceRecord const*> const& records,
+        std::optional<::HaloDesktop::Services::StreamRankingInput> const& rankedFor,
+        ::HaloDesktop::Services::StreamRankingInput const& ranking)
+    {
+        if (!rankedFor || ::HaloDesktop::Services::NormalizeRankingInput(*rankedFor) != ranking) return std::nullopt;
+        std::vector<::HaloDesktop::Services::SourceRank> ranks;
+        ranks.reserve(records.size());
+        for (auto const* record : records)
+        {
+            if (!record->Stream.Halo) return std::nullopt;
+            ranks.push_back(*record->Stream.Halo);
+        }
+        return ranks;
+    }
+
+    std::vector<::HaloDesktop::Services::SourceRank> RankHere(
+        std::vector<Sources::SourceRecord const*> const& records,
+        ::HaloDesktop::Services::StreamRankingInput const& ranking)
+    {
+        std::vector<::HaloDesktop::Services::RankableSource> sources;
+        sources.reserve(records.size());
+        for (auto const* record : records)
+        {
+            auto const& info = record->Info;
+            sources.push_back({
+                info.Cached,
+                info.Quality,
+                info.SizeBytes,
+                ::HaloDesktop::Services::NeededMbps(info.SizeBytes, ranking.RuntimeSeconds),
+            });
+        }
+        return ::HaloDesktop::Services::RankSources(sources, ranking.Device());
     }
 
     template <typename Row>
@@ -95,7 +132,7 @@ namespace
         row.Entry = entry;
         row.Status = Sources::StatusLabel(entry.Status);
         row.Meta = Sources::MetaLine(entry);
-        row.Warning = Sources::BitrateWarning(entry, device.LineMbps);
+        row.Warning = Sources::BitrateWarning(entry);
         row.Details = Sources::DetailsFor(entry, device);
         return row;
     }
@@ -117,9 +154,11 @@ namespace HaloDesktop::Sources
 
     ParsedResolve ParseResolve(
         Api::Dto::StreamsPayload const& payload,
-        std::function<winrt::hstring(std::size_t group, std::size_t index)> const& key)
+        std::function<winrt::hstring(std::size_t group, std::size_t index)> const& key,
+        std::optional<Services::StreamRankingInput> rankedFor)
     {
         ParsedResolve result;
+        result.RankedFor = rankedFor;
         result.Groups.reserve(payload.Results.size());
         for (std::size_t groupIndex{}; groupIndex < payload.Results.size(); ++groupIndex)
         {
@@ -156,8 +195,9 @@ namespace HaloDesktop::Sources
         return CountLabel(sourceCount, L"source", L"sources") + L" \x00B7 " + asked;
     }
 
-    Resolve ResolveSources(ParsedResolve const& parsed, double durationSeconds)
+    Resolve ResolveSources(ParsedResolve const& parsed, Services::StreamRankingInput const& requested)
     {
+        auto const ranking = Services::NormalizeRankingInput(requested);
         Resolve result;
         std::vector<std::vector<SourceRecord const*>> groupRecords;
         groupRecords.reserve(parsed.Groups.size());
@@ -180,14 +220,26 @@ namespace HaloDesktop::Sources
 
         // Pointers into an unordered_map stay valid across later insertions, so the
         // ranking and the groups can share them.
-        std::stable_sort(ranked.begin(), ranked.end(), [](SourceRecord const* left, SourceRecord const* right)
+        auto ranks = ServedRanks(ranked, parsed.RankedFor, ranking);
+        if (!ranks) ranks = RankHere(ranked, ranking);
+        // Positions 0..n-1 in rank order, whatever gaps the backend's ranks have
+        // (it ranked streams this sheet does not list). Ties keep input order.
+        std::vector<std::size_t> order(ranked.size());
+        for (std::size_t index{}; index < order.size(); ++index) order[index] = index;
+        std::stable_sort(order.begin(), order.end(), [&ranks](std::size_t left, std::size_t right)
         {
-            return Services::CompareStreams(left->Info, right->Info) < 0;
+            return (*ranks)[left].Rank < (*ranks)[right].Rank;
         });
-        std::unordered_map<std::wstring, std::int32_t> rankOf;
-        for (std::size_t position{}; position < ranked.size(); ++position)
+        struct Placed final
         {
-            rankOf.emplace(ToKey(ranked[position]->Key), static_cast<std::int32_t>(position));
+            std::int32_t Position{};
+            Services::SourceFit Fit{ Services::SourceFit::Fits };
+        };
+        std::unordered_map<std::wstring, Placed> rankOf;
+        for (std::size_t position{}; position < order.size(); ++position)
+        {
+            auto const index = order[position];
+            rankOf.emplace(ToKey(ranked[index]->Key), Placed{ static_cast<std::int32_t>(position), (*ranks)[index].Fit });
         }
 
         for (std::size_t index{}; index < parsed.Groups.size(); ++index)
@@ -197,7 +249,8 @@ namespace HaloDesktop::Sources
             auto const providerId = group.AddonId.empty() ? name : group.AddonId;
             for (auto const* record : groupRecords[index])
             {
-                result.Pool.push_back(MakeEntry(*record, providerId, name, rankOf.at(ToKey(record->Key)), durationSeconds));
+                auto const& placed = rankOf.at(ToKey(record->Key));
+                result.Pool.push_back(MakeEntry(*record, providerId, name, placed.Position, placed.Fit, ranking.RuntimeSeconds));
             }
             result.Providers.push_back({ name, CountLabel(groupRecords[index].size(), L"source", L"sources"), true });
         }

@@ -2,6 +2,7 @@
 #include "Playback/MpvEngine.h"
 
 #include "Playback/MpvClient.h"
+#include "Playback/PlaybackLineSampler.h"
 #include "Playback/PlaybackPolicy.h"
 #include "Playback/WindowsAudioSession.h"
 #include "Security/ProtectedHttpHeaders.h"
@@ -21,6 +22,8 @@ namespace
     // restart from libmpv, so a dropped or rejected seek cannot freeze the playhead.
     constexpr std::chrono::milliseconds SeekSettleTimeout{ 3000 };
     constexpr double SeekTargetToleranceSeconds{ 1.0 };
+    // One line-speed sample a second while a network stream plays.
+    constexpr std::chrono::seconds LineSampleInterval{ 1 };
 } // namespace
 
 namespace HaloDesktop::Playback
@@ -64,6 +67,14 @@ namespace HaloDesktop::Playback
             }
         }, m_preferences->HardwareDecodingEnabled());
         m_running = true;
+        m_lineTimer = dispatcher.CreateTimer();
+        m_lineTimer.Interval(LineSampleInterval);
+        m_lineTimer.IsRepeating(true);
+        m_lineTimer.Tick([weak](auto&&, auto&&)
+        {
+            auto const self = weak.lock();
+            if (self && self->m_lineSampler) self->m_lineSampler->Tick();
+        });
         try
         {
             m_client->SetVolume(m_state.Volume);
@@ -78,6 +89,7 @@ namespace HaloDesktop::Playback
             {
                 m_loadGeneration = m_client->Open(m_source, MpvClient::TrackChoice::Automatic);
             }
+            SyncLineTimer();
         }
         catch (...)
         {
@@ -89,6 +101,12 @@ namespace HaloDesktop::Playback
     void MpvEngine::Stop() noexcept
     {
         m_running = false;
+        FinishLineSession();
+        if (m_lineTimer)
+        {
+            try { m_lineTimer.Stop(); } catch (...) {}
+            m_lineTimer = nullptr;
+        }
         // The panel must release the swapchain before libmpv destroys it, so it
         // is never left presenting an object that no longer exists.
         PublishSwapChain(0);
@@ -132,6 +150,9 @@ namespace HaloDesktop::Playback
         source.Headers = Security::UsableProtectedHttpHeaders(source.Headers);
 
         source.Location = remote ? std::move(source.Location) : path.wstring();
+        // The previous file is done with: what it showed of the line is recorded.
+        FinishLineSession();
+        BeginLineSession(remote);
         m_source = std::move(source);
         m_seekTarget.reset();
         m_seekRestarted = false;
@@ -461,6 +482,10 @@ namespace HaloDesktop::Playback
             ApplyFailedCommand(*update.FailedCommand);
             return;
         }
+        if (SampleLine(update))
+        {
+            return;
+        }
         if (update.SwapChainAddress)
         {
             PublishSwapChain(*update.SwapChainAddress);
@@ -650,6 +675,49 @@ namespace HaloDesktop::Playback
         m_seekTarget.reset();
         m_seekRestarted = false;
         return true;
+    }
+
+    void MpvEngine::BeginLineSession(bool remote) noexcept
+    {
+        if (remote) m_lineSampler.emplace();
+        SyncLineTimer();
+    }
+
+    void MpvEngine::FinishLineSession() noexcept
+    {
+        if (!m_lineSampler) return;
+        auto const session = m_lineSampler->Result();
+        m_lineSampler.reset();
+        SyncLineTimer();
+        m_preferences->RecordLineSession(session.PeakMbps, session.Stalled);
+    }
+
+    void MpvEngine::SyncLineTimer() noexcept
+    {
+        if (!m_lineTimer) return;
+        try
+        {
+            if (m_lineSampler && m_client) m_lineTimer.Start();
+            else m_lineTimer.Stop();
+        }
+        catch (...)
+        {
+        }
+    }
+
+    bool MpvEngine::SampleLine(PlaybackUpdate const& update)
+    {
+        // The client translates one property per update, so an update with a
+        // cache field carries nothing else.
+        auto const cacheOnly = update.CacheSpeed.has_value() || update.CacheIdle.has_value();
+        if (!m_lineSampler) return cacheOnly;
+        auto const now = PlaybackLineSampler::Clock::now();
+        if (update.CacheSpeed) m_lineSampler->CacheSpeed(*update.CacheSpeed);
+        if (update.CacheIdle) m_lineSampler->CacheIdleChanged(*update.CacheIdle);
+        if (update.Seeking.value_or(false)) m_lineSampler->Seeked(now);
+        if (update.PlaybackReady.value_or(false)) m_lineSampler->PlaybackStarted();
+        if (update.Buffering) m_lineSampler->PausedForCache(*update.Buffering, now);
+        return cacheOnly;
     }
 
     void MpvEngine::NotifyChanged()

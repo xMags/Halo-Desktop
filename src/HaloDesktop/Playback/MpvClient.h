@@ -43,6 +43,10 @@ namespace HaloDesktop::Playback
         std::optional<double> Speed;
         std::optional<bool> Paused;
         std::optional<bool> Buffering;
+        // mpv's cache-speed in bytes per second (0 without a cache) and its
+        // demuxer-cache-idle (true without a cache): the line measurement.
+        std::optional<double> CacheSpeed;
+        std::optional<bool> CacheIdle;
         std::optional<bool> FileLoaded;
         std::optional<bool> PlaybackReady;
         std::optional<PlaybackEndReason> EndReason;

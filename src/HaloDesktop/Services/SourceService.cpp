@@ -10,6 +10,7 @@
 #include "Services/LanguagePolicy.h"
 #include "Services/SearchResultsPolicy.h"
 #include "Services/SettingsSyncService.h"
+#include "Services/SourceRanking.h"
 
 #include <algorithm>
 #include <chrono>
@@ -83,7 +84,8 @@ namespace HaloDesktop::Services
 
     concurrency::task<void> SourceService::LoadAsync(
         winrt::HaloDesktop::SourcesNavParams const& parameters,
-        StreamReuse reuse)
+        StreamReuse reuse,
+        StreamRankingInput ranking)
     {
         if (!parameters || parameters.Type().empty() || parameters.VideoId().empty())
         {
@@ -101,7 +103,7 @@ namespace HaloDesktop::Services
         std::exception_ptr failure;
         try
         {
-            fetched = co_await SharedStreams(parameters.Type(), parameters.VideoId(), reuse);
+            fetched = co_await SharedStreams(parameters.Type(), parameters.VideoId(), reuse, ranking);
         }
         catch (...)
         {
@@ -114,13 +116,15 @@ namespace HaloDesktop::Services
         // Every release name is parsed off the UI thread. The keys are minted once
         // per resolve, so a rebuild never renumbers the rows under an open sheet.
         auto payload = std::move(fetched->Payload);
+        auto const rankedFor = fetched->RankedFor;
         co_await winrt::resume_background();
         auto parsed = std::make_shared<Sources::ParsedResolve const>(Sources::ParseResolve(
             payload,
             [](std::size_t, std::size_t)
             {
                 return winrt::to_hstring(winrt::Windows::Foundation::GuidHelper::CreateNewGuid());
-            }));
+            },
+            rankedFor));
         co_await uiContext;
         if (version != m_requestVersion) co_return;
         Adopt(parameters, std::move(parsed));
@@ -132,13 +136,16 @@ namespace HaloDesktop::Services
         {
             throw std::invalid_argument("A stream request needs a type and a video.");
         }
-        return SharedStreams(type, videoId, StreamReuse::Recent);
+        // The title page knows nothing of the device, so the answer is ranked
+        // for an unknown one; the sheet that adopts it ranks it again for itself.
+        return SharedStreams(type, videoId, StreamReuse::Recent, StreamRankingInput{});
     }
 
     concurrency::task<StreamFetch> SourceService::SharedStreams(
         winrt::hstring const& type,
         winrt::hstring const& videoId,
-        StreamReuse reuse)
+        StreamReuse reuse,
+        StreamRankingInput ranking)
     {
         if (reuse == StreamReuse::Recent && m_fetch && m_fetch->Task
             && m_fetch->Type == type && m_fetch->VideoId == videoId
@@ -150,7 +157,7 @@ namespace HaloDesktop::Services
         // completes before this returns still finds it by its serial.
         auto const serial = ++m_fetchSerial;
         m_fetch = SharedFetch{ type, videoId, std::nullopt, std::nullopt, serial };
-        auto task = FetchStreamsAsync(type, videoId, serial);
+        auto task = FetchStreamsAsync(type, videoId, NormalizeRankingInput(ranking), serial);
         if (m_fetch && m_fetch->Serial == serial)
         {
             m_fetch->Task = task;
@@ -161,6 +168,7 @@ namespace HaloDesktop::Services
     concurrency::task<StreamFetch> SourceService::FetchStreamsAsync(
         winrt::hstring type,
         winrt::hstring videoId,
+        StreamRankingInput ranking,
         std::uint64_t serial)
     {
         auto const uiContext = winrt::apartment_context{};
@@ -169,7 +177,7 @@ namespace HaloDesktop::Services
         std::exception_ptr failure;
         try
         {
-            payload = co_await m_backends->Current()->GetStreamsAsync(type, videoId);
+            payload = co_await m_backends->Current()->GetStreamsAsync(type, videoId, ranking);
         }
         catch (...)
         {
@@ -189,7 +197,7 @@ namespace HaloDesktop::Services
             }
         }
         if (failure) std::rethrow_exception(failure);
-        co_return StreamFetch{ std::move(*payload), elapsed };
+        co_return StreamFetch{ std::move(*payload), elapsed, ranking };
     }
 
     void SourceService::Adopt(

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Playback/IPlaybackEngine.h"
+#include "Playback/PlaybackLineSampler.h"
 
 #include <chrono>
 #include <cstdint>
@@ -8,6 +9,7 @@
 #include <optional>
 #include <string>
 #include <unordered_map>
+#include <winrt/Microsoft.UI.Dispatching.h>
 
 namespace HaloDesktop::Services
 {
@@ -74,6 +76,16 @@ namespace HaloDesktop::Playback
         // target, so an older time-pos or restart cannot rewind a rapid scrub.
         void BeginSeek(double targetSeconds) noexcept;
         [[nodiscard]] bool AcceptPosition(double positionSeconds) noexcept;
+        // The line measurement of the network file on screen: begun by Open,
+        // ended (and recorded) by the next Open or Stop. A file played from disk
+        // says nothing about the line and has none.
+        void BeginLineSession(bool remote) noexcept;
+        void FinishLineSession() noexcept;
+        // Runs the one-second sample timer while there is a session and a client.
+        void SyncLineTimer() noexcept;
+        // Feeds the session; true when the update carried nothing but the cache
+        // measurement, which changes nothing the player shows.
+        [[nodiscard]] bool SampleLine(PlaybackUpdate const& update);
 
         std::unique_ptr<MpvClient> m_client;
         std::shared_ptr<::HaloDesktop::Services::PlaybackPreferences> m_preferences;
@@ -98,5 +110,9 @@ namespace HaloDesktop::Playback
         bool m_endHandled{};
         std::uint64_t m_audioSessionSerial{};
         SubtitleStyle m_subtitleStyle;
+        std::optional<PlaybackLineSampler> m_lineSampler;
+        // Created by Start on the UI thread's dispatcher and dropped by Stop; its
+        // tick holds only a weak reference to the engine.
+        winrt::Microsoft::UI::Dispatching::DispatcherQueueTimer m_lineTimer{ nullptr };
     };
 } // namespace HaloDesktop::Playback

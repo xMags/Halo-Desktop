@@ -37,7 +37,8 @@ namespace HaloDesktop::Services
 
         [[nodiscard]] concurrency::task<void> LoadAsync(
             winrt::HaloDesktop::SourcesNavParams const& parameters,
-            StreamReuse reuse) override;
+            StreamReuse reuse,
+            StreamRankingInput ranking) override;
         [[nodiscard]] concurrency::task<StreamFetch> RequestStreamsAsync(
             winrt::hstring type,
             winrt::hstring videoId) override;
@@ -61,10 +62,12 @@ namespace HaloDesktop::Services
         [[nodiscard]] concurrency::task<StreamFetch> SharedStreams(
             winrt::hstring const& type,
             winrt::hstring const& videoId,
-            StreamReuse reuse);
+            StreamReuse reuse,
+            StreamRankingInput ranking);
         [[nodiscard]] concurrency::task<StreamFetch> FetchStreamsAsync(
             winrt::hstring type,
             winrt::hstring videoId,
+            StreamRankingInput ranking,
             std::uint64_t serial);
         [[nodiscard]] concurrency::task<std::optional<Downloads::SubtitleRequest>> PrepareSubtitleAsync(
             Api::Dto::StreamRecord stream,

@@ -90,7 +90,7 @@ namespace HaloDesktop::Api
         [[nodiscard]] concurrency::task<std::vector<Dto::WatchEntry>> PutWatchStateAsync(std::vector<Dto::WatchEntry> rows) override;
         [[nodiscard]] concurrency::task<Dto::MetaDetail> GetMetaAsync(winrt::hstring type,winrt::hstring metaId) override;
         [[nodiscard]] concurrency::task<std::vector<Dto::LibraryRow>> PutLibraryAsync(std::vector<Dto::LibraryRow> rows) override;
-        [[nodiscard]] concurrency::task<Dto::StreamsPayload> GetStreamsAsync(winrt::hstring type,winrt::hstring videoId) override;
+        [[nodiscard]] concurrency::task<Dto::StreamsPayload> GetStreamsAsync(winrt::hstring type,winrt::hstring videoId,::HaloDesktop::Services::StreamRankingInput ranking) override;
         [[nodiscard]] concurrency::task<Dto::NextEpisodePayload> GetNextEpisodeAsync(
             winrt::hstring type,
             winrt::hstring metaId,

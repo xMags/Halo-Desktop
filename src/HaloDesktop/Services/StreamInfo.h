@@ -9,7 +9,7 @@
 
 namespace HaloDesktop::Services
 {
-    // Pure native parsing and ranking. No URL or request header is copied into
+    // Pure native parsing; the order sources rank in is SourceRanking.h's. No URL or request header is copied into
     // the display model produced from this structure.
     struct ParsedStreamInfo final
     {
@@ -38,6 +38,5 @@ namespace HaloDesktop::Services
     // Best-first position of a parsed quality token (2160p, 1440p, 1080p, 720p,
     // 480p, SD); anything else, or none, ranks after all of them.
     [[nodiscard]] int QualityRank(std::optional<winrt::hstring> const& quality) noexcept;
-    [[nodiscard]] int CompareStreams(ParsedStreamInfo const& left, ParsedStreamInfo const& right) noexcept;
     [[nodiscard]] winrt::hstring FormatStreamSize(std::optional<std::uint64_t> bytes);
 }
