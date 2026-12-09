@@ -111,7 +111,7 @@ namespace HaloDesktop
         Microsoft.UI.Xaml.Visibility AvailabilityEmptyVisibility { get; };
         Microsoft.UI.Xaml.Visibility NoStreamAddonsVisibility { get; };
         Microsoft.UI.Xaml.Visibility BrowseSourcesVisibility { get; };
-        void OpenAddonSettings();
+        void OpenAddons();
         Microsoft.UI.Xaml.Visibility SubtitlesVisibility { get; };
         String SubtitlesText { get; };
 

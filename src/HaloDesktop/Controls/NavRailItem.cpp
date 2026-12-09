@@ -104,6 +104,12 @@ namespace
             return {
                 { L"Rotation", Track(0.0, { { 300ms, 372.0 }, { 420ms, 360.0 } }) },
             };
+        case NavRailMotion::Snap:
+            // In from the left, a little past its place, and back: a piece fitting home.
+            return {
+                { L"TranslateX", Track(0.0, { { 100ms, -4.0 }, { 220ms, 1.5 }, { 340ms, 0.0 } }) },
+                { L"Rotation", Track(0.0, { { 100ms, -8.0 }, { 220ms, 3.0 }, { 340ms, 0.0 } }) },
+            };
         case NavRailMotion::None:
             break;
         }

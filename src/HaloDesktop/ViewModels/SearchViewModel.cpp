@@ -603,9 +603,9 @@ namespace winrt::HaloDesktop::implementation
         Refresh();
     }
 
-    void SearchViewModel::OpenSettings()
+    void SearchViewModel::OpenAddons()
     {
-        m_navigation->GoTo(::HaloDesktop::Services::Page::Settings);
+        m_navigation->GoTo(::HaloDesktop::Services::Page::Addons);
     }
 
     void SearchViewModel::Forget(winrt::hstring const& term) { m_search->RemoveTerm(term); }

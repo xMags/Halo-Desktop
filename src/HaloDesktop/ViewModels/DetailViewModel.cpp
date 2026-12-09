@@ -369,9 +369,9 @@ namespace winrt::HaloDesktop::implementation
             : Microsoft::UI::Xaml::Visibility::Visible;
     }
 
-    void DetailViewModel::OpenAddonSettings()
+    void DetailViewModel::OpenAddons()
     {
-        m_navigation->GoTo(::HaloDesktop::Services::Page::Settings, winrt::box_value(L"addons"));
+        m_navigation->GoTo(::HaloDesktop::Services::Page::Addons, winrt::box_value(L"add"));
     }
 
     Microsoft::UI::Xaml::Visibility DetailViewModel::SubtitlesVisibility() const noexcept

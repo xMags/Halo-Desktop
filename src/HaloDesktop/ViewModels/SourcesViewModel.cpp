@@ -788,6 +788,12 @@ namespace winrt::HaloDesktop::implementation
         m_navigation->GoTo(::HaloDesktop::Services::Page::Settings);
     }
 
+    void SourcesViewModel::OpenAddons()
+    {
+        m_navigation->CloseSheet();
+        m_navigation->GoTo(::HaloDesktop::Services::Page::Addons);
+    }
+
     void SourcesViewModel::Close() { m_navigation->CloseSheet(); }
 
     winrt::hstring SourcesViewModel::FileNameFor(winrt::hstring const& key) const

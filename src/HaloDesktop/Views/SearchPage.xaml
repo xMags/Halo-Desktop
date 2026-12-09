@@ -819,8 +819,8 @@
           <StackPanel Padding="0,56" HorizontalAlignment="Center" Spacing="10" Visibility="{x:Bind ViewModel.NoAddonsVisibility, Mode=OneWay}">
             <FontIcon Glyph="&#xEA86;" Style="{StaticResource SearchEmptyGlyphStyle}" />
             <TextBlock Style="{StaticResource SearchEmptyTitleStyle}" Text="None of your addons can search" />
-            <TextBlock Style="{StaticResource SearchEmptyTextStyle}" Text="Add one that can, such as Cinemeta, in Settings." />
-            <Button Height="38" Margin="0,6,0,0" Padding="20,0" HorizontalAlignment="Center" Click="OnOpenSettingsClick" Content="Open Settings" CornerRadius="19" />
+            <TextBlock Style="{StaticResource SearchEmptyTextStyle}" Text="Add one that can, such as Cinemeta, in Addons." />
+            <Button Height="38" Margin="0,6,0,0" Padding="20,0" HorizontalAlignment="Center" Click="OnOpenAddonsClick" Content="Open Addons" CornerRadius="19" />
           </StackPanel>
         </StackPanel>
       </StackPanel>

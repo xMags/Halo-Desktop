@@ -142,9 +142,9 @@ namespace HaloDesktop
         void Forget(String term);
         void ForgetAll();
         void ShowAllResults();
-        // The empty states' buttons: the same query asked again, and Settings.
+        // The empty states' buttons: the same query asked again, and Addons.
         void RetrySearch();
-        void OpenSettings();
+        void OpenAddons();
         void OpenDetail(Object item);
         void OpenTopMatch();
         void OpenPerson(Object item);

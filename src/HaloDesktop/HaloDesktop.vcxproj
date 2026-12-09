@@ -291,6 +291,7 @@
     <ClInclude Include="ViewModels\PlayerViewModel.h" />
     <ClInclude Include="ViewModels\ScrubPreviewViewModel.h" />
     <ClInclude Include="ViewModels\ObservableHelper.h" />
+    <ClInclude Include="ViewModels\AddonsViewModel.h" />
     <ClInclude Include="ViewModels\SettingsViewModel.h" />
     <ClInclude Include="ViewModels\SearchViewModel.h" />
     <ClInclude Include="ViewModels\SourcePresentation.h" />
@@ -319,6 +320,9 @@
     <ClInclude Include="Controls\PlayerOsd.xaml.h"><DependentUpon>PlayerOsd.xaml</DependentUpon></ClInclude>
     <ClInclude Include="Views\SearchPage.xaml.h">
       <DependentUpon>SearchPage.xaml</DependentUpon>
+    </ClInclude>
+    <ClInclude Include="Views\AddonsPage.xaml.h">
+      <DependentUpon>AddonsPage.xaml</DependentUpon>
     </ClInclude>
     <ClInclude Include="Views\SettingsPage.xaml.h">
       <DependentUpon>SettingsPage.xaml</DependentUpon>
@@ -488,6 +492,7 @@
     <Page Include="Views\LoginPage.xaml" />
     <Page Include="Views\PlayerPage.xaml" />
     <Page Include="Views\SearchPage.xaml" />
+    <Page Include="Views\AddonsPage.xaml" />
     <Page Include="Views\SettingsPage.xaml" />
     <Page Include="Views\SourcesPage.xaml" />
     <Page Include="Controls\HaloMark.xaml" />
@@ -675,6 +680,7 @@
     <ClCompile Include="ViewModels\PlayerViewModel.cpp" />
     <ClCompile Include="ViewModels\ScrubPreviewViewModel.cpp" />
     <ClCompile Include="ViewModels\SearchViewModel.cpp" />
+    <ClCompile Include="ViewModels\AddonsViewModel.cpp" />
     <ClCompile Include="ViewModels\SettingsViewModel.cpp" />
     <ClCompile Include="ViewModels\SourcePresentation.cpp" />
     <ClCompile Include="ViewModels\SourcesViewModel.cpp" />
@@ -702,6 +708,9 @@
     <ClCompile Include="Controls\PlayerOsd.xaml.cpp"><DependentUpon>PlayerOsd.xaml</DependentUpon></ClCompile>
     <ClCompile Include="Views\SearchPage.xaml.cpp">
       <DependentUpon>SearchPage.xaml</DependentUpon>
+    </ClCompile>
+    <ClCompile Include="Views\AddonsPage.xaml.cpp">
+      <DependentUpon>AddonsPage.xaml</DependentUpon>
     </ClCompile>
     <ClCompile Include="Views\SettingsPage.xaml.cpp">
       <DependentUpon>SettingsPage.xaml</DependentUpon>
@@ -1010,6 +1019,10 @@
     <Midl Include="Views\SearchPage.idl">
       <SubType>Code</SubType>
       <DependentUpon>SearchPage.xaml</DependentUpon>
+    </Midl>
+    <Midl Include="Views\AddonsPage.idl">
+      <SubType>Code</SubType>
+      <DependentUpon>AddonsPage.xaml</DependentUpon>
     </Midl>
     <Midl Include="Views\SettingsPage.idl">
       <SubType>Code</SubType>

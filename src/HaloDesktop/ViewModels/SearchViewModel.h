@@ -213,8 +213,8 @@ namespace winrt::HaloDesktop::implementation
         void ShowAllResults();
         // "Try again" under "Search could not reach your addons".
         void RetrySearch();
-        // "Open Settings" under "None of your addons can search".
-        void OpenSettings();
+        // "Open Addons" under "None of your addons can search".
+        void OpenAddons();
         // Opening a result keeps the query among the recent terms.
         void OpenDetail(winrt::Windows::Foundation::IInspectable const& item);
         void OpenTopMatch();

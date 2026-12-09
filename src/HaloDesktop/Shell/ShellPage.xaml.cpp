@@ -649,7 +649,7 @@ namespace winrt::HaloDesktop::implementation
     // The rail's lit destination, or null when none is.
     Microsoft::UI::Xaml::Controls::RadioButton ShellPage::CheckedRailItem()
     {
-        for (auto const& item : { HomeItem(), SearchItem(), LibraryItem(), HistoryItem(), DownloadsItem(), SettingsItem() })
+        for (auto const& item : { HomeItem(), SearchItem(), LibraryItem(), HistoryItem(), DownloadsItem(), AddonsItem(), SettingsItem() })
         {
             if (IsLit(item))
             {
@@ -686,6 +686,11 @@ namespace winrt::HaloDesktop::implementation
         if (tag == L"Downloads")
         {
             App::Services().Navigation->GoTo(Page::Downloads);
+            return;
+        }
+        if (tag == L"Addons")
+        {
+            App::Services().Navigation->GoTo(Page::Addons);
             return;
         }
         if (tag == L"Settings")
@@ -739,6 +744,9 @@ namespace winrt::HaloDesktop::implementation
             break;
         case Page::Downloads:
             selectedItem = DownloadsItem();
+            break;
+        case Page::Addons:
+            selectedItem = AddonsItem();
             break;
         case Page::Settings:
             selectedItem = SettingsItem();

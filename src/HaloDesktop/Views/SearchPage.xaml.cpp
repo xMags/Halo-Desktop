@@ -427,7 +427,7 @@ namespace winrt::HaloDesktop::implementation
     void SearchPage::OnActionButtonClick(winrt::Windows::Foundation::IInspectable const&, Microsoft::UI::Xaml::RoutedEventArgs const&) { m_viewModel.ActivateAction(); }
     void SearchPage::OnActionPlainButtonClick(winrt::Windows::Foundation::IInspectable const&, Microsoft::UI::Xaml::RoutedEventArgs const&) { m_viewModel.ActivatePlainAction(); }
     void SearchPage::OnTryAgainClick(winrt::Windows::Foundation::IInspectable const&, Microsoft::UI::Xaml::RoutedEventArgs const&) { m_viewModel.RetrySearch(); }
-    void SearchPage::OnOpenSettingsClick(winrt::Windows::Foundation::IInspectable const&, Microsoft::UI::Xaml::RoutedEventArgs const&) { m_viewModel.OpenSettings(); }
+    void SearchPage::OnOpenAddonsClick(winrt::Windows::Foundation::IInspectable const&, Microsoft::UI::Xaml::RoutedEventArgs const&) { m_viewModel.OpenAddons(); }
 
     void SearchPage::ArrangeSlot(
         Microsoft::UI::Xaml::Controls::Grid const& content,

@@ -69,58 +69,6 @@
       <Setter Property="VerticalContentAlignment" Value="Stretch" />
       <Setter Property="CornerRadius" Value="5" />
     </Style>
-    <!--
-      An addon row is a ListView item only so the list's own reordering moves it:
-      the item adds no padding, height or rounding of its own, and draws no hover
-      or press wash; the row's card is its look.
-    -->
-    <Style x:Key="SettingsAddonItemStyle" TargetType="ListViewItem" BasedOn="{StaticResource DefaultListViewItemStyle}">
-      <Setter Property="Padding" Value="0" />
-      <Setter Property="Margin" Value="0" />
-      <Setter Property="MinHeight" Value="0" />
-      <Setter Property="CornerRadius" Value="6" />
-      <Setter Property="HorizontalContentAlignment" Value="Stretch" />
-      <Setter Property="VerticalContentAlignment" Value="Stretch" />
-    </Style>
-    <SolidColorBrush x:Key="ListViewItemBackgroundPointerOver" Color="Transparent" />
-    <SolidColorBrush x:Key="ListViewItemBackgroundPressed" Color="Transparent" />
-    <!--
-      One addon row, as its own card: grip, initials tile, name with version over the
-      provides line, the catalog switch, then the row's actions. Which list a row is
-      in (for everyone, or yours) is said by the list's heading. A shadowed row (the
-      global copy answers for it) dims its grip, tile and text and has no switch.
-    -->
-    <DataTemplate x:Key="SettingsAddonRowTemplate" x:DataType="local:AddonRowViewModel">
-      <Border Margin="0,0,0,4" Style="{StaticResource SettingsCardStyle}">
-        <Grid MinHeight="62" Padding="14,10,16,10" ColumnSpacing="14">
-          <Grid.ColumnDefinitions><ColumnDefinition Width="12" /><ColumnDefinition Width="32" /><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
-          <FontIcon VerticalAlignment="Center" FontSize="{StaticResource HaloFontEmphasis}" Foreground="{ThemeResource HaloText4Brush}" Glyph="&#xE76F;" Opacity="{x:Bind IdentityOpacity}" ToolTipService.ToolTip="{x:Bind GripToolTip}" />
-          <Border Grid.Column="1" Width="32" Height="32" Background="{ThemeResource HaloSubtleBrush}" CornerRadius="5" Opacity="{x:Bind IdentityOpacity}"><TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" FontFamily="{StaticResource HaloMonoBoldFont}" FontSize="{StaticResource HaloFontCaption}" Foreground="{ThemeResource HaloText2Brush}" Text="{x:Bind Initials}" /></Border>
-          <StackPanel Grid.Column="2" VerticalAlignment="Center" Opacity="{x:Bind IdentityOpacity}" Spacing="2">
-            <StackPanel Orientation="Horizontal" Spacing="9"><TextBlock FontSize="{StaticResource HaloFontLabel}" Foreground="{ThemeResource HaloText1Brush}" Text="{x:Bind Name}" TextTrimming="CharacterEllipsis" /><TextBlock VerticalAlignment="Center" FontFamily="{StaticResource HaloMonoFont}" FontSize="{StaticResource HaloFontCaption}" Foreground="{ThemeResource HaloText3Brush}" Text="{x:Bind Version}" /></StackPanel>
-            <TextBlock FontSize="{StaticResource HaloFontSmall}" Foreground="{ThemeResource HaloText3Brush}" Text="{x:Bind Provides}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" />
-          </StackPanel>
-          <!--
-            The switch, then the buttons, at the row's end. The buttons' slot is as
-            wide as the widest row in the section needs, so the switches line up down
-            the list, and it is gone (with its gap) when no row has a button, so the
-            switches sit at the card's edge.
-          -->
-          <StackPanel Grid.Column="3" VerticalAlignment="Center" Orientation="Horizontal" Spacing="12">
-            <!-- No On/Off word here: the list's "Catalogs on Home" heading names the column.
-                 (A function binding over a named element inside a DataTemplate also does
-                 not compile with the C++ x:Bind generator.) -->
-            <ToggleSwitch VerticalAlignment="Center" AutomationProperties.Name="{x:Bind CatalogSwitchLabel}" IsEnabled="{x:Bind CatalogSwitchEnabled}" IsOn="{x:Bind CatalogsShown, Mode=TwoWay}" Style="{StaticResource HaloToggleSwitchStyle}" Visibility="{x:Bind CatalogSwitchVisibility}" />
-            <Grid MinWidth="{x:Bind ActionSlotWidth, Mode=OneWay}" VerticalAlignment="Center" Visibility="{x:Bind ActionSlotVisibility, Mode=OneWay}">
-              <StackPanel HorizontalAlignment="Right" VerticalAlignment="Center" Orientation="Horizontal" Spacing="2">
-                <Button Width="28" Height="28" MinWidth="0" Padding="0" Background="Transparent" BorderThickness="0" AutomationProperties.Name="Install for every user" Click="OnInstallForEveryoneClick" CornerRadius="4" IsEnabled="{x:Bind ListActionsEnabled, Mode=OneWay}" Tag="{x:Bind Id}" ToolTipService.ToolTip="Install for every user" Visibility="{x:Bind InstallForEveryoneVisibility}"><FontIcon FontSize="{StaticResource HaloFontLabel}" Foreground="{ThemeResource HaloText3Brush}" Glyph="&#xE774;" /></Button>
-                <Button Width="28" Height="28" Background="Transparent" BorderThickness="0" AutomationProperties.Name="Remove addon" Click="OnDeleteAddonClick" CornerRadius="4" IsEnabled="{x:Bind ListActionsEnabled, Mode=OneWay}" Style="{StaticResource HaloDangerIconButtonStyle}" Tag="{x:Bind Id}" ToolTipService.ToolTip="Remove addon" Visibility="{x:Bind RemoveVisibility}"><FontIcon FontSize="{StaticResource HaloFontLabel}" Glyph="&#xE74D;" /></Button>
-              </StackPanel>
-            </Grid>
-          </StackPanel>
-        </Grid>
-      </Border>
-    </DataTemplate>
   </Page.Resources>
   <Grid x:Name="PageRoot" MaxWidth="1000" HorizontalAlignment="Center">
     <!--
@@ -182,12 +130,6 @@
             <Setter Target="SubtitlesRailPill.Opacity" Value="1" />
           </VisualState.Setters>
         </VisualState>
-        <VisualState x:Name="RailAddons">
-          <VisualState.Setters>
-            <Setter Target="AddonsRail.Background" Value="{ThemeResource HaloSubtleBrush}" />
-            <Setter Target="AddonsRailPill.Opacity" Value="1" />
-          </VisualState.Setters>
-        </VisualState>
       </VisualStateGroup>
     </VisualStateManager.VisualStateGroups>
     <Grid x:Name="SettingsBody" Margin="24,4,24,0" ColumnSpacing="24">
@@ -210,9 +152,6 @@
           <Button x:Name="SubtitlesRail" AutomationProperties.Name="Subtitles" Click="OnSubtitlesRailClick" Style="{StaticResource SettingsNavButtonStyle}">
             <Grid><Rectangle x:Name="SubtitlesRailPill" Width="3" Height="16" HorizontalAlignment="Left" Fill="{ThemeResource HaloAccentBrush}" Opacity="0" RadiusX="1.5" RadiusY="1.5" /><StackPanel Margin="14,0" VerticalAlignment="Center" Orientation="Horizontal" Spacing="14"><FontIcon FontSize="16" Glyph="&#xE7F0;" /><TextBlock VerticalAlignment="Center" FontSize="{StaticResource HaloFontLabel}" Text="Subtitles" /></StackPanel></Grid>
           </Button>
-          <Button x:Name="AddonsRail" AutomationProperties.Name="Addons" Click="OnAddonsRailClick" Style="{StaticResource SettingsNavButtonStyle}">
-            <Grid><Rectangle x:Name="AddonsRailPill" Width="3" Height="16" HorizontalAlignment="Left" Fill="{ThemeResource HaloAccentBrush}" Opacity="0" RadiusX="1.5" RadiusY="1.5" /><StackPanel Margin="14,0" VerticalAlignment="Center" Orientation="Horizontal" Spacing="14"><FontIcon FontSize="16" Glyph="&#xEA86;" /><TextBlock VerticalAlignment="Center" FontSize="{StaticResource HaloFontLabel}" Text="Addons" /></StackPanel></Grid>
-          </Button>
         </StackPanel>
       </Grid>
 
@@ -222,6 +161,7 @@
           <StackPanel x:Name="AccountSection" Spacing="4">
             <TextBlock Style="{StaticResource SettingsSectionTitleStyle}" Text="Account" />
             <InfoBar Margin="0,0,0,4" IsOpen="True" Severity="Error" Title="Sign out failed" Message="{x:Bind ViewModel.AccountNoticeText, Mode=OneWay}" Visibility="{x:Bind ViewModel.AccountNoticeVisibility, Mode=OneWay}" />
+            <InfoBar Margin="0,0,0,4" IsOpen="True" Severity="Informational" IsClosable="False" Message="{x:Bind ViewModel.SettingsNoticeText, Mode=OneWay}" Visibility="{x:Bind ViewModel.SettingsNoticeVisibility, Mode=OneWay}" />
             <Border Padding="16" Style="{StaticResource SettingsCardStyle}">
               <Grid ColumnSpacing="18">
                 <Grid.ColumnDefinitions><ColumnDefinition Width="64" /><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
@@ -508,85 +448,6 @@
                 </Grid>
               </StackPanel>
             </Border>
-          </StackPanel>
-
-          <StackPanel x:Name="AddonsSection" Spacing="4">
-            <TextBlock Style="{StaticResource SettingsSectionTitleStyle}" Text="Addons" />
-            <Border Style="{StaticResource SettingsCardStyle}">
-              <Grid MinHeight="42" Padding="16,12" ColumnSpacing="16">
-                <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="Auto" MaxWidth="250" /><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
-                <FontIcon VerticalAlignment="Center" FontSize="20" Foreground="{ThemeResource HaloText1Brush}" Glyph="&#xE710;" />
-                <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
-                  <TextBlock FontSize="{StaticResource HaloFontLabel}" Text="Add an addon" />
-                  <TextBlock FontSize="{StaticResource HaloFontSmall}" Foreground="{ThemeResource HaloText3Brush}" Text="Catalogs, streams and subtitles come from these. Order sets priority." TextWrapping="Wrap" />
-                </StackPanel>
-                <TextBox x:Name="AddonUrlBox" Grid.Column="2" Height="32" VerticalAlignment="Center" AutomationProperties.Name="Addon manifest URL" FontSize="{StaticResource HaloFontLabel}" IsSpellCheckEnabled="False" KeyDown="OnAddonUrlKeyDown" PlaceholderText="https://addon.example.com/manifest.json" Text="{x:Bind ViewModel.AddonUrl, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
-                <Button Grid.Column="3" Height="32" Padding="18,0" VerticalAlignment="Center" Click="OnAddAddonClick" Content="{x:Bind ViewModel.AddButtonText, Mode=OneWay}" FontSize="{StaticResource HaloFontLabel}" IsEnabled="{x:Bind ViewModel.CanAddAddon, Mode=OneWay}" Style="{StaticResource HaloAccentButtonStyle}" />
-              </Grid>
-            </Border>
-            <TextBlock Margin="2,4,0,0" FontSize="{StaticResource HaloFontLabel}" Foreground="{ThemeResource HaloCriticalBrush}" Text="{x:Bind ViewModel.AddErrorText, Mode=OneWay}" TextWrapping="Wrap" Visibility="{x:Bind ViewModel.AddErrorVisibility, Mode=OneWay}" />
-            <TextBlock Margin="2,4,0,0" AutomationProperties.LiveSetting="Assertive" FontSize="{StaticResource HaloFontLabel}" Foreground="{ThemeResource HaloCriticalBrush}" Text="{x:Bind ViewModel.ListErrorText, Mode=OneWay}" TextWrapping="Wrap" Visibility="{x:Bind ViewModel.ListErrorVisibility, Mode=OneWay}" />
-            <InfoBar x:Name="AddonNotice" Margin="0,4,0,0" IsOpen="True" Severity="Informational" Title="Addon" Message="{x:Bind ViewModel.AddonNoticeText, Mode=OneWay}" Visibility="{x:Bind ViewModel.AddonNoticeVisibility, Mode=OneWay}" />
-            <StackPanel Margin="0,16,0,0" HorizontalAlignment="Center" Spacing="8" Visibility="{x:Bind ViewModel.AddonLoadingVisibility, Mode=OneWay}"><ProgressRing Width="32" Height="32" HorizontalAlignment="Center" IsActive="True" /><TextBlock FontSize="{StaticResource HaloFontLabel}" Foreground="{ThemeResource HaloText1Brush}" Text="Refreshing addons…" /></StackPanel>
-            <StackPanel Margin="0,16,0,0" HorizontalAlignment="Center" Spacing="8" Visibility="{x:Bind ViewModel.AddonErrorVisibility, Mode=OneWay}"><TextBlock HorizontalAlignment="Center" FontSize="{StaticResource HaloFontLabel}" Foreground="{ThemeResource HaloCriticalBrush}" Text="Addons could not be refreshed." /><Button HorizontalAlignment="Center" Click="OnRetrySettingsClick" Content="Retry" FontSize="{StaticResource HaloFontLabel}" /></StackPanel>
-            <TextBlock Margin="0,16,0,0" HorizontalAlignment="Center" FontSize="{StaticResource HaloFontLabel}" Foreground="{ThemeResource HaloText3Brush}" Text="No addons are installed for this account." Visibility="{x:Bind ViewModel.AddonEmptyVisibility, Mode=OneWay}" />
-            <!--
-              The global and the personal list are two lists because a row only ever
-              moves within its own list: the server keeps them apart and resolves them
-              in that order. Each list reorders natively by drag, and its row menu (the
-              context menu key or Shift+F10 on a row) moves a row up or down.
-            -->
-            <StackPanel Visibility="{x:Bind ViewModel.AddonContentVisibility, Mode=OneWay}">
-              <Grid Margin="2,16,2,8" Visibility="{x:Bind ViewModel.GlobalAddonsVisibility, Mode=OneWay}">
-                <TextBlock Style="{StaticResource SettingsListHeaderStyle}" Text="For everyone" />
-                <TextBlock HorizontalAlignment="Right" FontSize="{StaticResource HaloFontSmall}" Foreground="{ThemeResource HaloText3Brush}" Text="Catalogs on Home" />
-              </Grid>
-              <ListView
-                x:Name="GlobalAddonList"
-                AllowDrop="{x:Bind ViewModel.CanReorderGlobal, Mode=OneWay}"
-                AutomationProperties.Name="Addons for everyone"
-                CanDragItems="{x:Bind ViewModel.CanReorderGlobal, Mode=OneWay}"
-                CanReorderItems="{x:Bind ViewModel.CanReorderGlobal, Mode=OneWay}"
-                ContextRequested="OnAddonRowContextRequested"
-                DragItemsCompleted="OnAddonDragCompleted"
-                DragItemsStarting="OnAddonDragStarting"
-                IsItemClickEnabled="False"
-                ItemContainerStyle="{StaticResource SettingsAddonItemStyle}"
-                ItemTemplate="{StaticResource SettingsAddonRowTemplate}"
-                ItemsSource="{x:Bind ViewModel.GlobalAddons}"
-                ScrollViewer.VerticalScrollBarVisibility="Disabled"
-                ScrollViewer.VerticalScrollMode="Disabled"
-                SelectionMode="None"
-                Visibility="{x:Bind ViewModel.GlobalAddonsVisibility, Mode=OneWay}" />
-              <Grid Margin="2,16,2,8" Visibility="{x:Bind ViewModel.OwnAddonsVisibility, Mode=OneWay}">
-                <TextBlock Style="{StaticResource SettingsListHeaderStyle}" Text="Yours" />
-                <TextBlock HorizontalAlignment="Right" FontSize="{StaticResource HaloFontSmall}" Foreground="{ThemeResource HaloText3Brush}" Text="Catalogs on Home" />
-              </Grid>
-              <ListView
-                x:Name="OwnAddonList"
-                AllowDrop="{x:Bind ViewModel.CanReorderOwn, Mode=OneWay}"
-                AutomationProperties.Name="Your addons"
-                CanDragItems="{x:Bind ViewModel.CanReorderOwn, Mode=OneWay}"
-                CanReorderItems="{x:Bind ViewModel.CanReorderOwn, Mode=OneWay}"
-                ContextRequested="OnAddonRowContextRequested"
-                DragItemsCompleted="OnAddonDragCompleted"
-                DragItemsStarting="OnAddonDragStarting"
-                IsItemClickEnabled="False"
-                ItemContainerStyle="{StaticResource SettingsAddonItemStyle}"
-                ItemTemplate="{StaticResource SettingsAddonRowTemplate}"
-                ItemsSource="{x:Bind ViewModel.OwnAddons}"
-                ScrollViewer.VerticalScrollBarVisibility="Disabled"
-                ScrollViewer.VerticalScrollMode="Disabled"
-                SelectionMode="None"
-                Visibility="{x:Bind ViewModel.OwnAddonsVisibility, Mode=OneWay}" />
-            </StackPanel>
-            <!-- Offered only when an installed catalog is a language row (TMDB's "Language"). -->
-            <StackPanel Spacing="4" Visibility="{x:Bind ViewModel.CatalogLanguageVisibility, Mode=OneWay}">
-              <TextBlock Margin="2,12,2,4" Style="{StaticResource SettingsListHeaderStyle}" Text="Home" />
-              <Border Style="{StaticResource SettingsCardStyle}">
-                <local:SettingRow Glyph="&#xE774;" Label="Language rows" Hint="Rows such as TMDB's Language row show titles in this language"><local:SettingRow.SettingContent><ComboBox MinWidth="168" AutomationProperties.Name="Language rows on Home" FontSize="{StaticResource HaloFontLabel}" ItemsSource="{x:Bind ViewModel.CatalogLanguageOptions}" SelectedIndex="{x:Bind ViewModel.CatalogLanguageIndex, Mode=TwoWay}" /></local:SettingRow.SettingContent></local:SettingRow>
-              </Border>
-            </StackPanel>
           </StackPanel>
 
           <!--

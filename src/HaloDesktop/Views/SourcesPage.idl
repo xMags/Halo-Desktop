@@ -226,6 +226,7 @@ namespace HaloDesktop
         // False when the saved copy is no longer on this device.
         Boolean PlayOffline();
         void OpenSettings();
+        void OpenAddons();
         void Close();
         String FileNameFor(String key);
         void MarkCopied(String key);

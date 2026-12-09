@@ -337,6 +337,8 @@ namespace winrt::HaloDesktop::implementation
         void OpenPlayer(winrt::hstring const& key);
         bool PlayOffline();
         void OpenSettings();
+        // "Manage source addons": the Addons page, the sheet closed.
+        void OpenAddons();
         void Close();
         [[nodiscard]] winrt::hstring FileNameFor(winrt::hstring const& key) const;
         void MarkCopied(winrt::hstring const& key);

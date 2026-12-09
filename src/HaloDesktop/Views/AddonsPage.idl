@@ -1,0 +1,68 @@
+namespace HaloDesktop
+{
+    [default_interface]
+    runtimeclass AddonRowViewModel : Microsoft.UI.Xaml.Data.INotifyPropertyChanged
+    {
+        String Id { get; };
+        String Initials { get; };
+        String Name { get; };
+        String Version { get; };
+        String Provides { get; };
+        Boolean IsGlobal { get; };
+        Boolean IsShadowed { get; };
+        Boolean CatalogsShown;
+        Boolean CatalogSwitchEnabled { get; };
+        String CatalogSwitchLabel { get; };
+        String GripToolTip { get; };
+        Double IdentityOpacity { get; };
+        Microsoft.UI.Xaml.Visibility GlobalVisibility { get; };
+        Microsoft.UI.Xaml.Visibility YoursVisibility { get; };
+        Microsoft.UI.Xaml.Visibility CatalogSwitchVisibility { get; };
+        Microsoft.UI.Xaml.Visibility InstallForEveryoneVisibility { get; };
+        Microsoft.UI.Xaml.Visibility RemoveVisibility { get; };
+        Boolean ListActionsEnabled { get; };
+        Microsoft.UI.Xaml.Thickness DividerThickness { get; };
+        Double ActionSlotWidth { get; };
+        Microsoft.UI.Xaml.Visibility ActionSlotVisibility { get; };
+    }
+
+    // The Addons page's state (ViewModels/AddonsViewModel.h).
+    runtimeclass AddonsViewModel : Microsoft.UI.Xaml.Data.INotifyPropertyChanged
+    {
+        Windows.Foundation.Collections.IObservableVector<Object> GlobalAddons { get; };
+        Windows.Foundation.Collections.IObservableVector<Object> OwnAddons { get; };
+        Microsoft.UI.Xaml.Visibility GlobalAddonsVisibility { get; };
+        Microsoft.UI.Xaml.Visibility OwnAddonsVisibility { get; };
+        Boolean CanReorderGlobal { get; };
+        Boolean CanReorderOwn { get; };
+        String AddonUrl;
+        Boolean CanAddAddon { get; };
+        String AddButtonText { get; };
+        String AddErrorText { get; };
+        Microsoft.UI.Xaml.Visibility AddErrorVisibility { get; };
+        String ListErrorText { get; };
+        Microsoft.UI.Xaml.Visibility ListErrorVisibility { get; };
+        String AddonNoticeText { get; };
+        Microsoft.UI.Xaml.Visibility AddonNoticeVisibility { get; };
+        Microsoft.UI.Xaml.Visibility AddonLoadingVisibility { get; };
+        Microsoft.UI.Xaml.Visibility AddonErrorVisibility { get; };
+        Microsoft.UI.Xaml.Visibility AddonEmptyVisibility { get; };
+        Microsoft.UI.Xaml.Visibility AddonContentVisibility { get; };
+        Windows.Foundation.Collections.IObservableVector<Object> CatalogLanguageOptions { get; };
+        Int32 CatalogLanguageIndex;
+        Microsoft.UI.Xaml.Visibility CatalogLanguageVisibility { get; };
+        void Refresh();
+        void AddAddon();
+        void ToggleAddon(String id, Boolean enabled);
+        void RemoveAddon(String id);
+        void InstallForEveryone(String id);
+        void CommitReorder(Boolean global);
+        void MoveAddon(String id, Int32 offset);
+    }
+
+    runtimeclass AddonsPage : Microsoft.UI.Xaml.Controls.Page
+    {
+        AddonsPage();
+        AddonsViewModel ViewModel { get; };
+    }
+}

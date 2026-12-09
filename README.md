@@ -73,10 +73,10 @@ Halo gets its catalogs, streams and subtitles from addons, which use the Stremio
 **Halo does not include any streams.** To watch something, add an addon that provides them.
 
 <p align="center">
-  <img src=".github/screenshots/addons.png" alt="Addons in Settings" width="760" />
+  <img src=".github/screenshots/addons.png" alt="The Addons page" width="760" />
 </p>
 
-1. Open **Settings > Addons**.
+1. Open **Addons** in the rail on the left.
 2. Paste the addon's manifest address, which ends in `/manifest.json`, for example `https://addon.example.com/manifest.json`.
 3. Select **Add**.
 

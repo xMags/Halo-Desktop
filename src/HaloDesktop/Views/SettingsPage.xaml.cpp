@@ -16,9 +16,7 @@
 #include <array>
 #include <chrono>
 #include <cstddef>
-#include <vector>
-#include <winrt/Microsoft.UI.Xaml.Controls.Primitives.h>
-#include <winrt/Windows.ApplicationModel.DataTransfer.h>
+#include <cstdint>
 #include <winrt/Windows.System.h>
 
 namespace
@@ -30,19 +28,17 @@ namespace
     // The rail entries in document order, paired with the section each one points at
     // and the visual state that lights it. The three arrays are indexed together, so
     // they must stay in the same order as the rail itself.
-    constexpr std::array<wchar_t const*, 5> kSectionNames{
+    constexpr std::array<wchar_t const*, 4> kSectionNames{
         L"AccountSection",
         L"AppearanceSection",
         L"PlaybackSection",
         L"SubtitlesSection",
-        L"AddonsSection",
     };
-    constexpr std::array<wchar_t const*, 5> kRailStates{
+    constexpr std::array<wchar_t const*, 4> kRailStates{
         L"RailAccount",
         L"RailAppearance",
         L"RailPlayback",
         L"RailSubtitles",
-        L"RailAddons",
     };
 
     // How far below the top edge a section has to reach before the rail counts it as
@@ -63,36 +59,6 @@ namespace winrt::HaloDesktop::implementation
         winrt::get_self<TmdbKeyViewModel>(m_tmdbKey)->Attach();
     }
 
-    void SettingsPage::OnNavigatedTo(Microsoft::UI::Xaml::Navigation::NavigationEventArgs const& args)
-    {
-        auto const section = winrt::unbox_value_or<winrt::hstring>(args.Parameter(), L"");
-        m_showAddAddon = section == L"addons";
-        // A page already on screen gets no Loaded: it is shown from here.
-        if (m_showAddAddon && m_loaded) ShowAddAddonWhenLaidOut();
-    }
-
-    // Queued behind layout, so the section's place is known, and behind the
-    // navigation's own focus change, so the caret stays in the box.
-    void SettingsPage::ShowAddAddonWhenLaidOut()
-    {
-        DispatcherQueue().TryEnqueue(
-            Microsoft::UI::Dispatching::DispatcherQueuePriority::Low,
-            [weak = get_weak()]()
-            {
-                auto const self = weak.get();
-                if (!self || !self->m_showAddAddon) return;
-                self->m_showAddAddon = false;
-                try
-                {
-                    self->ScrollTo(L"AddonsSection");
-                    self->AddonUrlBox().Focus(Microsoft::UI::Xaml::FocusState::Programmatic);
-                }
-                catch (winrt::hresult_error const&)
-                {
-                }
-            });
-    }
-
     void SettingsPage::OnSaveTmdbKeyClick(winrt::Windows::Foundation::IInspectable const&, Microsoft::UI::Xaml::RoutedEventArgs const&)
     {
         m_tmdbKey.Save();
@@ -103,7 +69,7 @@ namespace winrt::HaloDesktop::implementation
         m_tmdbKey.Remove();
     }
 
-    // Enter in the key box saves, as the addon box adds.
+    // Enter in the key box saves.
     void SettingsPage::OnTmdbKeyKeyDown(winrt::Windows::Foundation::IInspectable const&, Microsoft::UI::Xaml::Input::KeyRoutedEventArgs const& args)
     {
         if (args.Key() != winrt::Windows::System::VirtualKey::Enter) return;
@@ -139,7 +105,6 @@ namespace winrt::HaloDesktop::implementation
             });
         }
         m_loaded = true;
-        if (m_showAddAddon) ShowAddAddonWhenLaidOut();
         m_viewModel.Refresh();
         RefreshAccountPictureAsync();
         if (!m_healthTimer)
@@ -175,134 +140,9 @@ namespace winrt::HaloDesktop::implementation
     void SettingsPage::OnLightThemeClick([[maybe_unused]] winrt::Windows::Foundation::IInspectable const&, [[maybe_unused]] Microsoft::UI::Xaml::RoutedEventArgs const&) { m_viewModel.SetTheme(0); }
     void SettingsPage::OnDarkThemeClick([[maybe_unused]] winrt::Windows::Foundation::IInspectable const&, [[maybe_unused]] Microsoft::UI::Xaml::RoutedEventArgs const&) { m_viewModel.SetTheme(1); }
     void SettingsPage::OnSystemThemeClick([[maybe_unused]] winrt::Windows::Foundation::IInspectable const&, [[maybe_unused]] Microsoft::UI::Xaml::RoutedEventArgs const&) { m_viewModel.SetTheme(2); }
-    void SettingsPage::OnAddonsRailClick([[maybe_unused]] winrt::Windows::Foundation::IInspectable const&, [[maybe_unused]] Microsoft::UI::Xaml::RoutedEventArgs const&) { ScrollTo(L"AddonsSection"); }
     void SettingsPage::OnPlaybackRailClick([[maybe_unused]] winrt::Windows::Foundation::IInspectable const&, [[maybe_unused]] Microsoft::UI::Xaml::RoutedEventArgs const&) { ScrollTo(L"PlaybackSection"); }
     void SettingsPage::OnSubtitlesRailClick([[maybe_unused]] winrt::Windows::Foundation::IInspectable const&, [[maybe_unused]] Microsoft::UI::Xaml::RoutedEventArgs const&) { ScrollTo(L"SubtitlesSection"); }
     void SettingsPage::OnAccountRailClick([[maybe_unused]] winrt::Windows::Foundation::IInspectable const&, [[maybe_unused]] Microsoft::UI::Xaml::RoutedEventArgs const&) { ScrollTo(L"AccountSection"); }
-    void SettingsPage::OnAddAddonClick([[maybe_unused]] winrt::Windows::Foundation::IInspectable const&, [[maybe_unused]] Microsoft::UI::Xaml::RoutedEventArgs const&)
-    {
-        m_viewModel.AddAddon();
-    }
-    void SettingsPage::OnAddonUrlKeyDown([[maybe_unused]] winrt::Windows::Foundation::IInspectable const&, Microsoft::UI::Xaml::Input::KeyRoutedEventArgs const& args)
-    {
-        if (args.Key() != winrt::Windows::System::VirtualKey::Enter)
-        {
-            return;
-        }
-        args.Handled(true);
-        m_viewModel.AddAddon();
-    }
-    void SettingsPage::OnRetrySettingsClick(winrt::Windows::Foundation::IInspectable const&, Microsoft::UI::Xaml::RoutedEventArgs const&) { m_viewModel.Refresh(); }
-    void SettingsPage::OnDeleteAddonClick(winrt::Windows::Foundation::IInspectable const& sender, [[maybe_unused]] Microsoft::UI::Xaml::RoutedEventArgs const&)
-    {
-        ShowDeleteAddonDialog(winrt::unbox_value<winrt::hstring>(sender.as<Microsoft::UI::Xaml::Controls::Button>().Tag()));
-    }
-    void SettingsPage::OnInstallForEveryoneClick(winrt::Windows::Foundation::IInspectable const& sender, [[maybe_unused]] Microsoft::UI::Xaml::RoutedEventArgs const&)
-    {
-        ShowInstallForEveryoneDialog(winrt::unbox_value<winrt::hstring>(sender.as<Microsoft::UI::Xaml::Controls::Button>().Tag()));
-    }
-    void SettingsPage::OnAddonDragStarting([[maybe_unused]] winrt::Windows::Foundation::IInspectable const&, Microsoft::UI::Xaml::Controls::DragItemsStartingEventArgs const& args)
-    {
-        // A shadowed copy has no order that means anything, and only one save
-        // runs at a time, so such a drag never starts.
-        try
-        {
-            std::vector<winrt::hstring> ids;
-            for (auto const& item : args.Items())
-            {
-                if (auto const row = item.try_as<winrt::HaloDesktop::AddonRowViewModel>())
-                {
-                    ids.push_back(row.Id());
-                }
-            }
-            if (!winrt::get_self<SettingsViewModel>(m_viewModel)->CanDragRows(ids))
-            {
-                args.Cancel(true);
-            }
-        }
-        catch (winrt::hresult_error const&)
-        {
-            args.Cancel(true);
-        }
-    }
-    void SettingsPage::OnAddonDragCompleted(Microsoft::UI::Xaml::Controls::ListViewBase const& sender, Microsoft::UI::Xaml::Controls::DragItemsCompletedEventArgs const& args)
-    {
-        if (args.DropResult() != winrt::Windows::ApplicationModel::DataTransfer::DataPackageOperation::Move)
-        {
-            return;
-        }
-        // The list has already moved the row in the view model's collection;
-        // the view model saves that order, or puts the rows back.
-        m_viewModel.CommitReorder(sender == GlobalAddonList());
-    }
-    void SettingsPage::OnAddonRowContextRequested(Microsoft::UI::Xaml::UIElement const& sender, Microsoft::UI::Xaml::Input::ContextRequestedEventArgs const& args)
-    {
-        // The row menu is how a keyboard reaches the order: the context menu key
-        // or Shift+F10 on a focused row offers Move up and Move down.
-        try
-        {
-            auto const list = sender.as<Microsoft::UI::Xaml::Controls::ListView>();
-            Microsoft::UI::Xaml::Controls::ListViewItem container{ nullptr };
-            auto element = args.OriginalSource().try_as<Microsoft::UI::Xaml::DependencyObject>();
-            while (element)
-            {
-                container = element.try_as<Microsoft::UI::Xaml::Controls::ListViewItem>();
-                if (container || element == list)
-                {
-                    break;
-                }
-                element = Microsoft::UI::Xaml::Media::VisualTreeHelper::GetParent(element);
-            }
-            if (!container)
-            {
-                return;
-            }
-            auto const row = list.ItemFromContainer(container).try_as<winrt::HaloDesktop::AddonRowViewModel>();
-            if (!row)
-            {
-                return;
-            }
-            auto const id = row.Id();
-            auto const moves = winrt::get_self<SettingsViewModel>(m_viewModel)->MovesFor(id);
-            if (!moves.Offered)
-            {
-                return;
-            }
-            args.Handled(true);
-
-            Microsoft::UI::Xaml::Controls::MenuFlyout menu;
-            auto const addMove = [&menu, weak = get_weak(), id](wchar_t const* text, wchar_t const* glyph, std::int32_t offset, bool enabled)
-            {
-                Microsoft::UI::Xaml::Controls::MenuFlyoutItem item;
-                item.Text(text);
-                Microsoft::UI::Xaml::Controls::FontIcon icon;
-                icon.Glyph(glyph);
-                item.Icon(icon);
-                item.IsEnabled(enabled);
-                item.Click([weak, id, offset](auto const&, auto const&)
-                {
-                    if (auto const self = weak.get())
-                    {
-                        self->m_viewModel.MoveAddon(id, offset);
-                    }
-                });
-                menu.Items().Append(item);
-            };
-            addMove(L"Move up", L"\xE74A", -1, moves.CanMoveUp);
-            addMove(L"Move down", L"\xE74B", 1, moves.CanMoveDown);
-
-            Microsoft::UI::Xaml::Controls::Primitives::FlyoutShowOptions options;
-            winrt::Windows::Foundation::Point point{};
-            if (args.TryGetPosition(container, point))
-            {
-                options.Position(point);
-            }
-            menu.ShowAt(container, options);
-        }
-        catch (winrt::hresult_error const&)
-        {
-        }
-    }
     void SettingsPage::OnDefaultFontClick([[maybe_unused]] winrt::Windows::Foundation::IInspectable const&, [[maybe_unused]] Microsoft::UI::Xaml::RoutedEventArgs const&) { m_viewModel.SetFont(0); }
     void SettingsPage::OnSystemFontClick([[maybe_unused]] winrt::Windows::Foundation::IInspectable const&, [[maybe_unused]] Microsoft::UI::Xaml::RoutedEventArgs const&) { m_viewModel.SetFont(1); }
     void SettingsPage::OnSerifFontClick([[maybe_unused]] winrt::Windows::Foundation::IInspectable const&, [[maybe_unused]] Microsoft::UI::Xaml::RoutedEventArgs const&) { m_viewModel.SetFont(2); }
@@ -370,8 +210,8 @@ namespace winrt::HaloDesktop::implementation
     }
     void SettingsPage::OnFormSizeChanged([[maybe_unused]] winrt::Windows::Foundation::IInspectable const&, [[maybe_unused]] Microsoft::UI::Xaml::SizeChangedEventArgs const&)
     {
-        // Sections shift when the addon list finishes loading, which moves the reader
-        // to a different section without any scrolling having happened.
+        // Sections shift when content above the reader changes height (a notice
+        // appearing), which moves the reader without any scrolling having happened.
         UpdateRailSelection();
     }
     void SettingsPage::UpdateRailSelection()
@@ -420,50 +260,6 @@ namespace winrt::HaloDesktop::implementation
         dialog.PrimaryButtonText(winrt::hstring{ copy.Primary });
         dialog.CloseButtonText(winrt::hstring{ copy.Close });
         return dialog;
-    }
-
-    winrt::fire_and_forget SettingsPage::ShowDeleteAddonDialog(winrt::hstring id)
-    {
-        auto lifetime = get_strong();
-        try
-        {
-            auto const copy = winrt::get_self<SettingsViewModel>(m_viewModel)->RemoveConfirmation(id);
-            if (!copy)
-            {
-                co_return;
-            }
-            auto dialog = MakeConfirmation(*copy);
-            if (co_await dialog.ShowAsync() == Microsoft::UI::Xaml::Controls::ContentDialogResult::Primary)
-            {
-                m_viewModel.RemoveAddon(id);
-            }
-        }
-        catch (...)
-        {
-        }
-    }
-
-    winrt::fire_and_forget SettingsPage::ShowInstallForEveryoneDialog(winrt::hstring id)
-    {
-        auto lifetime = get_strong();
-        try
-        {
-            // Checked before asking: a global list read without its URLs cannot
-            // be sent back whole, and says so instead of asking.
-            auto const copy = winrt::get_self<SettingsViewModel>(m_viewModel)->BeginInstallForEveryone(id);
-            if (!copy)
-            {
-                co_return;
-            }
-            auto dialog = MakeConfirmation(*copy);
-            if (co_await dialog.ShowAsync() == Microsoft::UI::Xaml::Controls::ContentDialogResult::Primary)
-            {
-                m_viewModel.InstallForEveryone(id);
-            }
-        }
-        catch (...)
-        {
-        }
     }
 
     winrt::fire_and_forget SettingsPage::ShowSignOutDialog()

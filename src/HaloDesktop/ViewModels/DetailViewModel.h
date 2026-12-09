@@ -209,8 +209,8 @@ namespace winrt::HaloDesktop::implementation
         // to add one instead of browsing sources that cannot exist.
         [[nodiscard]] Microsoft::UI::Xaml::Visibility NoStreamAddonsVisibility() const noexcept;
         [[nodiscard]] Microsoft::UI::Xaml::Visibility BrowseSourcesVisibility() const noexcept;
-        // Settings, at the box that adds an addon.
-        void OpenAddonSettings();
+        // Addons, at the box that adds an addon.
+        void OpenAddons();
         [[nodiscard]] Microsoft::UI::Xaml::Visibility SubtitlesVisibility() const noexcept;
         [[nodiscard]] winrt::hstring SubtitlesText() const;
 

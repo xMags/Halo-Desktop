@@ -1,31 +1,5 @@
 namespace HaloDesktop
 {
-    [default_interface]
-    runtimeclass AddonRowViewModel : Microsoft.UI.Xaml.Data.INotifyPropertyChanged
-    {
-        String Id { get; };
-        String Initials { get; };
-        String Name { get; };
-        String Version { get; };
-        String Provides { get; };
-        Boolean IsGlobal { get; };
-        Boolean IsShadowed { get; };
-        Boolean CatalogsShown;
-        Boolean CatalogSwitchEnabled { get; };
-        String CatalogSwitchLabel { get; };
-        String GripToolTip { get; };
-        Double IdentityOpacity { get; };
-        Microsoft.UI.Xaml.Visibility GlobalVisibility { get; };
-        Microsoft.UI.Xaml.Visibility YoursVisibility { get; };
-        Microsoft.UI.Xaml.Visibility CatalogSwitchVisibility { get; };
-        Microsoft.UI.Xaml.Visibility InstallForEveryoneVisibility { get; };
-        Microsoft.UI.Xaml.Visibility RemoveVisibility { get; };
-        Boolean ListActionsEnabled { get; };
-        Microsoft.UI.Xaml.Thickness DividerThickness { get; };
-        Double ActionSlotWidth { get; };
-        Microsoft.UI.Xaml.Visibility ActionSlotVisibility { get; };
-    }
-
     runtimeclass SettingsViewModel : Microsoft.UI.Xaml.Data.INotifyPropertyChanged
     {
         String UserName { get; };
@@ -40,30 +14,10 @@ namespace HaloDesktop
         Microsoft.UI.Xaml.Visibility ServerCheckingVisibility { get; };
         Microsoft.UI.Xaml.Visibility ServerConnectedVisibility { get; };
         Microsoft.UI.Xaml.Visibility ServerUnavailableVisibility { get; };
-        Windows.Foundation.Collections.IObservableVector<Object> GlobalAddons { get; };
-        Windows.Foundation.Collections.IObservableVector<Object> OwnAddons { get; };
-        Microsoft.UI.Xaml.Visibility GlobalAddonsVisibility { get; };
-        Microsoft.UI.Xaml.Visibility OwnAddonsVisibility { get; };
-        Boolean CanReorderGlobal { get; };
-        Boolean CanReorderOwn { get; };
-        String AddonUrl;
-        Boolean CanAddAddon { get; };
-        String AddButtonText { get; };
-        String AddErrorText { get; };
-        Microsoft.UI.Xaml.Visibility AddErrorVisibility { get; };
-        String ListErrorText { get; };
-        Microsoft.UI.Xaml.Visibility ListErrorVisibility { get; };
-        String AddonNoticeText { get; };
-        Microsoft.UI.Xaml.Visibility AddonNoticeVisibility { get; };
         String AccountNoticeText { get; };
         Microsoft.UI.Xaml.Visibility AccountNoticeVisibility { get; };
-        Microsoft.UI.Xaml.Visibility AddonLoadingVisibility { get; };
-        Microsoft.UI.Xaml.Visibility AddonErrorVisibility { get; };
-        Microsoft.UI.Xaml.Visibility AddonEmptyVisibility { get; };
-        Microsoft.UI.Xaml.Visibility AddonContentVisibility { get; };
-        Windows.Foundation.Collections.IObservableVector<Object> CatalogLanguageOptions { get; };
-        Int32 CatalogLanguageIndex;
-        Microsoft.UI.Xaml.Visibility CatalogLanguageVisibility { get; };
+        String SettingsNoticeText { get; };
+        Microsoft.UI.Xaml.Visibility SettingsNoticeVisibility { get; };
         Double SubtitleSize;
         String SubtitleSizeLabel { get; };
         String PreviewText { get; };
@@ -97,12 +51,6 @@ namespace HaloDesktop
         void Refresh();
         void ProbeHealth();
         void CancelHealthProbe();
-        void AddAddon();
-        void ToggleAddon(String id, Boolean enabled);
-        void RemoveAddon(String id);
-        void InstallForEveryone(String id);
-        void CommitReorder(Boolean global);
-        void MoveAddon(String id, Int32 offset);
         Boolean IsLightTheme { get; };
         Boolean IsDarkTheme { get; };
         Boolean IsSystemTheme { get; };

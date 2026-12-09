@@ -17,6 +17,8 @@ namespace HaloDesktop
         Drop,
         // A gear making one turn.
         Turn,
+        // A puzzle piece sliding in and clicking into place.
+        Snap,
     };
 
     // One destination of the shell's rail. A RadioButton, so the rail's group

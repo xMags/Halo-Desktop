@@ -261,7 +261,7 @@ namespace winrt::HaloDesktop::implementation
         m_viewModel.SetFilter(0);
     }
     void HomePage::OnRetryClick(winrt::Windows::Foundation::IInspectable const&, Microsoft::UI::Xaml::RoutedEventArgs const&) { m_viewModel.Retry(); }
-    void HomePage::OnOpenSettingsClick(winrt::Windows::Foundation::IInspectable const&, Microsoft::UI::Xaml::RoutedEventArgs const&) { App::Services().Navigation->GoTo(::HaloDesktop::Services::Page::Settings); }
+    void HomePage::OnOpenAddonsClick(winrt::Windows::Foundation::IInspectable const&, Microsoft::UI::Xaml::RoutedEventArgs const&) { App::Services().Navigation->GoTo(::HaloDesktop::Services::Page::Addons); }
 
     void HomePage::OnMoviesFilterClick(
         [[maybe_unused]] winrt::Windows::Foundation::IInspectable const& sender,

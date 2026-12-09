@@ -20,6 +20,7 @@ namespace HaloDesktop::Services
         Person,
         Sources,
         Downloads,
+        Addons,
         Settings,
         Login,
         Player,

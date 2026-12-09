@@ -277,7 +277,7 @@ namespace winrt::HaloDesktop::implementation
         [[maybe_unused]] winrt::Windows::Foundation::IInspectable const&,
         [[maybe_unused]] Microsoft::UI::Xaml::RoutedEventArgs const&)
     {
-        m_viewModel.OpenSettings();
+        m_viewModel.OpenAddons();
     }
 
     void SourcesPage::OnPlayOfflineClick(

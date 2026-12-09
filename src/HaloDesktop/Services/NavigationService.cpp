@@ -2,6 +2,7 @@
 #include "Services/NavigationService.h"
 
 #include "Models/Models.h"
+#include "Views/AddonsPage.xaml.h"
 #include "Views/CatalogPage.xaml.h"
 #include "Views/DetailPage.xaml.h"
 #include "Views/DownloadsPage.xaml.h"
@@ -46,6 +47,8 @@ namespace
             return winrt::xaml_typename<winrt::HaloDesktop::SourcesPage>();
         case Page::Downloads:
             return winrt::xaml_typename<winrt::HaloDesktop::DownloadsPage>();
+        case Page::Addons:
+            return winrt::xaml_typename<winrt::HaloDesktop::AddonsPage>();
         case Page::Settings:
             return winrt::xaml_typename<winrt::HaloDesktop::SettingsPage>();
         case Page::Login:
@@ -105,6 +108,10 @@ namespace
         if (type.Name == PageType(Page::Downloads).Name)
         {
             return Page::Downloads;
+        }
+        if (type.Name == PageType(Page::Addons).Name)
+        {
+            return Page::Addons;
         }
         if (type.Name == PageType(Page::Settings).Name)
         {

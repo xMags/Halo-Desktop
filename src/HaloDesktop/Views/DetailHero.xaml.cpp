@@ -94,7 +94,7 @@ namespace winrt::HaloDesktop::implementation
 
     void DetailHero::OnAddAddonClick(winrt::Windows::Foundation::IInspectable const&, Microsoft::UI::Xaml::RoutedEventArgs const&)
     {
-        if (m_viewModel) m_viewModel.OpenAddonSettings();
+        if (m_viewModel) m_viewModel.OpenAddons();
     }
 
     void DetailHero::OnLibraryClick(winrt::Windows::Foundation::IInspectable const&, Microsoft::UI::Xaml::RoutedEventArgs const&)

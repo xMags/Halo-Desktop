@@ -46,6 +46,7 @@
     <Page Include="Views\LoginPage.xaml"><Filter>Views</Filter></Page>
     <Page Include="Views\PlayerPage.xaml"><Filter>Views</Filter></Page>
     <Page Include="Views\SearchPage.xaml"><Filter>Views</Filter></Page>
+    <Page Include="Views\AddonsPage.xaml"><Filter>Views</Filter></Page>
     <Page Include="Views\SettingsPage.xaml"><Filter>Views</Filter></Page>
     <Page Include="Views\SourcesPage.xaml"><Filter>Views</Filter></Page>
   </ItemGroup>
@@ -73,6 +74,7 @@
     <Midl Include="Views\LoginPage.idl"><Filter>Views</Filter></Midl>
     <Midl Include="Views\PlayerPage.idl"><Filter>Views</Filter></Midl>
     <Midl Include="Views\SearchPage.idl"><Filter>Views</Filter></Midl>
+    <Midl Include="Views\AddonsPage.idl"><Filter>Views</Filter></Midl>
     <Midl Include="Views\SettingsPage.idl"><Filter>Views</Filter></Midl>
     <Midl Include="Views\SourcesPage.idl"><Filter>Views</Filter></Midl>
   </ItemGroup>
@@ -170,6 +172,7 @@
     <ClCompile Include="ViewModels\PlayerViewModel.cpp"><Filter>ViewModels</Filter></ClCompile>
     <ClCompile Include="ViewModels\ScrubPreviewViewModel.cpp"><Filter>ViewModels</Filter></ClCompile>
     <ClCompile Include="ViewModels\SearchViewModel.cpp"><Filter>ViewModels</Filter></ClCompile>
+    <ClCompile Include="ViewModels\AddonsViewModel.cpp"><Filter>ViewModels</Filter></ClCompile>
     <ClCompile Include="ViewModels\SettingsViewModel.cpp"><Filter>ViewModels</Filter></ClCompile>
     <ClCompile Include="ViewModels\SourcePresentation.cpp"><Filter>ViewModels</Filter></ClCompile>
     <ClCompile Include="ViewModels\SourcesViewModel.cpp"><Filter>ViewModels</Filter></ClCompile>
@@ -182,6 +185,7 @@
     <ClCompile Include="Views\PlayerPage.xaml.cpp"><Filter>Views</Filter></ClCompile>
     <ClCompile Include="Controls\PlayerOsd.xaml.cpp"><Filter>Controls</Filter></ClCompile>
     <ClCompile Include="Views\SearchPage.xaml.cpp"><Filter>Views</Filter></ClCompile>
+    <ClCompile Include="Views\AddonsPage.xaml.cpp"><Filter>Views</Filter></ClCompile>
     <ClCompile Include="Views\SettingsPage.xaml.cpp"><Filter>Views</Filter></ClCompile>
     <ClCompile Include="Views\SourcesPage.xaml.cpp"><Filter>Views</Filter></ClCompile>
   </ItemGroup>
@@ -289,6 +293,7 @@
     <ClInclude Include="ViewModels\PlayerViewModel.h"><Filter>ViewModels</Filter></ClInclude>
     <ClInclude Include="ViewModels\ScrubPreviewViewModel.h"><Filter>ViewModels</Filter></ClInclude>
     <ClInclude Include="ViewModels\ObservableHelper.h"><Filter>ViewModels</Filter></ClInclude>
+    <ClInclude Include="ViewModels\AddonsViewModel.h"><Filter>ViewModels</Filter></ClInclude>
     <ClInclude Include="ViewModels\SettingsViewModel.h"><Filter>ViewModels</Filter></ClInclude>
     <ClInclude Include="ViewModels\SearchViewModel.h"><Filter>ViewModels</Filter></ClInclude>
     <ClInclude Include="ViewModels\SourcePresentation.h"><Filter>ViewModels</Filter></ClInclude>
@@ -302,6 +307,7 @@
     <ClInclude Include="Views\PlayerPage.xaml.h"><Filter>Views</Filter></ClInclude>
     <ClInclude Include="Controls\PlayerOsd.xaml.h"><Filter>Controls</Filter></ClInclude>
     <ClInclude Include="Views\SearchPage.xaml.h"><Filter>Views</Filter></ClInclude>
+    <ClInclude Include="Views\AddonsPage.xaml.h"><Filter>Views</Filter></ClInclude>
     <ClInclude Include="Views\SettingsPage.xaml.h"><Filter>Views</Filter></ClInclude>
     <ClInclude Include="Views\SourcesPage.xaml.h"><Filter>Views</Filter></ClInclude>
   </ItemGroup>
