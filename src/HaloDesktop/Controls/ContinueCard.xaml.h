@@ -9,6 +9,7 @@
 #include <winrt/Microsoft.UI.Xaml.Controls.h>
 #include <winrt/Microsoft.UI.Xaml.Input.h>
 #include <winrt/Windows.Foundation.h>
+#include <winrt/Windows.Web.Http.h>
 
 namespace winrt::HaloDesktop::implementation
 {
@@ -26,6 +27,8 @@ namespace winrt::HaloDesktop::implementation
         void Meta(winrt::hstring const& value);
         [[nodiscard]] winrt::hstring Art() const;
         void Art(winrt::hstring const& value);
+        [[nodiscard]] winrt::hstring Logo() const;
+        void Logo(winrt::hstring const& value);
         [[nodiscard]] winrt::hstring EpisodeTag() const;
         void EpisodeTag(winrt::hstring const& value);
         [[nodiscard]] winrt::hstring TimeLeft() const;
@@ -49,10 +52,17 @@ namespace winrt::HaloDesktop::implementation
         void ApplyWidth(double width);
         void ApplyProgress();
         void SetHovered(bool hovered);
+        // Loads m_logo and shows it once decoded, judged and, for a dark mark,
+        // inked light (Views/CardLogoLoader). A newer request wins.
+        winrt::fire_and_forget ShowLogo();
+        void HideLogo();
 
         winrt::hstring m_title;
         winrt::hstring m_meta;
         winrt::hstring m_art;
+        winrt::hstring m_logo;
+        std::uint64_t m_logoRequest{};
+        winrt::Windows::Web::Http::HttpClient m_logoClient{ nullptr };
         winrt::hstring m_episodeTag;
         winrt::hstring m_timeLeft;
         double m_progress{};

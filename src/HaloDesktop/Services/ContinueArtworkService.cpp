@@ -84,6 +84,7 @@ namespace HaloDesktop::Services
         {
             auto const meta = co_await m_backends->Current()->GetMetaAsync(item.Type(), item.MetaId());
             resolved.Artwork.Background = meta.Preview.Background.value_or(winrt::hstring{});
+            resolved.Logo = meta.Preview.Logo.value_or(winrt::hstring{});
             for (auto const& video : meta.Videos)
             {
                 if (video.Thumbnail && !video.Thumbnail->empty())
@@ -124,6 +125,12 @@ namespace HaloDesktop::Services
             {
                 implementation->SetEpisodeTitle(title->second);
             }
+        }
+        // Set before the still: a title with a logo but no landscape art still
+        // gets its logo, drawn over the poster the card falls back to.
+        if (!resolved.Logo.empty())
+        {
+            implementation->SetLogo(resolved.Logo);
         }
         // The episode still beats the backdrop: it is the frame from the episode the
         // viewer is partway through, not a picture of the show in general.

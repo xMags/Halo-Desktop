@@ -142,6 +142,9 @@ namespace HaloDesktop
         // The episode's own title. Empty until the item's meta has been resolved,
         // because watch state remembers only the show, and empty for a film.
         String EpisodeTitle { get; };
+        // The title's logo, drawn over the card's still. Empty until the item's
+        // meta has been resolved, and empty when the title has none.
+        String Logo { get; };
     };
 
     // A card in the home carousel. Each one carries its own library state: the

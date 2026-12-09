@@ -294,6 +294,7 @@ namespace winrt::HaloDesktop::implementation
     hstring ContinueItem::TimeLeft() const { return m_timeLeft; }
     double ContinueItem::Progress() const noexcept { return m_progress; }
     hstring ContinueItem::EpisodeTitle() const { return m_episodeTitle; }
+    hstring ContinueItem::Logo() const { return m_logo; }
 
     winrt::event_token ContinueItem::PropertyChanged(Microsoft::UI::Xaml::Data::PropertyChangedEventHandler const& handler)
     {
@@ -318,6 +319,16 @@ namespace winrt::HaloDesktop::implementation
     void ContinueItem::SetEpisodeTitle(hstring value)
     {
         m_episodeTitle = std::move(value);
+    }
+
+    void ContinueItem::SetLogo(hstring value)
+    {
+        if (m_logo == value)
+        {
+            return;
+        }
+        m_logo = std::move(value);
+        m_propertyChanged(*this, Microsoft::UI::Xaml::Data::PropertyChangedEventArgs{ L"Logo" });
     }
 
     FeaturedItem::FeaturedItem(HaloDesktop::MediaSummary media, bool inLibrary, double titleSize)

@@ -289,6 +289,7 @@ namespace winrt::HaloDesktop::implementation
         void PropertyChanged(winrt::event_token const& token) noexcept;
 
         [[nodiscard]] hstring EpisodeTitle() const;
+        [[nodiscard]] hstring Logo() const;
 
         // Not projected: only the artwork service resolves a still, and the shelf
         // is already on screen by the time it does.
@@ -296,6 +297,9 @@ namespace winrt::HaloDesktop::implementation
         // Not projected, and raises nothing: no card draws it. The sources sheet
         // and the player read it when the item is opened.
         void SetEpisodeTitle(hstring value);
+        // Not projected, like the still: resolved from the same meta, after the
+        // shelf is on screen, so it raises Logo for the card to pick it up.
+        void SetLogo(hstring value);
 
     private:
         hstring m_name;
@@ -305,6 +309,7 @@ namespace winrt::HaloDesktop::implementation
         hstring m_itemId;
         hstring m_poster;
         hstring m_still;
+        hstring m_logo;
         hstring m_episodeTitle;
         hstring m_sub;
         hstring m_tag;

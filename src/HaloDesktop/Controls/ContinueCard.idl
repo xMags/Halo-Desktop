@@ -7,6 +7,8 @@ namespace HaloDesktop
         String Title;
         String Meta;
         String Art;
+        // The title's logo, over the foot of the still; empty for none.
+        String Logo;
         String EpisodeTag;
         String TimeLeft;
         Double Progress;

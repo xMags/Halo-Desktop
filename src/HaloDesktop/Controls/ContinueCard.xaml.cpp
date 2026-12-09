@@ -9,11 +9,22 @@
 #include "Controls/PressFeedback.h"
 #include "Controls/TagChip.xaml.h"
 #include "Shell/LayoutMetricsService.h"
+#include "Views/CardLogoLoader.h"
 
 #include <algorithm>
 #include <chrono>
 #include <cmath>
+#include <cstdint>
+#include <filesystem>
+#include <string>
 #include <winrt/Windows.Foundation.Numerics.h>
+
+namespace
+{
+    // Twice the largest it is drawn at (26% of a 270-tall still on the widest
+    // layout step), for a dense display.
+    constexpr std::uint32_t LogoDecodeHeight = 140;
+}
 
 namespace winrt::HaloDesktop::implementation
 {
@@ -53,6 +64,60 @@ namespace winrt::HaloDesktop::implementation
         if (!still) return;
         still.DecodeWidth(::HaloDesktop::Shell::ContinueDecodeWidth());
         still.SourceUrl(value);
+    }
+
+    winrt::hstring ContinueCard::Logo() const { return m_logo; }
+    void ContinueCard::Logo(winrt::hstring const& value)
+    {
+        // A recycled card is handed its own item's logo again on every
+        // realisation; only a different one is fetched.
+        if (value == m_logo) return;
+        m_logo = value;
+        ShowLogo();
+    }
+
+    winrt::fire_and_forget ContinueCard::ShowLogo()
+    {
+        auto const lifetime = get_strong();
+        auto const request = ++m_logoRequest;
+        HideLogo();
+        std::wstring const online{ m_logo };
+        if (online.empty()) co_return;
+        if (!m_logoClient) m_logoClient = winrt::Windows::Web::Http::HttpClient{};
+        winrt::Microsoft::UI::Xaml::Media::ImageSource logo{ nullptr };
+        try
+        {
+            logo = co_await ::HaloDesktop::Views::LoadCardLogoAsync(m_logoClient, std::filesystem::path{}, online, LogoDecodeHeight);
+        }
+        catch (...)
+        {
+            // Offline, or a logo that would not decode: the still shows as it was.
+        }
+        // A newer logo was asked for while this one loaded, or the card was
+        // recycled for another title.
+        if (request != m_logoRequest || !logo) co_return;
+        try
+        {
+            LogoImage().Source(logo);
+            LogoImage().Opacity(1.0);
+            LogoScrim().Opacity(1.0);
+        }
+        catch (winrt::hresult_error const&)
+        {
+        }
+    }
+
+    void ContinueCard::HideLogo()
+    {
+        try
+        {
+            LogoImage().Source(nullptr);
+            LogoImage().Opacity(0.0);
+            LogoScrim().Opacity(0.0);
+        }
+        catch (winrt::hresult_error const&)
+        {
+        }
     }
 
     winrt::hstring ContinueCard::EpisodeTag() const { return m_episodeTag; }
@@ -149,6 +214,11 @@ namespace winrt::HaloDesktop::implementation
             row && row.Height().Value != height)
         {
             row.Height(Microsoft::UI::Xaml::GridLengthHelper::FromPixels(height));
+        }
+        if (auto const logo = LogoImage())
+        {
+            logo.MaxWidth(std::round(width * 0.45));
+            logo.MaxHeight(std::round(height * 0.26));
         }
     }
 

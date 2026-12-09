@@ -59,6 +59,8 @@ namespace HaloDesktop::Services
         {
             LandscapeArtworkSet Artwork;
             std::unordered_map<std::wstring, winrt::hstring> EpisodeTitles;
+            // The title's logo, drawn over the card's still; empty for none.
+            winrt::hstring Logo;
         };
 
         static void Apply(winrt::HaloDesktop::ContinueItem const& item, ResolvedMeta const& resolved);

@@ -73,6 +73,30 @@
         <Grid>
           <local:PlaceholderArt x:Name="StillPlaceholder" ArtCornerRadius="{StaticResource HaloArtCornerRadius}" />
           <local:ArtworkImage x:Name="Still" Placeholder="{x:Bind StillPlaceholder}" />
+          <!--
+            The title's logo at the still's foot, on a dark fade so it reads on
+            any picture in either theme. Both stay hidden until the logo has
+            decoded, so a title without one keeps the still as it was. Its size
+            follows the card (ApplyWidth): at most 45% of the width, so it never
+            reaches the time left in the other corner, and 26% of the height.
+          -->
+          <Border x:Name="LogoScrim" IsHitTestVisible="False" Opacity="0">
+            <Border.Background>
+              <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                <GradientStop Offset="0.4" Color="#00000000" />
+                <GradientStop Offset="1" Color="#A8000000" />
+              </LinearGradientBrush>
+            </Border.Background>
+          </Border>
+          <Image
+            x:Name="LogoImage"
+            Margin="14,0,14,14"
+            HorizontalAlignment="Left"
+            VerticalAlignment="Bottom"
+            AutomationProperties.AccessibilityView="Raw"
+            IsHitTestVisible="False"
+            Opacity="0"
+            Stretch="Uniform" />
           <local:TagChip x:Name="EpisodeChip" Margin="8" HorizontalAlignment="Left" VerticalAlignment="Top" />
           <local:TagChip x:Name="TimeLeftChip" Margin="8" HorizontalAlignment="Right" VerticalAlignment="Bottom" />
           <!--
