@@ -49,13 +49,6 @@ namespace winrt::HaloDesktop::implementation
         if (auto text = FindName(L"TitleText").try_as<Microsoft::UI::Xaml::Controls::TextBlock>()) text.Text(value);
     }
 
-    winrt::hstring ContinueCard::Meta() const { return m_meta; }
-    void ContinueCard::Meta(winrt::hstring const& value)
-    {
-        m_meta = value;
-        if (auto text = FindName(L"MetaText").try_as<Microsoft::UI::Xaml::Controls::TextBlock>()) text.Text(value);
-    }
-
     winrt::hstring ContinueCard::Art() const { return m_art; }
     void ContinueCard::Art(winrt::hstring const& value)
     {

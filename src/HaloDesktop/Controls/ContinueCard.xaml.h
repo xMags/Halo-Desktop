@@ -23,8 +23,6 @@ namespace winrt::HaloDesktop::implementation
 
         [[nodiscard]] winrt::hstring Title() const;
         void Title(winrt::hstring const& value);
-        [[nodiscard]] winrt::hstring Meta() const;
-        void Meta(winrt::hstring const& value);
         [[nodiscard]] winrt::hstring Art() const;
         void Art(winrt::hstring const& value);
         [[nodiscard]] winrt::hstring Logo() const;
@@ -58,7 +56,6 @@ namespace winrt::HaloDesktop::implementation
         void HideLogo();
 
         winrt::hstring m_title;
-        winrt::hstring m_meta;
         winrt::hstring m_art;
         winrt::hstring m_logo;
         std::uint64_t m_logoRequest{};

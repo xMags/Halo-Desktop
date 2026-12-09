@@ -42,7 +42,6 @@
       <Grid.RowDefinitions>
         <RowDefinition x:Name="ArtRow" Height="151" />
         <RowDefinition Height="Auto" />
-        <RowDefinition Height="Auto" />
       </Grid.RowDefinitions>
       <!--
         The hover shadow fades in with the stroke. The fade and the shadow sit on
@@ -150,12 +149,6 @@
         Margin="1,8,1,0"
         FontSize="{StaticResource HaloFontBody}"
         Foreground="{ThemeResource HaloText1Brush}"
-        TextTrimming="CharacterEllipsis" />
-      <TextBlock
-        x:Name="MetaText"
-        Grid.Row="2"
-        Margin="1,3,1,0"
-        Style="{StaticResource HaloMonoData}"
         TextTrimming="CharacterEllipsis" />
     </Grid>
   </Button>
