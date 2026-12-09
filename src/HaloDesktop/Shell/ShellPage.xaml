@@ -34,6 +34,8 @@
       microsoft/fluentui-system-icons at 6c2c9075cf8952ef48369b2475233b6e9761efed.
       Arrow keys move between destinations (XY focus) without navigating; Enter
       or Space opens one. Tab enters the rail once.
+      Items sit 78 apart (60 tall, 18 between): the most that still clears the
+      account picture at the window's minimum height (640 less the 32 title bar).
     -->
     <Grid x:Name="Rail" Width="{StaticResource HaloRailWidth}" Padding="0,8,0,12">
       <Grid.RowDefinitions>
@@ -43,7 +45,7 @@
 
       <StackPanel
         x:Name="RailItems"
-        Spacing="4"
+        Spacing="18"
         TabFocusNavigation="Once"
         XYFocusKeyboardNavigation="Enabled">
         <controls:NavRailItem
