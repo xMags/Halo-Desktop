@@ -42,5 +42,7 @@ namespace HaloDesktop::Views
         winrt::Microsoft::UI::Xaml::Controls::Grid m_host{ nullptr };
         std::vector<Bar> m_bars;
         bool m_applied{};
+        // The strip's height, from the page; a fraction of 1 fills it.
+        double m_height{};
     };
 }

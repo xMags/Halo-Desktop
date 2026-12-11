@@ -4,14 +4,16 @@
 #include "Services/DownloadsLogicPolicy.h"
 
 #include <chrono>
+#include <cmath>
 #include <winrt/Microsoft.UI.Xaml.Data.h>
 #include <winrt/Microsoft.UI.Xaml.Media.h>
 #include <winrt/Windows.UI.ViewManagement.h>
 
 namespace
 {
-    // `.dl-chart { height: 76px }`; the host grid is drawn at this height.
-    constexpr double ChartHeight = 76.0;
+    // The strip's height when the page sets none: DownloadsPage.xaml gives
+    // ChartHost its height, and the bars are measured against that.
+    constexpr double FallbackChartHeight = 56.0;
     constexpr std::chrono::milliseconds EaseDuration{ 500 };
 
     bool AnimationsEnabled() noexcept
@@ -35,6 +37,9 @@ namespace HaloDesktop::Views
     {
         if (m_host || !host || !brushSource) return;
         m_host = host;
+        // A bar at full share fills the strip and never draws past it.
+        auto const declared = host.Height();
+        m_height = std::isfinite(declared) && declared > 0.0 ? declared : FallbackChartHeight;
         auto const slots = Services::DownloadsLogic::ThroughputSlots;
         m_bars.reserve(slots);
         for (std::size_t slot = 0; slot < slots; ++slot)
@@ -46,7 +51,7 @@ namespace HaloDesktop::Views
             winrt::Microsoft::UI::Xaml::Controls::Border bar;
             bar.VerticalAlignment(winrt::Microsoft::UI::Xaml::VerticalAlignment::Bottom);
             bar.CornerRadius(winrt::Microsoft::UI::Xaml::CornerRadius{ 3.0, 3.0, 1.0, 1.0 });
-            bar.Height(ViewModels::DownloadsPresentation::ChartFloor * ChartHeight);
+            bar.Height(ViewModels::DownloadsPresentation::ChartFloor * m_height);
             bar.IsHitTestVisible(false);
             winrt::Microsoft::UI::Xaml::Data::Binding fill;
             fill.Source(brushSource);
@@ -69,12 +74,12 @@ namespace HaloDesktop::Views
             try
             {
                 bar.Element.Opacity(bars[index].Opacity);
-                Ease(bar, bars[index].Fraction * ChartHeight, animate);
+                Ease(bar, bars[index].Fraction * m_height, animate);
             }
             catch (winrt::hresult_error const&)
             {
                 // Decoration only: a bar that cannot ease is drawn at its height.
-                try { bar.Element.Height(bars[index].Fraction * ChartHeight); } catch (...) {}
+                try { bar.Element.Height(bars[index].Fraction * m_height); } catch (...) {}
             }
         }
         m_applied = true;
