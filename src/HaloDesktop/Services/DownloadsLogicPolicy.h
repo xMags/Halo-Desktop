@@ -32,9 +32,8 @@ namespace HaloDesktop::Services::DownloadsLogic
 
     [[nodiscard]] std::wstring DownloadStatusLabel(DownloadStatus status, std::optional<DownloadFailureCode> failure);
 
-    // The short sentence other screens print for a failure; empty for none.
-    // The Downloads page prints the engine's own sentences instead
-    // (`Downloads::FailureMessage`).
+    // The sentence for a failure, empty for none: the engine's own
+    // (`Downloads::FailureMessage`), as the Downloads page prints it.
     [[nodiscard]] std::optional<std::wstring> DownloadFailureMessage(std::optional<DownloadFailureCode> failure);
 
     // Whole seconds left at the current rate, rounded up; empty when the size

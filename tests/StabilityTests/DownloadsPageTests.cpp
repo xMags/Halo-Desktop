@@ -135,8 +135,8 @@ namespace
 
     void TestFailureAndEta()
     {
-        Require(Logic::DownloadFailureMessage(DownloadFailureCode::SourceExpired) == L"This source expired. Choose a source again to continue.",
-            "the expired-source sentence changed");
+        Require(Logic::DownloadFailureMessage(DownloadFailureCode::SourceExpired) == L"This source has expired. Choose a source again to continue.",
+            "a failure was worded unlike the Downloads page");
         Require(!Logic::DownloadFailureMessage(std::nullopt).has_value(), "no failure had a sentence");
         Require(Logic::DownloadEtaSeconds(1000, 400, 100) == 6u, "time left was not six seconds");
         Require(!Logic::DownloadEtaSeconds(0, 0, 100).has_value(), "an unknown size had a time left");
