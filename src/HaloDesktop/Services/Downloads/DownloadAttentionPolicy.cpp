@@ -213,11 +213,15 @@ namespace HaloDesktop::Services::Downloads
             if (record.Status == DownloadStatus::Done)
             {
                 if (unfinished.contains(record.JobId)) finished.push_back(record.JobId);
+                continue;
             }
-            else
+            // A finished file that went missing was announced when it finished;
+            // finding it again later is not a second arrival.
+            if (record.Status == DownloadStatus::Failed && record.Failure == DownloadFailureCode::MissingFile)
             {
-                stillUnfinished.insert(record.JobId);
+                continue;
             }
+            stillUnfinished.insert(record.JobId);
         }
         unfinished = std::move(stillUnfinished);
         return finished;

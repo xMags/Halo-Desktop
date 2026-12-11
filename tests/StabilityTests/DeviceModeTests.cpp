@@ -793,6 +793,24 @@ namespace
 
         std::vector<Downloads::DownloadRecord> arrived{ Sized(L"other", DownloadStatus::Done, 1, 1) };
         Require(Downloads::TakeNewlyFinished(arrived, unfinished).empty(), "a list that arrived done announced itself");
+
+        // A finished file that went missing and came back is not announced again;
+        // any other failure was never finished, so its retry still is.
+        std::set<std::wstring, std::less<>> seen;
+        auto film = Sized(L"film", DownloadStatus::Done, 1, 1);
+        Require(Downloads::TakeNewlyFinished(std::vector{ film }, seen).empty(), "a finished film announced itself");
+        film.Status = DownloadStatus::Failed;
+        film.Failure = Downloads::DownloadFailureCode::MissingFile;
+        Require(Downloads::TakeNewlyFinished(std::vector{ film }, seen).empty(), "a missing file announced itself");
+        film.Status = DownloadStatus::Done;
+        film.Failure.reset();
+        Require(Downloads::TakeNewlyFinished(std::vector{ film }, seen).empty(), "a file found again announced itself as new");
+        auto retried = Sized(L"retried", DownloadStatus::Failed, 1, 2);
+        retried.Failure = Downloads::DownloadFailureCode::Network;
+        Require(Downloads::TakeNewlyFinished(std::vector{ retried }, seen).empty(), "a failed download announced itself");
+        retried.Status = DownloadStatus::Done;
+        Require(Downloads::TakeNewlyFinished(std::vector{ retried }, seen) == std::vector<std::wstring>{ L"retried" },
+            "a retried download that finished was not announced");
     }
 
     // The finished-download notification: the title cannot change its shape,
