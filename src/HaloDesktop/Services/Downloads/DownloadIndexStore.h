@@ -23,7 +23,7 @@ namespace HaloDesktop::Services::Downloads
         std::filesystem::path DefaultDownloadDirectory;
     };
 
-    // The index on disk was written by a newer Halo Desktop, in a format this
+    // The index on disk was written by a newer Halo Ember, in a format this
     // build does not know. It is never rewritten, set aside or emptied: every
     // load, and so every change (each one loads first), fails with this, and
     // the file waits for a build that can read it. The text is shown as it is.

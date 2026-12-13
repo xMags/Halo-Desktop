@@ -89,7 +89,7 @@ namespace
         };
     }
 
-    // A preferences file a newer Halo Desktop wrote: never replaced, so a
+    // A preferences file a newer Halo Ember wrote: never replaced, so a
     // change made by this build is refused and the file waits for that build.
     class NewerPreferencesError final : public std::runtime_error
     {

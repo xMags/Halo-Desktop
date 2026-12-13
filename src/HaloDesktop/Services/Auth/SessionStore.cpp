@@ -276,7 +276,7 @@ namespace HaloDesktop::Services::Auth
         }
 
         // Read and decrypted, but not a session this build knows: a sign-in
-        // saved by a newer Halo Desktop, or a damaged one. It stays on disk and
+        // saved by a newer Halo Ember, or a damaged one. It stays on disk and
         // reads as signed out for this launch. Leaving it is safe: every
         // sign-in overwrites this file and every sign-out clears it.
         co_return std::nullopt;
