@@ -12,17 +12,27 @@ Add-Type -AssemblyName System.Drawing
 # (32, 34) passes behind the bars at the top and in front of them at the bottom, with
 # the bars cut clear of the front half.
 #
-# The icon has no tile: it sits straight on the taskbar, so the ring is the accent
-# blue rather than the theme's ink, which reads on light and dark taskbars alike.
-# Bars #4CC2FF (the dark theme's accent), ring #0067C0.
+# Halo Ember's logo: the mark on a dark, warm rounded tile, so it keeps the same
+# shape and contrast on light and dark taskbars and any wallpaper. The tile is a
+# radial glow from #3A1A14 (above the centre) to #140B0A; the bars run from amber
+# #FFB347 at the top through #FF6A3D to red #E5484D at the base, like a coal; the
+# ring is a deep ember red, #A31D1D. The mark fills 80% of the tile.
 #
 # GDI+ fills regions without antialiasing, so every asset is drawn at eight times its
 # size and scaled down with a prefiltering bicubic resample.
 
 $assetsDirectory = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\src\HaloDesktop\Assets'))
 
-$barColor = [System.Drawing.Color]::FromArgb(255, 0x4C, 0xC2, 0xFF)
-$ringColor = [System.Drawing.Color]::FromArgb(255, 0x00, 0x67, 0xC0)
+$barColors = @(
+    [System.Drawing.Color]::FromArgb(255, 0xFF, 0xB3, 0x47),
+    [System.Drawing.Color]::FromArgb(255, 0xFF, 0x6A, 0x3D),
+    [System.Drawing.Color]::FromArgb(255, 0xE5, 0x48, 0x4D))
+$ringColor = [System.Drawing.Color]::FromArgb(255, 0xA3, 0x1D, 0x1D)
+$tileGlow = [System.Drawing.Color]::FromArgb(255, 0x3A, 0x1A, 0x14)
+$tileEdge = [System.Drawing.Color]::FromArgb(255, 0x14, 0x0B, 0x0A)
+# The mark's share of the tile, and the tile's corner radius as a share of its side.
+$markInTile = 0.80
+$tileRadius = 0.223
 $supersample = 8
 # The mark fills 98% of its square, so the ring's round caps never touch the edge.
 $markFill = 0.98
@@ -81,7 +91,15 @@ function Draw-Mark($graphics, [double] $left, [double] $top, [double] $markPixel
     $bandPen.StartCap = [System.Drawing.Drawing2D.LineCap]::Round
     $bandPen.EndCap = [System.Drawing.Drawing2D.LineCap]::Round
     $band = $front.Clone()
-    $barBrush = [System.Drawing.SolidBrush]::new($barColor)
+    # Top to bottom over the bars' height (y 7 to 57 in mark units).
+    $barBrush = [System.Drawing.Drawing2D.LinearGradientBrush]::new(
+        [System.Drawing.PointF]::new(0.0, 7.0), [System.Drawing.PointF]::new(0.0, 57.0),
+        $barColors[0], $barColors[2])
+    $blend = [System.Drawing.Drawing2D.ColorBlend]::new(3)
+    $blend.Colors = $barColors
+    $blend.Positions = [single[]]@(0.0, 0.5, 1.0)
+    $barBrush.InterpolationColors = $blend
+    $barBrush.WrapMode = [System.Drawing.Drawing2D.WrapMode]::TileFlipXY
     $region = $null
     try {
         $graphics.DrawPath($ringPen, $back)
@@ -104,11 +122,50 @@ function Draw-Mark($graphics, [double] $left, [double] $top, [double] $markPixel
     }
 }
 
-# A transparent canvas of $Width x $Height with the mark centred at $MarkSize.
-function New-MarkBitmap([int] $Width, [int] $Height, [int] $MarkSize) {
-    if ($MarkSize -gt $Width -or $MarkSize -gt $Height) {
-        throw "A $MarkSize px mark does not fit a $Width x $Height asset."
+# The tile: a rounded square of $tilePixels at ($left, $top), in canvas pixels.
+function Draw-Tile($graphics, [double] $left, [double] $top, [double] $tilePixels) {
+    $radius = $tilePixels * $tileRadius
+    $diameter = $radius * 2.0
+    $shape = [System.Drawing.Drawing2D.GraphicsPath]::new()
+    $shape.AddArc([System.Drawing.RectangleF]::new($left, $top, $diameter, $diameter), 180.0, 90.0)
+    $shape.AddArc([System.Drawing.RectangleF]::new($left + $tilePixels - $diameter, $top, $diameter, $diameter), 270.0, 90.0)
+    $shape.AddArc([System.Drawing.RectangleF]::new($left + $tilePixels - $diameter, $top + $tilePixels - $diameter, $diameter, $diameter), 0.0, 90.0)
+    $shape.AddArc([System.Drawing.RectangleF]::new($left, $top + $tilePixels - $diameter, $diameter, $diameter), 90.0, 90.0)
+    $shape.CloseFigure()
+    # The glow: centred above the middle, fading to the edge colour over 0.8 of
+    # the side. The edge colour is laid first, so the corners the glow's circle
+    # misses are not left empty.
+    $glowRadius = $tilePixels * 0.8
+    $glowShape = [System.Drawing.Drawing2D.GraphicsPath]::new()
+    $glowShape.AddEllipse([System.Drawing.RectangleF]::new(
+        $left + $tilePixels * 0.5 - $glowRadius, $top + $tilePixels * 0.35 - $glowRadius,
+        $glowRadius * 2.0, $glowRadius * 2.0))
+    $edgeBrush = [System.Drawing.SolidBrush]::new($tileEdge)
+    $glowBrush = [System.Drawing.Drawing2D.PathGradientBrush]::new($glowShape)
+    $state = $graphics.Save()
+    try {
+        $glowBrush.CenterColor = $tileGlow
+        $glowBrush.SurroundColors = [System.Drawing.Color[]]@($tileEdge)
+        $graphics.FillPath($edgeBrush, $shape)
+        $graphics.SetClip($shape)
+        $graphics.FillPath($glowBrush, $glowShape)
     }
+    finally {
+        $graphics.Restore($state)
+        $glowBrush.Dispose()
+        $edgeBrush.Dispose()
+        $glowShape.Dispose()
+        $shape.Dispose()
+    }
+}
+
+# A transparent canvas of $Width x $Height with the tile centred at $TileSize and
+# the mark inside it.
+function New-MarkBitmap([int] $Width, [int] $Height, [int] $TileSize) {
+    if ($TileSize -gt $Width -or $TileSize -gt $Height) {
+        throw "A $TileSize px tile does not fit a $Width x $Height asset."
+    }
+    $MarkSize = $TileSize * $markInTile
 
     $large = [System.Drawing.Bitmap]::new(
         $Width * $supersample,
@@ -119,6 +176,9 @@ function New-MarkBitmap([int] $Width, [int] $Height, [int] $MarkSize) {
         $graphics.Clear([System.Drawing.Color]::Transparent)
         $graphics.SmoothingMode = [System.Drawing.Drawing2D.SmoothingMode]::AntiAlias
         $graphics.PixelOffsetMode = [System.Drawing.Drawing2D.PixelOffsetMode]::HighQuality
+        $tileLeft = ($Width - $TileSize) / 2.0
+        $tileTop = ($Height - $TileSize) / 2.0
+        Draw-Tile $graphics ($tileLeft * $supersample) ($tileTop * $supersample) ($TileSize * $supersample)
         $left = ($Width - $MarkSize) / 2.0
         $top = ($Height - $MarkSize) / 2.0
         Draw-Mark $graphics $left $top $MarkSize $supersample
@@ -170,10 +230,10 @@ function New-HaloAsset {
         [int] $Height,
 
         [Parameter(Mandatory)]
-        [int] $MarkSize
+        [int] $TileSize
     )
 
-    $bitmap = New-MarkBitmap $Width $Height $MarkSize
+    $bitmap = New-MarkBitmap $Width $Height $TileSize
     try {
         $bitmap.Save((Join-Path $assetsDirectory $Name), [System.Drawing.Imaging.ImageFormat]::Png)
     }
@@ -241,16 +301,16 @@ function New-HaloIcon {
     }
 }
 
-# The mark on its own, for the README.
-New-HaloAsset -Name 'halo-mark.png' -Width 260 -Height 260 -MarkSize 260
+# The logo on its own, for the README.
+New-HaloAsset -Name 'halo-mark.png' -Width 260 -Height 260 -TileSize 260
 
-New-HaloAsset -Name 'LockScreenLogo.scale-200.png' -Width 48 -Height 48 -MarkSize 38
-New-HaloAsset -Name 'StoreLogo.png' -Width 50 -Height 50 -MarkSize 40
-New-HaloAsset -Name 'Square44x44Logo.targetsize-24_altform-unplated.png' -Width 24 -Height 24 -MarkSize 20
-New-HaloAsset -Name 'Square44x44Logo.scale-200.png' -Width 88 -Height 88 -MarkSize 68
-New-HaloAsset -Name 'Square150x150Logo.scale-200.png' -Width 300 -Height 300 -MarkSize 220
-New-HaloAsset -Name 'Wide310x150Logo.scale-200.png' -Width 620 -Height 300 -MarkSize 220
-New-HaloAsset -Name 'SplashScreen.scale-200.png' -Width 1240 -Height 600 -MarkSize 240
+New-HaloAsset -Name 'LockScreenLogo.scale-200.png' -Width 48 -Height 48 -TileSize 38
+New-HaloAsset -Name 'StoreLogo.png' -Width 50 -Height 50 -TileSize 40
+New-HaloAsset -Name 'Square44x44Logo.targetsize-24_altform-unplated.png' -Width 24 -Height 24 -TileSize 20
+New-HaloAsset -Name 'Square44x44Logo.scale-200.png' -Width 88 -Height 88 -TileSize 68
+New-HaloAsset -Name 'Square150x150Logo.scale-200.png' -Width 300 -Height 300 -TileSize 220
+New-HaloAsset -Name 'Wide310x150Logo.scale-200.png' -Width 620 -Height 300 -TileSize 220
+New-HaloAsset -Name 'SplashScreen.scale-200.png' -Width 1240 -Height 600 -TileSize 240
 
 # Used for the executable's own icon, the installer, and the shortcuts it
 # creates. Explorer, the taskbar, and the Alt+Tab list each pick a different
