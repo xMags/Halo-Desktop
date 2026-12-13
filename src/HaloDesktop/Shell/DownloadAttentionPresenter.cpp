@@ -17,7 +17,7 @@ namespace
 
     // Halo's identity for notifications, and how Windows shows it.
     constexpr wchar_t AppUserModelId[] = L"HaloDesktop.App";
-    constexpr wchar_t DisplayName[] = L"Halo Desktop";
+    constexpr wchar_t DisplayName[] = L"Halo Ember";
     // Enough for a long session's finished downloads to stay clickable.
     constexpr std::size_t KeptToasts = 16;
     constexpr wchar_t KeySeparator = static_cast<wchar_t>(0x5C);

@@ -19,7 +19,7 @@
         VerticalAlignment="Center"
         FontSize="{StaticResource HaloFontLabel}"
         Foreground="{ThemeResource HaloText2Brush}"
-        Text="Halo Desktop" />
+        Text="Halo Ember" />
     </StackPanel>
   </Grid>
 </UserControl>

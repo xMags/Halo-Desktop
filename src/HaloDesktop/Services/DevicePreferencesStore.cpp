@@ -95,7 +95,7 @@ namespace
     {
     public:
         NewerPreferencesError()
-            : std::runtime_error{ "These preferences were saved by a newer version of Halo Desktop." }
+            : std::runtime_error{ "These preferences were saved by a newer version of Halo Ember." }
         {
         }
     };

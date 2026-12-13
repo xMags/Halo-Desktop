@@ -23,11 +23,11 @@ BEGIN
         BLOCK "040904b0"
         BEGIN
             VALUE "CompanyName", "Last Projects"
-            VALUE "FileDescription", "Halo Desktop"
+            VALUE "FileDescription", "Halo Ember"
             VALUE "FileVersion", "1.1.0"
             VALUE "InternalName", "HaloDesktop"
             VALUE "OriginalFilename", "HaloDesktop.exe"
-            VALUE "ProductName", "Halo Desktop"
+            VALUE "ProductName", "Halo Ember"
             VALUE "ProductVersion", "1.1.0"
         END
     END

@@ -31,7 +31,7 @@ namespace HaloDesktop::Services::Downloads
     {
     public:
         NewerDownloadIndexError()
-            : std::runtime_error{ "These downloads were saved by a newer version of Halo Desktop. Update Halo Desktop to manage them." }
+            : std::runtime_error{ "These downloads were saved by a newer version of Halo Ember. Update Halo Ember to manage them." }
         {
         }
     };

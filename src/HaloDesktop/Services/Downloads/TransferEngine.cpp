@@ -521,8 +521,8 @@ namespace HaloDesktop::Services::Downloads
             try
             {
                 launchRecovery(
-                    L"These downloads were saved by a newer version of Halo Desktop. "
-                    L"Update Halo Desktop to see them. Nothing was changed.");
+                    L"These downloads were saved by a newer version of Halo Ember. "
+                    L"Update Halo Ember to see them. Nothing was changed.");
             }
             catch (...)
             {

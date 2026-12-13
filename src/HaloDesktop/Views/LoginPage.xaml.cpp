@@ -260,7 +260,7 @@ namespace winrt::HaloDesktop::implementation
                 XamlRoot(),
                 ActualTheme(),
                 L"Help could not be opened",
-                L"Open the Halo Desktop issues page in a browser and try again.");
+                L"Open the Halo Ember issues page in a browser and try again.");
             dialog.CloseButtonText(L"Close");
             co_await dialog.ShowAsync();
         }

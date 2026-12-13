@@ -460,7 +460,7 @@
               <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
               <local:HaloMark VerticalAlignment="Center" Size="20" />
               <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
-                <TextBlock FontSize="{StaticResource HaloFontLabel}" Text="Halo Desktop" />
+                <TextBlock FontSize="{StaticResource HaloFontLabel}" Text="Halo Ember" />
                 <TextBlock FontFamily="{StaticResource HaloMonoFont}" FontSize="{StaticResource HaloFontCaption}" Foreground="{ThemeResource HaloText3Brush}" Text="{x:Bind ViewModel.VersionLine, Mode=OneWay}" TextWrapping="Wrap" />
                 <TextBlock FontSize="{StaticResource HaloFontSmall}" Foreground="{ThemeResource HaloText3Brush}" Text="© 2026 Last Projects &amp; Shy · Source-available license" TextWrapping="Wrap" />
               </StackPanel>
