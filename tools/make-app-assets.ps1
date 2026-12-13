@@ -321,4 +321,7 @@ New-HaloAsset -Name 'SplashScreen.scale-200.png' -Width 1240 -Height 600 -TileSi
 # Used for the executable's own icon, the installer, and the shortcuts it
 # creates. Explorer, the taskbar, and the Alt+Tab list each pick a different
 # size out of this one file, so all of them are present.
-New-HaloIcon -Name 'Halo.ico' -Sizes @(16, 20, 24, 32, 40, 48, 64, 128, 256)
+# Besides the usual sizes, a frame for the taskbar at each display scale (24 logical
+# pixels: 30, 36, 42 at 125, 150, 175%) and the larger shell views (60, 72), which
+# WindowSizing loads by exact size so Windows never scales one and blurs it.
+New-HaloIcon -Name 'Halo.ico' -Sizes @(16, 20, 24, 30, 32, 36, 40, 42, 48, 60, 64, 72, 128, 256)
