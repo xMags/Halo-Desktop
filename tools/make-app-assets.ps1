@@ -12,11 +12,11 @@ Add-Type -AssemblyName System.Drawing
 # (32, 34) passes behind the bars at the top and in front of them at the bottom, with
 # the bars cut clear of the front half.
 #
-# Halo Ember's logo: the mark on a dark, warm rounded tile. The README and the app
-# itself show it on the tile; the icons Windows shows (the executable, shortcuts,
-# the taskbar, Start and notifications) are the bare mark, which reads on light
-# and dark taskbars alike. The tile is a
-# radial glow from #3A1A14 (above the centre) to #140B0A; the bars run from amber
+# Halo Ember's logo is the bare mark everywhere: the README, the app, and the icons
+# Windows shows (the executable, shortcuts, the taskbar, Start and notifications),
+# where it reads on light and dark taskbars alike. Without -NoTile an asset is
+# drawn on a dark, warm rounded tile instead, a radial glow from #3A1A14 (above
+# the centre) to #140B0A. The bars run from amber
 # #FFB347 at the top through #FF6A3D to red #E5484D at the base, like a coal; the
 # ring is a deep ember red, #A31D1D. The mark fills 80% of the tile.
 #
@@ -308,7 +308,7 @@ function New-HaloIcon {
 }
 
 # The logo on its own, for the README.
-New-HaloAsset -Name 'halo-mark.png' -Width 260 -Height 260 -TileSize 260
+New-HaloAsset -Name 'halo-mark.png' -Width 512 -Height 512 -TileSize 512 -NoTile
 
 New-HaloAsset -Name 'LockScreenLogo.scale-200.png' -Width 48 -Height 48 -TileSize 38 -NoTile
 New-HaloAsset -Name 'StoreLogo.png' -Width 50 -Height 50 -TileSize 40 -NoTile
