@@ -21,6 +21,22 @@ namespace
         return std::filesystem::path{ path.get() };
     }
 
+    // %LOCALAPPDATA%\Halo Ember. A PC that already has data under the app's
+    // former name, Halo Desktop, keeps using it: the download index records each
+    // file's full path, so moving that folder would orphan every download in it.
+    std::filesystem::path DefaultRoot()
+    {
+        auto const base = CurrentUserLocalAppData();
+        auto root = base / L"Halo Ember";
+        auto legacy = base / L"Halo Desktop";
+        std::error_code error;
+        if (!std::filesystem::exists(root, error) && std::filesystem::is_directory(legacy, error))
+        {
+            return legacy;
+        }
+        return root;
+    }
+
     void CreateDirectory(std::filesystem::path const& path)
     {
         std::error_code error;
@@ -37,7 +53,7 @@ namespace
 namespace HaloDesktop::Storage
 {
     AppStoragePaths::AppStoragePaths()
-        : AppStoragePaths(CurrentUserLocalAppData() / L"Halo Desktop")
+        : AppStoragePaths(DefaultRoot())
     {
     }
 

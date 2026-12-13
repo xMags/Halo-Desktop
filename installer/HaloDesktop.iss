@@ -1,4 +1,4 @@
-; Halo Desktop installer.
+; Halo Ember installer.
 ;
 ; Build it with tools\Build-Installer.ps1 rather than by opening this file in
 ; the Inno Setup IDE. That script verifies the pinned native payloads and the
@@ -14,7 +14,7 @@
 
 ; "Halo" alone belongs to the cross-platform Halo app, which installs its own
 ; "Halo" Start Menu entry. This one keeps "Desktop" so the two never collide.
-#define AppName "Halo Desktop"
+#define AppName "Halo Ember"
 #define AppPublisher "lastprojects"
 #define AppWebsite "https://lastprojects.com"
 #define AppExeName "HaloDesktop.exe"
@@ -46,7 +46,7 @@ VersionInfoCompany={#AppPublisher}
 
 ; {autopf} follows PrivilegesRequired. With an all-users install below it is
 ; always Program Files.
-DefaultDirName={autopf}\Halo Desktop
+DefaultDirName={autopf}\Halo Ember
 DefaultGroupName={#AppName}
 DisableProgramGroupPage=yes
 DisableDirPage=auto
@@ -194,10 +194,14 @@ begin
   DeleteFile(ShortcutPath);
 end;
 
+// The same for the "Halo Desktop" shortcuts of versions before the app became
+// Halo Ember.
 procedure RemovePreRenameShortcuts;
 begin
   RemoveShortcutIfOurs(ExpandConstant('{autoprograms}\Halo.lnk'));
   RemoveShortcutIfOurs(ExpandConstant('{autodesktop}\Halo.lnk'));
+  RemoveShortcutIfOurs(ExpandConstant('{autoprograms}\Halo Desktop.lnk'));
+  RemoveShortcutIfOurs(ExpandConstant('{autodesktop}\Halo Desktop.lnk'));
 end;
 
 procedure CurStepChanged(CurStep: TSetupStep);
@@ -229,12 +233,16 @@ begin
     // LocalAppData. That is the right directory whenever the person removing
     // Halo is the person who used it, and there is no dependable way to find
     // another account's data from here, so a mismatch keeps the data instead.
-    DataDirectory := ExpandConstant('{localappdata}\Halo Desktop');
+    // Halo Ember's own folder, or on a PC that used the app before it was
+    // renamed, the Halo Desktop folder it goes on using.
+    DataDirectory := ExpandConstant('{localappdata}\Halo Ember');
+    if not DirExists(DataDirectory) then
+      DataDirectory := ExpandConstant('{localappdata}\Halo Desktop');
     if DirExists(DataDirectory) then
     begin
-      if MsgBox('Also remove your Halo Desktop data?' + #13#10 + #13#10 +
+      if MsgBox('Also remove your Halo Ember data?' + #13#10 + #13#10 +
                 DataDirectory + #13#10 + #13#10 +
-                'This removes your sign-in, settings, watch history, and downloads in Halo Desktop''s default folder.' + #13#10 +
+                'This removes your sign-in, settings, watch history, and downloads in Halo Ember''s default folder.' + #13#10 +
                 'Downloads in a folder you chose are kept.' + #13#10 +
                 'Choose No to keep it for a future reinstall.',
                 mbConfirmation, MB_YESNO or MB_DEFBUTTON2) = IDYES then

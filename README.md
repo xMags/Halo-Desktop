@@ -22,7 +22,7 @@
   <img src=".github/screenshots/home.png" alt="Halo Ember Home page" width="900" />
 </p>
 
-Halo Ember is the experimental branch of Halo for Windows. It is where new ideas are tried first, and it is planned to ship with Last Video Player once it is ready. Until then it installs and runs under its current name, Halo Desktop.
+Halo Ember is the experimental branch of Halo for Windows. It is where new ideas are tried first, and it is planned to ship with Last Video Player once it is ready.
 
 Halo Ember browses catalogs, plays streams, downloads for offline viewing and keeps your library and watch progress. It is built with C++/WinRT and WinUI 3, with libmpv for playback. There is no browser or web view inside.
 
@@ -49,7 +49,7 @@ It works in two ways:
 
 1. Download the latest installer from the [Releases page](https://github.com/xMags/Halo-Ember/releases). Choose the ARM64 installer for ARM devices, otherwise the standard one.
 2. Run it. The installer is not signed, so Windows SmartScreen may warn you: choose **More info**, then **Run anyway**.
-3. Open **Halo Desktop** from the Start menu.
+3. Open **Halo Ember** from the Start menu.
 
 Requires Windows 11. Updates are installed the same way, and your data is kept.
 
@@ -126,7 +126,7 @@ When you are signed in, addons your server provides are listed under **For every
 
 ## Privacy and local data
 
-- App data is stored in `%LOCALAPPDATA%\Halo Desktop`. Installing and updating never touch it, and uninstalling keeps it unless you choose otherwise.
+- App data is stored in `%LOCALAPPDATA%\Halo Ember` (on a PC that used the app before it was renamed, in its earlier `%LOCALAPPDATA%\Halo Desktop`). Installing and updating never touch it, and uninstalling keeps it unless you choose otherwise.
 - Sign-in details, addon addresses added without an account, and download links are encrypted with Windows data protection (DPAPI).
 - Downloads belong to the account that made them and are hidden after sign-out.
 - Discord Rich Presence is optional. It shares the title you are watching and, when one is publicly available, its poster. It never shares stream links, account details or addon information.
