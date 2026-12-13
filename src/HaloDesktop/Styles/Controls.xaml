@@ -5,13 +5,14 @@
   xmlns:local="using:HaloDesktop">
 
   <!--
-    One destination of the shell's rail (NavRailItem): at rest a light
-    outline glyph over a short label in a 64 by 60 tile; lit, a solid tile with
-    the filled glyph alone, centred, in the accent. The swap is instant both
-    ways; only the lit tile fades in, over 130ms, and the glyph then plays its
-    item's motion (NavRailItem). The rail's one pill moves on its own
-    (ShellPage::MoveRailIndicator). Glyphs are drawn at their true size: the
-    paths are 24px Fluent icons whose ink spans about 18px.
+    One destination of the shell's rail (NavRailItem): a light outline glyph,
+    centred alone in a 64 by 60 tile; lit, a solid tile with the filled glyph in
+    the accent. The item names itself only under the pointer: the label fades in
+    under the glyph as the glyph rises 9 to make room, over 150ms, lit or not.
+    Lighting is instant; only the lit tile fades in, over 130ms, and the glyph
+    then plays its item's motion (NavRailItem). The rail's one pill moves on its
+    own (ShellPage::MoveRailIndicator). The paths are 24px Fluent icons, drawn
+    at 1.2 times (28.8) so they read at a glance.
   -->
   <Style x:Key="HaloNavRailItemStyle" TargetType="local:NavRailItem">
     <Setter Property="Width" Value="64" />
@@ -28,33 +29,42 @@
           <Grid x:Name="Root" Background="Transparent">
             <Border x:Name="HoverLayer" Background="{ThemeResource HaloSubtleBrush}" CornerRadius="8" Opacity="0" />
             <Border x:Name="SelectionLayer" Background="{ThemeResource HaloSegmentSelectedBrush}" CornerRadius="8" Opacity="0" />
-            <!-- The glyph sits 9 above centre at rest, making room for the label, and at centre lit. -->
+            <!-- The glyph sits centred, and 9 above centre while the label shows under it. -->
             <Grid
               x:Name="GlyphHost"
-              Width="24"
-              Height="24"
+              Width="28.8"
+              Height="28.8"
               HorizontalAlignment="Center"
               VerticalAlignment="Center">
               <Grid.RenderTransform>
-                <TranslateTransform x:Name="GlyphShift" Y="-9" />
+                <TranslateTransform x:Name="GlyphShift" Y="0" />
               </Grid.RenderTransform>
+              <!-- The 24 design square, scaled to the host as one, so the paths keep their shape. -->
+              <Viewbox Stretch="Uniform">
               <!-- The motion plays on the figure, apart from the shift above, so the two never fight. -->
-              <Grid>
+              <Grid Width="24" Height="24">
                 <Grid.RenderTransform>
                   <CompositeTransform x:Name="GlyphMotion" CenterX="12" CenterY="12" />
                 </Grid.RenderTransform>
+                <!-- The full 24 square, not the ink's bounds, so a glyph that reaches the
+                     edge (the Downloads circle) keeps its antialiased right and bottom edge. -->
                 <Path
                   x:Name="OutlineGlyph"
+                  Width="24"
+                  Height="24"
                   Data="{TemplateBinding Glyph}"
                   Fill="{ThemeResource HaloText3Brush}"
                   Stretch="None" />
                 <Path
                   x:Name="FilledGlyph"
+                  Width="24"
+                  Height="24"
                   Data="{TemplateBinding SelectedGlyph}"
                   Fill="{ThemeResource HaloAccentBrush}"
                   Opacity="0"
                   Stretch="None" />
               </Grid>
+              </Viewbox>
               <ContentPresenter
                 Margin="0,-3,-7,0"
                 HorizontalAlignment="Right"
@@ -69,11 +79,24 @@
               AutomationProperties.AccessibilityView="Raw"
               FontSize="{StaticResource HaloFontCaption}"
               Foreground="{ThemeResource HaloText3Brush}"
+              Opacity="0"
               Text="{TemplateBinding Label}" />
             <VisualStateManager.VisualStateGroups>
               <VisualStateGroup x:Name="CommonStates">
+                <!-- Eases the label and the glyph's rise both ways; setters below switch instantly. -->
+                <VisualStateGroup.Transitions>
+                  <VisualTransition GeneratedDuration="0:0:0.15">
+                    <VisualTransition.GeneratedEasingFunction>
+                      <CubicEase EasingMode="EaseOut" />
+                    </VisualTransition.GeneratedEasingFunction>
+                  </VisualTransition>
+                </VisualStateGroup.Transitions>
                 <VisualState x:Name="Normal" />
                 <VisualState x:Name="PointerOver">
+                  <Storyboard>
+                    <DoubleAnimation Storyboard.TargetName="LabelText" Storyboard.TargetProperty="Opacity" To="1" Duration="0" />
+                    <DoubleAnimation Storyboard.TargetName="GlyphShift" Storyboard.TargetProperty="Y" To="-9" Duration="0" />
+                  </Storyboard>
                   <VisualState.Setters>
                     <Setter Target="HoverLayer.Opacity" Value="1" />
                     <Setter Target="LabelText.Foreground" Value="{ThemeResource HaloText2Brush}" />
@@ -81,10 +104,13 @@
                   </VisualState.Setters>
                 </VisualState>
                 <VisualState x:Name="Pressed">
+                  <Storyboard>
+                    <DoubleAnimation Storyboard.TargetName="LabelText" Storyboard.TargetProperty="Opacity" To="0.7" Duration="0" />
+                    <DoubleAnimation Storyboard.TargetName="GlyphShift" Storyboard.TargetProperty="Y" To="-9" Duration="0" />
+                  </Storyboard>
                   <VisualState.Setters>
                     <Setter Target="HoverLayer.Opacity" Value="1" />
                     <Setter Target="GlyphHost.Opacity" Value="0.7" />
-                    <Setter Target="LabelText.Opacity" Value="0.7" />
                   </VisualState.Setters>
                 </VisualState>
                 <VisualState x:Name="Disabled">
@@ -99,8 +125,6 @@
                     <DoubleAnimation Storyboard.TargetName="SelectionLayer" Storyboard.TargetProperty="Opacity" From="0" To="1" Duration="0:0:0.13" />
                     <DoubleAnimation Storyboard.TargetName="FilledGlyph" Storyboard.TargetProperty="Opacity" To="1" Duration="0" />
                     <DoubleAnimation Storyboard.TargetName="OutlineGlyph" Storyboard.TargetProperty="Opacity" To="0" Duration="0" />
-                    <DoubleAnimation Storyboard.TargetName="LabelText" Storyboard.TargetProperty="Opacity" To="0" Duration="0" />
-                    <DoubleAnimation Storyboard.TargetName="GlyphShift" Storyboard.TargetProperty="Y" To="0" Duration="0" />
                   </Storyboard>
                 </VisualState>
                 <VisualState x:Name="Unchecked" />
