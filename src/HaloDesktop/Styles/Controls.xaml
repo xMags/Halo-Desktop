@@ -46,14 +46,17 @@
                 <Grid.RenderTransform>
                   <CompositeTransform x:Name="GlyphMotion" CenterX="12" CenterY="12" />
                 </Grid.RenderTransform>
-                <!-- The full 24 square, not the ink's bounds, so a glyph that reaches the
-                     edge (the Downloads circle) keeps its antialiased right and bottom edge. -->
+                <!-- A shape is drawn onto a surface the size of its fill, which cut off the
+                     antialiased right and bottom edge of every glyph. The transparent stroke
+                     widens that surface by half a unit all round without drawing anything. -->
                 <Path
                   x:Name="OutlineGlyph"
                   Width="24"
                   Height="24"
                   Data="{TemplateBinding Glyph}"
                   Fill="{ThemeResource HaloText3Brush}"
+                  Stroke="Transparent"
+                  StrokeThickness="1"
                   Stretch="None" />
                 <Path
                   x:Name="FilledGlyph"
@@ -61,6 +64,8 @@
                   Height="24"
                   Data="{TemplateBinding SelectedGlyph}"
                   Fill="{ThemeResource HaloAccentBrush}"
+                  Stroke="Transparent"
+                  StrokeThickness="1"
                   Opacity="0"
                   Stretch="None" />
               </Grid>
