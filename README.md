@@ -1,14 +1,15 @@
 <p align="center">
-  <img src="src/HaloDesktop/Assets/halo-mark.png" width="96" alt="Halo logo" />
+  <img src="src/HaloDesktop/Assets/halo-mark.png" width="96" alt="Halo Ember logo" />
 </p>
 
-<h1 align="center">Halo Desktop</h1>
+<h1 align="center">Halo Ember</h1>
 
 <p align="center">
-  <strong>A native Windows 11 app for Halo, the self-hosted media center.</strong>
+  <strong>An experimental native Windows 11 app for Halo, the self-hosted media center.</strong>
 </p>
 
 <p align="center">
+  <img alt="Experimental" src="https://img.shields.io/badge/status-experimental-FF6A3D?style=flat-square" />
   <img alt="Windows 11" src="https://img.shields.io/badge/Windows-11-0078D4?style=flat-square&logo=windows11&logoColor=white" />
   <img alt="C++" src="https://img.shields.io/badge/C%2B%2B-20-00599C?style=flat-square&logo=cplusplus&logoColor=white" />
   <img alt="WinUI 3" src="https://img.shields.io/badge/UI-WinUI%203-512BD4?style=flat-square" />
@@ -18,10 +19,12 @@
 </p>
 
 <p align="center">
-  <img src=".github/screenshots/home.png" alt="Halo Desktop Home page" width="900" />
+  <img src=".github/screenshots/home.png" alt="Halo Ember Home page" width="900" />
 </p>
 
-Halo Desktop browses catalogs, plays streams, downloads for offline viewing and keeps your library and watch progress. It is built with C++/WinRT and WinUI 3, with libmpv for playback. There is no browser or web view inside.
+Halo Ember is the experimental branch of Halo for Windows. It is where new ideas are tried first, and it is planned to ship with Last Video Player once it is ready. Until then it installs and runs under its current name, Halo Desktop.
+
+Halo Ember browses catalogs, plays streams, downloads for offline viewing and keeps your library and watch progress. It is built with C++/WinRT and WinUI 3, with libmpv for playback. There is no browser or web view inside.
 
 It works in two ways:
 
@@ -182,7 +185,7 @@ Sign in with username `admin` and password `fixture-pass`. Add `--media "C:\path
 
 ## License
 
-Halo Desktop is **source available, not open source**, under the [Last Projects License 1.0](LICENSE).
+Halo Ember is **source available, not open source**, under the [Last Projects License 1.0](LICENSE).
 
 Personal, noncommercial study, building, running and modification are permitted, subject to the full license. Organizational or commercial use, binary redistribution and AI use need separate permission. The license text is authoritative.
 
