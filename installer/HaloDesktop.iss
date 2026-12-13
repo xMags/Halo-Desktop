@@ -75,7 +75,7 @@ SolidCompression=yes
 WizardStyle=modern
 
 OutputDir=Output
-OutputBaseFilename=HaloDesktop-{#AppVersion}{#OutputArchitecture}-Setup
+OutputBaseFilename=HaloEmber-{#AppVersion}{#OutputArchitecture}-Setup
 SetupIconFile={#RepositoryRoot}\src\HaloDesktop\Assets\Halo.ico
 UninstallDisplayIcon={app}\{#AppExeName}
 UninstallDisplayName={#AppName}

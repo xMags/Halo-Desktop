@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Produces the Halo Desktop installer from a verified Release build.
+    Produces the Halo Ember installer from a verified Release build.
 
 .DESCRIPTION
     Runs the whole release path in order so an installer cannot be produced
@@ -143,7 +143,7 @@ if ($LASTEXITCODE -ne 0) {
     throw "The Inno Setup compiler failed with exit code $LASTEXITCODE."
 }
 
-$setupPath = Join-Path $outputDirectory "HaloDesktop-$Version$outputArchitecture-Setup.exe"
+$setupPath = Join-Path $outputDirectory "HaloEmber-$Version$outputArchitecture-Setup.exe"
 if (-not (Test-Path -LiteralPath $setupPath)) {
     throw "The installer was not produced at $setupPath."
 }
