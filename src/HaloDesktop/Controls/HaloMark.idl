@@ -1,13 +1,12 @@
 namespace HaloDesktop
 {
-    // Halo Ember's logo as vector geometry: the mark on its dark warm tile, in fixed
-    // colours that look the same in every theme.
+    // Halo Ember's mark as vector geometry, in fixed colours that look the same in
+    // every theme.
     [default_interface]
     runtimeclass HaloMark : Microsoft.UI.Xaml.Controls.UserControl
     {
         HaloMark();
-        // Edge length of the tile in pixels. When the mark on it is 24 or less, the ring
-        // is drawn heavier.
+        // Edge length in pixels. At or below 24 the ring is drawn heavier.
         Double Size;
     }
 }

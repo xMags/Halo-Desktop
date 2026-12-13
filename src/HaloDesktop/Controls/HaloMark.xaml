@@ -6,57 +6,46 @@
   IsHitTestVisible="False"
   IsTabStop="False">
   <!--
-    Halo Ember's logo, the same drawing as the app icon (tools/make-app-assets.ps1): a
-    dark warm rounded tile, and on it the 64-unit mark at 80% of the tile. The ring is
-    two halves so the bars can sit between them: the back half under the bars, the
-    front half over them. The bars arrive from code already cut clear of the front half
-    (HaloMarkGeometry), which is what an SVG does with a mask. Fixed colours, not
-    theme ones: the logo looks the same in every theme.
+    Halo Ember's mark, the same drawing as the app icon (tools/make-app-assets.ps1),
+    with no tile behind it. The ring is two halves so the bars can sit between them:
+    the back half under the bars, the front half over them. The bars arrive from code
+    already cut clear of the front half (HaloMarkGeometry), which is what an SVG does
+    with a mask. Fixed colours, not theme ones: the logo looks the same in every theme.
   -->
-  <Grid x:Name="Tile" Width="16" Height="16">
-    <Border x:Name="TileFill" CornerRadius="4">
-      <Border.Background>
-        <RadialGradientBrush Center="0.5,0.35" GradientOrigin="0.5,0.35" MappingMode="RelativeToBoundingBox" RadiusX="0.8" RadiusY="0.8">
-          <GradientStop Offset="0" Color="#3A1A14" />
-          <GradientStop Offset="1" Color="#140B0A" />
-        </RadialGradientBrush>
-      </Border.Background>
-    </Border>
-    <Viewbox x:Name="MarkBox" Width="13" Height="13" HorizontalAlignment="Center" VerticalAlignment="Center" Stretch="Uniform">
-      <Canvas Width="64" Height="64">
-        <Path
-          x:Name="BackRing"
-          Data="M 5,34 A 27,9.5 0 0 1 59,34"
-          Stroke="#A31D1D"
-          StrokeEndLineCap="Round"
-          StrokeStartLineCap="Round"
-          StrokeThickness="7">
-          <Path.RenderTransform>
-            <RotateTransform Angle="-16" CenterX="32" CenterY="34" />
-          </Path.RenderTransform>
-        </Path>
-        <Path x:Name="Bars">
-          <Path.Fill>
-            <!-- Amber at the top of the bars (y 7) to red at their base (y 57). -->
-            <LinearGradientBrush MappingMode="Absolute" StartPoint="0,7" EndPoint="0,57">
-              <GradientStop Offset="0" Color="#FFB347" />
-              <GradientStop Offset="0.5" Color="#FF6A3D" />
-              <GradientStop Offset="1" Color="#E5484D" />
-            </LinearGradientBrush>
-          </Path.Fill>
-        </Path>
-        <Path
-          x:Name="FrontRing"
-          Data="M 5,34 A 27,9.5 0 0 0 59,34"
-          Stroke="#A31D1D"
-          StrokeEndLineCap="Round"
-          StrokeStartLineCap="Round"
-          StrokeThickness="7">
-          <Path.RenderTransform>
-            <RotateTransform Angle="-16" CenterX="32" CenterY="34" />
-          </Path.RenderTransform>
-        </Path>
-      </Canvas>
-    </Viewbox>
-  </Grid>
+  <Viewbox x:Name="MarkBox" Width="16" Height="16" Stretch="Uniform">
+    <Canvas Width="64" Height="64">
+      <Path
+        x:Name="BackRing"
+        Data="M 5,34 A 27,9.5 0 0 1 59,34"
+        Stroke="#A31D1D"
+        StrokeEndLineCap="Round"
+        StrokeStartLineCap="Round"
+        StrokeThickness="7">
+        <Path.RenderTransform>
+          <RotateTransform Angle="-16" CenterX="32" CenterY="34" />
+        </Path.RenderTransform>
+      </Path>
+      <Path x:Name="Bars">
+        <Path.Fill>
+          <!-- Amber at the top of the bars (y 7) to red at their base (y 57). -->
+          <LinearGradientBrush MappingMode="Absolute" StartPoint="0,7" EndPoint="0,57">
+            <GradientStop Offset="0" Color="#FFB347" />
+            <GradientStop Offset="0.5" Color="#FF6A3D" />
+            <GradientStop Offset="1" Color="#E5484D" />
+          </LinearGradientBrush>
+        </Path.Fill>
+      </Path>
+      <Path
+        x:Name="FrontRing"
+        Data="M 5,34 A 27,9.5 0 0 0 59,34"
+        Stroke="#A31D1D"
+        StrokeEndLineCap="Round"
+        StrokeStartLineCap="Round"
+        StrokeThickness="7">
+        <Path.RenderTransform>
+          <RotateTransform Angle="-16" CenterX="32" CenterY="34" />
+        </Path.RenderTransform>
+      </Path>
+    </Canvas>
+  </Viewbox>
 </UserControl>
