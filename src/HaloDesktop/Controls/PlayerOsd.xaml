@@ -19,21 +19,21 @@
     <SolidColorBrush x:Key="ToggleButtonBackground" Color="#80141416" />
     <SolidColorBrush x:Key="ToggleButtonBackgroundPointerOver" Color="#9928282C" />
     <SolidColorBrush x:Key="ToggleButtonBackgroundPressed" Color="#B02C2C30" />
-    <SolidColorBrush x:Key="ToggleButtonBackgroundChecked" Color="#2E60CDFF" />
-    <SolidColorBrush x:Key="ToggleButtonBackgroundCheckedPointerOver" Color="#3D60CDFF" />
-    <SolidColorBrush x:Key="ToggleButtonBackgroundCheckedPressed" Color="#4D60CDFF" />
+    <SolidColorBrush x:Key="ToggleButtonBackgroundChecked" Color="#2EFF8552" />
+    <SolidColorBrush x:Key="ToggleButtonBackgroundCheckedPointerOver" Color="#3DFF8552" />
+    <SolidColorBrush x:Key="ToggleButtonBackgroundCheckedPressed" Color="#4DFF8552" />
     <SolidColorBrush x:Key="ToggleButtonForeground" Color="#99FFFFFF" />
     <SolidColorBrush x:Key="ToggleButtonForegroundPointerOver" Color="#CCFFFFFF" />
     <SolidColorBrush x:Key="ToggleButtonForegroundPressed" Color="#FFFFFFFF" />
-    <SolidColorBrush x:Key="ToggleButtonForegroundChecked" Color="#FF60CDFF" />
-    <SolidColorBrush x:Key="ToggleButtonForegroundCheckedPointerOver" Color="#FF60CDFF" />
-    <SolidColorBrush x:Key="ToggleButtonForegroundCheckedPressed" Color="#FF4CC2FF" />
+    <SolidColorBrush x:Key="ToggleButtonForegroundChecked" Color="#FFFF8552" />
+    <SolidColorBrush x:Key="ToggleButtonForegroundCheckedPointerOver" Color="#FFFF8552" />
+    <SolidColorBrush x:Key="ToggleButtonForegroundCheckedPressed" Color="#FFFF6A3D" />
     <SolidColorBrush x:Key="ToggleButtonBorderBrush" Color="#1FFFFFFF" />
     <SolidColorBrush x:Key="ToggleButtonBorderBrushPointerOver" Color="#3DFFFFFF" />
     <SolidColorBrush x:Key="ToggleButtonBorderBrushPressed" Color="#52FFFFFF" />
-    <SolidColorBrush x:Key="ToggleButtonBorderBrushChecked" Color="#9960CDFF" />
-    <SolidColorBrush x:Key="ToggleButtonBorderBrushCheckedPointerOver" Color="#CC60CDFF" />
-    <SolidColorBrush x:Key="ToggleButtonBorderBrushCheckedPressed" Color="#FF60CDFF" />
+    <SolidColorBrush x:Key="ToggleButtonBorderBrushChecked" Color="#99FF8552" />
+    <SolidColorBrush x:Key="ToggleButtonBorderBrushCheckedPointerOver" Color="#CCFF8552" />
+    <SolidColorBrush x:Key="ToggleButtonBorderBrushCheckedPressed" Color="#FFFF8552" />
     <Style x:Key="PlayerChipButtonStyle" TargetType="ToggleButton">
       <Setter Property="MinWidth" Value="0" />
       <Setter Property="MinHeight" Value="0" />
@@ -110,7 +110,7 @@
               <Border x:Name="SelectionLayer" Background="#14FFFFFF" CornerRadius="6" Opacity="0" />
               <Grid Padding="{TemplateBinding Padding}" ColumnSpacing="11">
                 <Grid.ColumnDefinitions><ColumnDefinition Width="8" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
-                <Ellipse x:Name="SelectionDot" Width="8" Height="8" VerticalAlignment="Center" Fill="#FF60CDFF" Opacity="0" />
+                <Ellipse x:Name="SelectionDot" Width="8" Height="8" VerticalAlignment="Center" Fill="#FFFF8552" Opacity="0" />
                 <ContentPresenter
                   x:Name="Label"
                   Grid.Column="1"
@@ -243,8 +243,8 @@
                 <VisualStateGroup x:Name="CheckStates">
                   <VisualState x:Name="Checked">
                     <VisualState.Setters>
-                      <Setter Target="Surface.Background" Value="#2E60CDFF" />
-                      <Setter Target="Surface.BorderBrush" Value="#9960CDFF" />
+                      <Setter Target="Surface.Background" Value="#2EFF8552" />
+                      <Setter Target="Surface.BorderBrush" Value="#99FF8552" />
                       <Setter Target="Label.Foreground" Value="#FFFFFFFF" />
                     </VisualState.Setters>
                   </VisualState>
@@ -319,7 +319,7 @@
           </Grid>
           <Grid Height="32" Margin="0,4,0,0">
             <Border Height="6" Margin="8,0" VerticalAlignment="Center" Background="#29FFFFFF" CornerRadius="3" IsHitTestVisible="False" />
-            <ProgressBar Height="6" Margin="8,0" VerticalAlignment="Center" Background="Transparent" BorderThickness="0" CornerRadius="3" Foreground="#FF60CDFF" IsHitTestVisible="False" Maximum="{Binding ElementName=SeekSlider, Path=Maximum}" Value="{Binding ElementName=SeekSlider, Path=Value}" />
+            <ProgressBar Height="6" Margin="8,0" VerticalAlignment="Center" Background="Transparent" BorderThickness="0" CornerRadius="3" Foreground="#FFFF8552" IsHitTestVisible="False" Maximum="{Binding ElementName=SeekSlider, Path=Maximum}" Value="{Binding ElementName=SeekSlider, Path=Value}" />
             <Slider
               x:Name="SeekSlider"
               Height="32"
@@ -410,7 +410,7 @@
                       Width="28"
                       Height="28"
                       Background="#33FFFFFF"
-                      Foreground="#FF60CDFF"
+                      Foreground="#FFFF8552"
                       IsActive="{x:Bind ViewModel.ScrubPreview.SkeletonActive, Mode=OneWay}" />
                   </Grid>
                 </Grid>
@@ -567,7 +567,7 @@
                         <Button Click="OnAddonSubtitleClick" Style="{StaticResource PlayerAddonRowButtonStyle}" Tag="{x:Bind Key}">
                           <Grid ColumnSpacing="11">
                             <Grid.ColumnDefinitions><ColumnDefinition Width="8" /><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
-                            <Ellipse Width="8" Height="8" VerticalAlignment="Center" Fill="#FF60CDFF" Visibility="{x:Bind SelectedVisibility}" />
+                            <Ellipse Width="8" Height="8" VerticalAlignment="Center" Fill="#FFFF8552" Visibility="{x:Bind SelectedVisibility}" />
                             <StackPanel Grid.Column="1"><TextBlock FontSize="{StaticResource HaloFontBody}" Foreground="#E6FFFFFF" Text="{x:Bind Language}" TextTrimming="CharacterEllipsis" /><TextBlock Margin="0,2,0,0" FontSize="{StaticResource HaloFontSmall}" Foreground="#80FFFFFF" TextTrimming="CharacterEllipsis"><Run Text="{x:Bind Addon}" /><Run Text=" · " /><Run Text="{x:Bind Variant}" /></TextBlock></StackPanel>
                             <TextBlock Grid.Column="2" VerticalAlignment="Center" FontFamily="{StaticResource HaloMonoBoldFont}" FontSize="{StaticResource HaloFontCaption}" Foreground="#FF6CCB5F" Text="HASH MATCH" Visibility="{x:Bind HashMatchVisibility}" />
                             <TextBlock Grid.Column="2" VerticalAlignment="Center" FontFamily="{StaticResource HaloMonoBoldFont}" FontSize="{StaticResource HaloFontCaption}" Foreground="#8CFFFFFF" Text="NAME MATCH" Visibility="{x:Bind NameMatchVisibility}" />
@@ -772,7 +772,7 @@
       <ProgressRing
         Width="{x:Bind ViewModel.BufferingRingSize, Mode=OneWay}"
         Height="{x:Bind ViewModel.BufferingRingSize, Mode=OneWay}"
-        Foreground="#FF60CDFF"
+        Foreground="#FFFF8552"
         IsActive="{x:Bind ViewModel.IsBuffering, Mode=OneWay}" />
       <TextBlock
         HorizontalAlignment="Center"

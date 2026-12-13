@@ -13,12 +13,12 @@
     <ResourceDictionary x:Key="Default">
       <!-- The chart bar's and the stored segment's accent gradients. -->
       <LinearGradientBrush x:Key="DlChartBarBrush" StartPoint="0.5,0" EndPoint="0.5,1">
-        <GradientStop Offset="0" Color="#FF4CC2FF" />
-        <GradientStop Offset="1" Color="#FF0A84FF" />
+        <GradientStop Offset="0" Color="#FFFF6A3D" />
+        <GradientStop Offset="1" Color="#FFE5484D" />
       </LinearGradientBrush>
       <LinearGradientBrush x:Key="DlFillBrush" StartPoint="0,0.5" EndPoint="1,0.5">
-        <GradientStop Offset="0" Color="#FF0A84FF" />
-        <GradientStop Offset="1" Color="#FF4CC2FF" />
+        <GradientStop Offset="0" Color="#FFE5484D" />
+        <GradientStop Offset="1" Color="#FFFF6A3D" />
       </LinearGradientBrush>
       <SolidColorBrush x:Key="DlBgBrush" Color="#FF0A0C11" />
       <SolidColorBrush x:Key="DlPanelBrush" Color="#FF11131A" />
@@ -31,10 +31,10 @@
       <SolidColorBrush x:Key="DlMetaBrush" Color="#FFC7CDD9" />
       <SolidColorBrush x:Key="DlDimBrush" Color="#FF8B93A5" />
       <SolidColorBrush x:Key="DlFaintBrush" Color="#FF6F7789" />
-      <SolidColorBrush x:Key="DlAccentBrush" Color="#FF0A84FF" />
-      <SolidColorBrush x:Key="DlAccentLightBrush" Color="#FF4CC2FF" />
-      <SolidColorBrush x:Key="DlAccentInkBrush" Color="#FF4CC2FF" />
-      <SolidColorBrush x:Key="DlAccentTintBrush" Color="#290A84FF" />
+      <SolidColorBrush x:Key="DlAccentBrush" Color="#FFE5484D" />
+      <SolidColorBrush x:Key="DlAccentLightBrush" Color="#FFFF6A3D" />
+      <SolidColorBrush x:Key="DlAccentInkBrush" Color="#FFFF6A3D" />
+      <SolidColorBrush x:Key="DlAccentTintBrush" Color="#29FF6A3D" />
       <SolidColorBrush x:Key="DlSelectedBrush" Color="#FF0F2440" />
       <SolidColorBrush x:Key="DlDangerBrush" Color="#FFFF6B6B" />
       <SolidColorBrush x:Key="DlDangerBgBrush" Color="#FF24161A" />
@@ -64,12 +64,12 @@
     <ResourceDictionary x:Key="Light">
       <!-- The chart bar's and the stored segment's accent gradients. -->
       <LinearGradientBrush x:Key="DlChartBarBrush" StartPoint="0.5,0" EndPoint="0.5,1">
-        <GradientStop Offset="0" Color="#FF3D93EE" />
-        <GradientStop Offset="1" Color="#FF0070E0" />
+        <GradientStop Offset="0" Color="#FFE8693A" />
+        <GradientStop Offset="1" Color="#FFC2410C" />
       </LinearGradientBrush>
       <LinearGradientBrush x:Key="DlFillBrush" StartPoint="0,0.5" EndPoint="1,0.5">
-        <GradientStop Offset="0" Color="#FF0070E0" />
-        <GradientStop Offset="1" Color="#FF3D93EE" />
+        <GradientStop Offset="0" Color="#FFC2410C" />
+        <GradientStop Offset="1" Color="#FFE8693A" />
       </LinearGradientBrush>
       <SolidColorBrush x:Key="DlBgBrush" Color="#FFF4F6FA" />
       <SolidColorBrush x:Key="DlPanelBrush" Color="#FFFFFFFF" />
@@ -82,10 +82,10 @@
       <SolidColorBrush x:Key="DlMetaBrush" Color="#FF3B4354" />
       <SolidColorBrush x:Key="DlDimBrush" Color="#FF5D6577" />
       <SolidColorBrush x:Key="DlFaintBrush" Color="#FF8A92A3" />
-      <SolidColorBrush x:Key="DlAccentBrush" Color="#FF0070E0" />
-      <SolidColorBrush x:Key="DlAccentLightBrush" Color="#FF3D93EE" />
-      <SolidColorBrush x:Key="DlAccentInkBrush" Color="#FF0070E0" />
-      <SolidColorBrush x:Key="DlAccentTintBrush" Color="#1A0070E0" />
+      <SolidColorBrush x:Key="DlAccentBrush" Color="#FFC2410C" />
+      <SolidColorBrush x:Key="DlAccentLightBrush" Color="#FFE8693A" />
+      <SolidColorBrush x:Key="DlAccentInkBrush" Color="#FFC2410C" />
+      <SolidColorBrush x:Key="DlAccentTintBrush" Color="#1AC2410C" />
       <SolidColorBrush x:Key="DlSelectedBrush" Color="#FFDCEBFB" />
       <SolidColorBrush x:Key="DlDangerBrush" Color="#FFD1343B" />
       <SolidColorBrush x:Key="DlDangerBgBrush" Color="#FFFDE7E9" />
@@ -101,7 +101,7 @@
       <SolidColorBrush x:Key="DlTrackBrush" Color="#1414161D" />
       <SolidColorBrush x:Key="DlHoverBrush" Color="#0A14161D" />
       <SolidColorBrush x:Key="DlCardHoverStrokeBrush" Color="#590E1220" />
-      <SolidColorBrush x:Key="DlSolidBrush" Color="#FF0070E0" />
+      <SolidColorBrush x:Key="DlSolidBrush" Color="#FFC2410C" />
       <SolidColorBrush x:Key="DlOnSolidBrush" Color="#FFFFFFFF" />
       <SolidColorBrush x:Key="DlOnAccentBrush" Color="#FFFFFFFF" />
       <SolidColorBrush x:Key="DlBadgeBrush" Color="#CC0A0C11" />

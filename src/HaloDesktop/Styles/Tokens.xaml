@@ -30,10 +30,10 @@
       <Color x:Key="HaloText2Color">#FFC7CDD9</Color>
       <Color x:Key="HaloText3Color">#FF8B93A5</Color>
       <Color x:Key="HaloText4Color">#FF6F7789</Color>
-      <Color x:Key="HaloAccentColor">#FF4CC2FF</Color>
-      <Color x:Key="HaloAccentAltColor">#FF4CC2FF</Color>
+      <Color x:Key="HaloAccentColor">#FFFF6A3D</Color>
+      <Color x:Key="HaloAccentAltColor">#FFFF6A3D</Color>
       <Color x:Key="HaloOnAccentColor">#FF000000</Color>
-      <Color x:Key="HaloAccentTintColor">#290A84FF</Color>
+      <Color x:Key="HaloAccentTintColor">#29FF6A3D</Color>
       <Color x:Key="HaloSuccessColor">#FF5DD39E</Color>
       <Color x:Key="HaloSuccessTintColor">#1F5DD39E</Color>
       <Color x:Key="HaloSuccessStrokeColor">#475DD39E</Color>
@@ -50,20 +50,20 @@
       <Color x:Key="HaloTileBottomColor">#06FFFFFF</Color>
       <Color x:Key="HaloDividerColor">#8C3C4456</Color>
       <Color x:Key="HaloFlyoutColor">#FF1C202A</Color>
-      <Color x:Key="HaloNavSelColor">#330A84FF</Color>
+      <Color x:Key="HaloNavSelColor">#33FF6A3D</Color>
       <Color x:Key="HaloNavLayerColor">#5914161D</Color>
       <Color x:Key="HaloNavStrokeColor">#33000000</Color>
       <Color x:Key="HaloPhTint1Color">#FF1C202A</Color>
       <Color x:Key="HaloPhTint2Color">#FF14161D</Color>
-      <Color x:Key="HaloChartDimColor">#520A84FF</Color>
+      <Color x:Key="HaloChartDimColor">#52FF6A3D</Color>
       <Color x:Key="HaloPhTextColor">#57FFFFFF</Color>
       <Color x:Key="HaloHeroScrim1Color">#F50A0C11</Color>
       <Color x:Key="HaloHeroScrim2Color">#9E0A0C11</Color>
       <Color x:Key="HaloDetailScrimColor">#FA14161D</Color>
       <Color x:Key="HaloDetailCardColor">#A6141418</Color>
       <Color x:Key="HaloDetailCardStrokeColor">#14FFFFFF</Color>
-      <Color x:Key="HaloInfoBgColor">#1A0A84FF</Color>
-      <Color x:Key="HaloInfoStrokeColor">#520A84FF</Color>
+      <Color x:Key="HaloInfoBgColor">#1AFF6A3D</Color>
+      <Color x:Key="HaloInfoStrokeColor">#52FF6A3D</Color>
       <Color x:Key="HaloBadgeMutedFillColor">#1FFFFFFF</Color>
       <Color x:Key="HaloBadgeMutedPlateColor">#FF14161D</Color>
       <Color x:Key="HaloBadgeMutedTierColor">#C8FFFFFF</Color>
@@ -84,8 +84,8 @@
       <Color x:Key="HaloAccentDisabledColor">#28FFFFFF</Color>
       <Color x:Key="HaloOnAccentDisabledColor">#87FFFFFF</Color>
       <Color x:Key="HaloCtrlSolidColor">#FF2A3040</Color>
-      <Color x:Key="HaloGlowAColor">#1F0A84FF</Color>
-      <Color x:Key="HaloGlowBColor">#1AA878FF</Color>
+      <Color x:Key="HaloGlowAColor">#1FFF6A3D</Color>
+      <Color x:Key="HaloGlowBColor">#1AFFB347</Color>
 
       <SolidColorBrush x:Key="HaloMicaBrush" Color="{StaticResource HaloMicaColor}" />
       <!-- The hero skeleton's scrim, the hero's own stops: `hs1` to `hs2` at 52%, clear by 92%. -->
@@ -182,11 +182,11 @@
       <SolidColorBrush x:Key="HaloQuietSelectedBrush" Color="#1FFFFFFF" />
       <RadialGradientBrush x:Key="HaloGlowABrush" Center="0.5,0.5" GradientOrigin="0.5,0.5" RadiusX="0.5" RadiusY="0.5">
         <GradientStop Offset="0" Color="{StaticResource HaloGlowAColor}" />
-        <GradientStop Offset="1" Color="#000A84FF" />
+        <GradientStop Offset="1" Color="#00FF6A3D" />
       </RadialGradientBrush>
       <RadialGradientBrush x:Key="HaloGlowBBrush" Center="0.5,0.5" GradientOrigin="0.5,0.5" RadiusX="0.5" RadiusY="0.5">
         <GradientStop Offset="0" Color="{StaticResource HaloGlowBColor}" />
-        <GradientStop Offset="1" Color="#00A878FF" />
+        <GradientStop Offset="1" Color="#00FFB347" />
       </RadialGradientBrush>
 
       <!--
@@ -221,10 +221,10 @@
       <Color x:Key="HaloText2Color">#FF3B4354</Color>
       <Color x:Key="HaloText3Color">#FF5D6577</Color>
       <Color x:Key="HaloText4Color">#FF8A92A3</Color>
-      <Color x:Key="HaloAccentColor">#FF0070E0</Color>
-      <Color x:Key="HaloAccentAltColor">#FF0070E0</Color>
+      <Color x:Key="HaloAccentColor">#FFC2410C</Color>
+      <Color x:Key="HaloAccentAltColor">#FFC2410C</Color>
       <Color x:Key="HaloOnAccentColor">#FFFFFFFF</Color>
-      <Color x:Key="HaloAccentTintColor">#1A0070E0</Color>
+      <Color x:Key="HaloAccentTintColor">#1AC2410C</Color>
       <Color x:Key="HaloSuccessColor">#FF13875A</Color>
       <Color x:Key="HaloSuccessTintColor">#1A13875A</Color>
       <Color x:Key="HaloSuccessStrokeColor">#4713875A</Color>
@@ -241,20 +241,20 @@
       <Color x:Key="HaloTileBottomColor">#05101828</Color>
       <Color x:Key="HaloDividerColor">#14101828</Color>
       <Color x:Key="HaloFlyoutColor">#FFFAFBFD</Color>
-      <Color x:Key="HaloNavSelColor">#1A0070E0</Color>
+      <Color x:Key="HaloNavSelColor">#1AC2410C</Color>
       <Color x:Key="HaloNavLayerColor">#8CFFFFFF</Color>
       <Color x:Key="HaloNavStrokeColor">#0F101828</Color>
       <Color x:Key="HaloPhTint1Color">#FFE6E9F0</Color>
       <Color x:Key="HaloPhTint2Color">#FFEFF1F6</Color>
-      <Color x:Key="HaloChartDimColor">#3D0070E0</Color>
+      <Color x:Key="HaloChartDimColor">#3DC2410C</Color>
       <Color x:Key="HaloPhTextColor">#61101828</Color>
       <Color x:Key="HaloHeroScrim1Color">#F5F4F6FA</Color>
       <Color x:Key="HaloHeroScrim2Color">#80F4F6FA</Color>
       <Color x:Key="HaloDetailScrimColor">#FBF4F6FA</Color>
       <Color x:Key="HaloDetailCardColor">#BFFFFFFF</Color>
       <Color x:Key="HaloDetailCardStrokeColor">#14000000</Color>
-      <Color x:Key="HaloInfoBgColor">#0F0070E0</Color>
-      <Color x:Key="HaloInfoStrokeColor">#380070E0</Color>
+      <Color x:Key="HaloInfoBgColor">#0FC2410C</Color>
+      <Color x:Key="HaloInfoStrokeColor">#38C2410C</Color>
       <Color x:Key="HaloBadgeMutedFillColor">#14000000</Color>
       <Color x:Key="HaloBadgeMutedPlateColor">#FF4A4A52</Color>
       <Color x:Key="HaloBadgeMutedTierColor">#FFF4F4F6</Color>
@@ -275,8 +275,8 @@
       <Color x:Key="HaloAccentDisabledColor">#37000000</Color>
       <Color x:Key="HaloOnAccentDisabledColor">#FFFFFFFF</Color>
       <Color x:Key="HaloCtrlSolidColor">#FFFFFFFF</Color>
-      <Color x:Key="HaloGlowAColor">#120070E0</Color>
-      <Color x:Key="HaloGlowBColor">#0D7850C8</Color>
+      <Color x:Key="HaloGlowAColor">#12C2410C</Color>
+      <Color x:Key="HaloGlowBColor">#0DD9822B</Color>
 
       <SolidColorBrush x:Key="HaloMicaBrush" Color="{StaticResource HaloMicaColor}" />
       <!-- The hero skeleton's scrim, the light hero's stops: `hs1` to 24%, `hs2` at 46%, clear by 68%. -->
@@ -374,11 +374,11 @@
       <SolidColorBrush x:Key="HaloQuietSelectedBrush" Color="#14101828" />
       <RadialGradientBrush x:Key="HaloGlowABrush" Center="0.5,0.5" GradientOrigin="0.5,0.5" RadiusX="0.5" RadiusY="0.5">
         <GradientStop Offset="0" Color="{StaticResource HaloGlowAColor}" />
-        <GradientStop Offset="1" Color="#000070E0" />
+        <GradientStop Offset="1" Color="#00C2410C" />
       </RadialGradientBrush>
       <RadialGradientBrush x:Key="HaloGlowBBrush" Center="0.5,0.5" GradientOrigin="0.5,0.5" RadiusX="0.5" RadiusY="0.5">
         <GradientStop Offset="0" Color="{StaticResource HaloGlowBColor}" />
-        <GradientStop Offset="1" Color="#007850C8" />
+        <GradientStop Offset="1" Color="#00D9822B" />
       </RadialGradientBrush>
 
       <!--

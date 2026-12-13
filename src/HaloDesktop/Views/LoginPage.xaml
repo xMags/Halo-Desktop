@@ -52,7 +52,7 @@
       <LinearGradientBrush.RelativeTransform>
         <ScaleTransform CenterY="0.5" ScaleY="-1" />
       </LinearGradientBrush.RelativeTransform>
-      <GradientStop Offset="0.5" Color="#FF4CC2FF" />
+      <GradientStop Offset="0.5" Color="#FFFF6A3D" />
       <GradientStop Offset="0.5" Color="#1FFFFFFF" />
     </LinearGradientBrush>
     <Thickness x:Key="TextControlBorderThemeThicknessFocused">1,1,1,2</Thickness>

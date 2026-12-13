@@ -12,7 +12,7 @@ namespace
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Halo</title>
 <style>
-  :root { color-scheme: dark; --accent: #60cdff; --ink2: rgba(255,255,255,.8); --ink3: rgba(255,255,255,.62); --stroke: rgba(255,255,255,.1); --tone: {{TONE}}; }
+  :root { color-scheme: dark; --accent: #ff8552; --ink2: rgba(255,255,255,.8); --ink3: rgba(255,255,255,.62); --stroke: rgba(255,255,255,.1); --tone: {{TONE}}; }
   * { box-sizing: border-box; }
   html, body { height: 100%; margin: 0; }
   body {
@@ -64,7 +64,7 @@ namespace
   <main class="card">
     <div class="meta">
       <span class="brand">
-        <svg width="16" height="16" viewBox="0 0 64 64" aria-hidden="true"><path d="M5 34 A27 9.5 0 0 1 59 34" transform="rotate(-16 32 34)" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><rect x="13" y="7" width="12" height="50" rx="6" fill="#4cc2ff"/><rect x="39" y="7" width="12" height="50" rx="6" fill="#4cc2ff"/><path d="M5 34 A27 9.5 0 0 0 59 34" transform="rotate(-16 32 34)" fill="none" stroke="#1a1c23" stroke-width="10"/><path d="M5 34 A27 9.5 0 0 0 59 34" transform="rotate(-16 32 34)" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/></svg>
+        <svg width="16" height="16" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="ember" x1="0" y1="7" x2="0" y2="57" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffb347"/><stop offset=".5" stop-color="#ff6a3d"/><stop offset="1" stop-color="#e5484d"/></linearGradient></defs><path d="M5 34 A27 9.5 0 0 1 59 34" transform="rotate(-16 32 34)" fill="none" stroke="#a31d1d" stroke-width="7" stroke-linecap="round"/><rect x="13" y="7" width="12" height="50" rx="6" fill="url(#ember)"/><rect x="39" y="7" width="12" height="50" rx="6" fill="url(#ember)"/><path d="M5 34 A27 9.5 0 0 0 59 34" transform="rotate(-16 32 34)" fill="none" stroke="#1a1c23" stroke-width="10"/><path d="M5 34 A27 9.5 0 0 0 59 34" transform="rotate(-16 32 34)" fill="none" stroke="#a31d1d" stroke-width="7" stroke-linecap="round"/></svg>
         HALO
       </span>
       <span>MEDIA CENTER</span>

@@ -14,8 +14,8 @@
   <SolidColorBrush x:Key="HaloSignInGroundBrush" Color="#FF0B0C10" />
   <SolidColorBrush x:Key="HaloSignInInkBrush" Color="#FFFFFFFF" />
   <!-- The accent and its fill. -->
-  <SolidColorBrush x:Key="HaloSignInAccentBrush" Color="#FF60CDFF" />
-  <SolidColorBrush x:Key="HaloSignInAccentFillBrush" Color="#FF4CC2FF" />
+  <SolidColorBrush x:Key="HaloSignInAccentBrush" Color="#FFFF8552" />
+  <SolidColorBrush x:Key="HaloSignInAccentFillBrush" Color="#FFFF6A3D" />
   <SolidColorBrush x:Key="HaloSignInHelpHoverBrush" Color="#FF99E3FF" />
   <!-- The second and third inks (.8, .62) and the stroke (.1). -->
   <SolidColorBrush x:Key="HaloSignInInk2Brush" Color="#CCFFFFFF" />
@@ -37,8 +37,8 @@
   <SolidColorBrush x:Key="HaloSignInPosterGroundBrush" Color="#FF1A1C22" />
   <SolidColorBrush x:Key="HaloSignInPosterRingBrush" Color="#1AFFFFFF" />
   <!-- `.si-ring`: the border and, drawn wider and fainter, its glow. -->
-  <SolidColorBrush x:Key="HaloSignInRingBrush" Color="#8060CDFF" />
-  <SolidColorBrush x:Key="HaloSignInRingGlowBrush" Color="#1F4CC2FF" />
+  <SolidColorBrush x:Key="HaloSignInRingBrush" Color="#80FF8552" />
+  <SolidColorBrush x:Key="HaloSignInRingGlowBrush" Color="#1FFF6A3D" />
   <!-- `brightness(.42)` over the blurred backdrops. -->
   <SolidColorBrush x:Key="HaloSignInBackdropDimBrush" Color="#94000000" />
 
@@ -76,12 +76,12 @@
 
   <!-- `.si-glow-a`, `.si-glow-c`: radial-gradient(closest-side, colour, transparent). -->
   <RadialGradientBrush x:Key="HaloSignInGlowABrush" Center="0.5,0.5" GradientOrigin="0.5,0.5" RadiusX="0.5" RadiusY="0.5">
-    <GradientStop Offset="0" Color="#2960CDFF" />
-    <GradientStop Offset="1" Color="#0060CDFF" />
+    <GradientStop Offset="0" Color="#29FF8552" />
+    <GradientStop Offset="1" Color="#00FF8552" />
   </RadialGradientBrush>
   <RadialGradientBrush x:Key="HaloSignInGlowCBrush" Center="0.5,0.5" GradientOrigin="0.5,0.5" RadiusX="0.5" RadiusY="0.5">
-    <GradientStop Offset="0" Color="#244CC2FF" />
-    <GradientStop Offset="1" Color="#004CC2FF" />
+    <GradientStop Offset="0" Color="#24FF6A3D" />
+    <GradientStop Offset="1" Color="#00FF6A3D" />
   </RadialGradientBrush>
 
   <!--

@@ -285,7 +285,7 @@
                           <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="7">
                             <Rectangle Height="5" Fill="#FFC8C8CE" RadiusX="2" RadiusY="2" />
                             <Rectangle Height="5" Width="46" HorizontalAlignment="Left" Fill="#FFC8C8CE" RadiusX="2" RadiusY="2" />
-                            <Rectangle Height="5" Width="34" HorizontalAlignment="Left" Fill="#FF005FB8" RadiusX="2" RadiusY="2" />
+                            <Rectangle Height="5" Width="34" HorizontalAlignment="Left" Fill="#FFC2410C" RadiusX="2" RadiusY="2" />
                           </StackPanel>
                         </Grid>
                       </Border>
@@ -301,7 +301,7 @@
                           <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="7">
                             <Rectangle Height="5" Fill="#FF54545C" RadiusX="2" RadiusY="2" />
                             <Rectangle Height="5" Width="46" HorizontalAlignment="Left" Fill="#FF54545C" RadiusX="2" RadiusY="2" />
-                            <Rectangle Height="5" Width="34" HorizontalAlignment="Left" Fill="#FF60CDFF" RadiusX="2" RadiusY="2" />
+                            <Rectangle Height="5" Width="34" HorizontalAlignment="Left" Fill="#FFFF8552" RadiusX="2" RadiusY="2" />
                           </StackPanel>
                         </Grid>
                       </Border>
@@ -321,7 +321,7 @@
                           <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="7">
                             <Rectangle Height="5" Fill="#FF54545C" RadiusX="2" RadiusY="2" />
                             <Rectangle Height="5" Width="46" HorizontalAlignment="Left" Fill="#FF54545C" RadiusX="2" RadiusY="2" />
-                            <Rectangle Height="5" Width="34" HorizontalAlignment="Left" Fill="#FF60CDFF" RadiusX="2" RadiusY="2" />
+                            <Rectangle Height="5" Width="34" HorizontalAlignment="Left" Fill="#FFFF8552" RadiusX="2" RadiusY="2" />
                           </StackPanel>
                         </Grid>
                       </Grid>
