@@ -32,7 +32,7 @@ It works in two ways:
 - **Without an account.** Everything stays on this PC, and the app talks to your addons directly.
 
 > [!NOTE]
-> This repository is the Windows app only. The Halo server lives in [cryguy/halo](https://github.com/cryguy/halo), the project this app is based on.
+> This repository is the Windows app only. The Halo server lives in [xMags/Halo](https://github.com/xMags/Halo).
 
 ## Contents
 
@@ -47,7 +47,7 @@ It works in two ways:
 
 ## Install
 
-1. Download the latest installer from the [Releases page](https://github.com/xMags/Halo-Desktop/releases). Choose the ARM64 installer for ARM devices, otherwise the standard one.
+1. Download the latest installer from the [Releases page](https://github.com/xMags/Halo-Ember/releases). Choose the ARM64 installer for ARM devices, otherwise the standard one.
 2. Run it. The installer is not signed, so Windows SmartScreen may warn you: choose **More info**, then **Run anyway**.
 3. Open **Halo Desktop** from the Start menu.
 
@@ -175,7 +175,7 @@ The two `tools` scripts download a pinned, checksum-verified libmpv build and bu
 
 The script builds Release, verifies every binary and dependency, and writes the installer to `installer\Output`.
 
-**Test server.** The [Halo repository](https://github.com/cryguy/halo) includes a test server with sample data that resets on restart. Run it from a checkout of that repository:
+**Test server.** The [Halo repository](https://github.com/xMags/Halo) includes a test server with sample data that resets on restart. Run it from a checkout of that repository:
 
 ```powershell
 corepack pnpm --filter @halo/api dev:fixtures
