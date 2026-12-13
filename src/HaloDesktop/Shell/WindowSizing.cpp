@@ -2,6 +2,7 @@
 #include "Shell/WindowSizing.h"
 
 #include <microsoft.ui.xaml.window.h>
+#include <algorithm>
 #include <utility>
 #include <vector>
 #include <winrt/Microsoft.UI.Interop.h>
@@ -27,6 +28,27 @@ namespace
         return {
             bounds.right - bounds.left,
             bounds.bottom - bounds.top,
+        };
+    }
+
+    // The default window, shrunk where needed to fit the work area of the screen
+    // it opens on, but never below the minimum size.
+    winrt::Windows::Graphics::SizeInt32 FitToWorkArea(HWND windowHandle,
+                                                      winrt::Windows::Graphics::SizeInt32 size,
+                                                      winrt::Windows::Graphics::SizeInt32 minimum)
+    {
+        MONITORINFO monitor{ sizeof(MONITORINFO) };
+        if (!GetMonitorInfoW(MonitorFromWindow(windowHandle, MONITOR_DEFAULTTOPRIMARY), &monitor))
+        {
+            return size;
+        }
+        auto const fit = [](std::int32_t wanted, LONG available, std::int32_t least)
+        {
+            return (std::max)(least, (std::min)(wanted, static_cast<std::int32_t>(available)));
+        };
+        return {
+            fit(size.Width, monitor.rcWork.right - monitor.rcWork.left, minimum.Width),
+            fit(size.Height, monitor.rcWork.bottom - monitor.rcWork.top, minimum.Height),
         };
     }
 
@@ -87,8 +109,11 @@ namespace HaloDesktop::Shell
         auto const windowId = winrt::Microsoft::UI::GetWindowIdFromWindow(windowHandle);
         m_appWindow = winrt::Microsoft::UI::Windowing::AppWindow::GetFromWindowId(windowId);
 
-        auto const defaultSize = WindowSizeForClientDips(windowHandle, 1280, 800);
+        // The first start's size, until the window is resized: a saved placement
+        // (Restore) replaces it from then on.
         auto const minimumSize = WindowSizeForClientDips(windowHandle, 960, 640);
+        auto const defaultSize = FitToWorkArea(
+            windowHandle, WindowSizeForClientDips(windowHandle, 1392, 894), minimumSize);
         m_minimumSize = minimumSize;
         m_appWindow.Resize(defaultSize);
 
