@@ -462,7 +462,7 @@
               <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
                 <TextBlock FontSize="{StaticResource HaloFontLabel}" Text="Halo Ember" />
                 <TextBlock FontFamily="{StaticResource HaloMonoFont}" FontSize="{StaticResource HaloFontCaption}" Foreground="{ThemeResource HaloText3Brush}" Text="{x:Bind ViewModel.VersionLine, Mode=OneWay}" TextWrapping="Wrap" />
-                <TextBlock FontSize="{StaticResource HaloFontSmall}" Foreground="{ThemeResource HaloText3Brush}" Text="© 2026 Last Projects &amp; Shy · Source-available license" TextWrapping="Wrap" />
+                <TextBlock FontSize="{StaticResource HaloFontSmall}" Foreground="{ThemeResource HaloText3Brush}" Text="© 2026 Last Projects · Source-available license" TextWrapping="Wrap" />
               </StackPanel>
               <Button Grid.Column="2" Height="32" Padding="14,0" VerticalAlignment="Center" Click="OnCheckForUpdatesClick" Content="Check for updates" FontSize="{StaticResource HaloFontLabel}" ToolTipService.ToolTip="Opens the releases page on GitHub" />
             </Grid>
