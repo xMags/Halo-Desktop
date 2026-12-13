@@ -12,8 +12,10 @@ Add-Type -AssemblyName System.Drawing
 # (32, 34) passes behind the bars at the top and in front of them at the bottom, with
 # the bars cut clear of the front half.
 #
-# Halo Ember's logo: the mark on a dark, warm rounded tile, so it keeps the same
-# shape and contrast on light and dark taskbars and any wallpaper. The tile is a
+# Halo Ember's logo: the mark on a dark, warm rounded tile. The README and the app
+# itself show it on the tile; the icons Windows shows (the executable, shortcuts,
+# the taskbar, Start and notifications) are the bare mark, which reads on light
+# and dark taskbars alike. The tile is a
 # radial glow from #3A1A14 (above the centre) to #140B0A; the bars run from amber
 # #FFB347 at the top through #FF6A3D to red #E5484D at the base, like a coal; the
 # ring is a deep ember red, #A31D1D. The mark fills 80% of the tile.
@@ -159,13 +161,13 @@ function Draw-Tile($graphics, [double] $left, [double] $top, [double] $tilePixel
     }
 }
 
-# A transparent canvas of $Width x $Height with the tile centred at $TileSize and
-# the mark inside it.
-function New-MarkBitmap([int] $Width, [int] $Height, [int] $TileSize) {
+# A transparent canvas of $Width x $Height with the logo centred at $TileSize:
+# the tile with the mark inside it, or with -NoTile the mark alone at that size.
+function New-MarkBitmap([int] $Width, [int] $Height, [int] $TileSize, [switch] $NoTile) {
     if ($TileSize -gt $Width -or $TileSize -gt $Height) {
-        throw "A $TileSize px tile does not fit a $Width x $Height asset."
+        throw "A $TileSize px logo does not fit a $Width x $Height asset."
     }
-    $MarkSize = $TileSize * $markInTile
+    $MarkSize = if ($NoTile) { $TileSize } else { $TileSize * $markInTile }
 
     $large = [System.Drawing.Bitmap]::new(
         $Width * $supersample,
@@ -178,7 +180,9 @@ function New-MarkBitmap([int] $Width, [int] $Height, [int] $TileSize) {
         $graphics.PixelOffsetMode = [System.Drawing.Drawing2D.PixelOffsetMode]::HighQuality
         $tileLeft = ($Width - $TileSize) / 2.0
         $tileTop = ($Height - $TileSize) / 2.0
-        Draw-Tile $graphics ($tileLeft * $supersample) ($tileTop * $supersample) ($TileSize * $supersample)
+        if (-not $NoTile) {
+            Draw-Tile $graphics ($tileLeft * $supersample) ($tileTop * $supersample) ($TileSize * $supersample)
+        }
         $left = ($Width - $MarkSize) / 2.0
         $top = ($Height - $MarkSize) / 2.0
         Draw-Mark $graphics $left $top $MarkSize $supersample
@@ -230,10 +234,12 @@ function New-HaloAsset {
         [int] $Height,
 
         [Parameter(Mandatory)]
-        [int] $TileSize
+        [int] $TileSize,
+
+        [switch] $NoTile
     )
 
-    $bitmap = New-MarkBitmap $Width $Height $TileSize
+    $bitmap = New-MarkBitmap $Width $Height $TileSize -NoTile:$NoTile
     try {
         $bitmap.Save((Join-Path $assetsDirectory $Name), [System.Drawing.Imaging.ImageFormat]::Png)
     }
@@ -256,7 +262,7 @@ function New-HaloIcon {
     $sorted = @($Sizes | Sort-Object)
     $frames = [System.Collections.Generic.List[byte[]]]::new()
     foreach ($size in $sorted) {
-        $bitmap = New-MarkBitmap $size $size $size
+        $bitmap = New-MarkBitmap $size $size $size -NoTile
         $stream = [System.IO.MemoryStream]::new()
         try {
             $bitmap.Save($stream, [System.Drawing.Imaging.ImageFormat]::Png)
@@ -304,13 +310,13 @@ function New-HaloIcon {
 # The logo on its own, for the README.
 New-HaloAsset -Name 'halo-mark.png' -Width 260 -Height 260 -TileSize 260
 
-New-HaloAsset -Name 'LockScreenLogo.scale-200.png' -Width 48 -Height 48 -TileSize 38
-New-HaloAsset -Name 'StoreLogo.png' -Width 50 -Height 50 -TileSize 40
-New-HaloAsset -Name 'Square44x44Logo.targetsize-24_altform-unplated.png' -Width 24 -Height 24 -TileSize 20
-New-HaloAsset -Name 'Square44x44Logo.scale-200.png' -Width 88 -Height 88 -TileSize 68
-New-HaloAsset -Name 'Square150x150Logo.scale-200.png' -Width 300 -Height 300 -TileSize 220
-New-HaloAsset -Name 'Wide310x150Logo.scale-200.png' -Width 620 -Height 300 -TileSize 220
-New-HaloAsset -Name 'SplashScreen.scale-200.png' -Width 1240 -Height 600 -TileSize 240
+New-HaloAsset -Name 'LockScreenLogo.scale-200.png' -Width 48 -Height 48 -TileSize 38 -NoTile
+New-HaloAsset -Name 'StoreLogo.png' -Width 50 -Height 50 -TileSize 40 -NoTile
+New-HaloAsset -Name 'Square44x44Logo.targetsize-24_altform-unplated.png' -Width 24 -Height 24 -TileSize 20 -NoTile
+New-HaloAsset -Name 'Square44x44Logo.scale-200.png' -Width 88 -Height 88 -TileSize 68 -NoTile
+New-HaloAsset -Name 'Square150x150Logo.scale-200.png' -Width 300 -Height 300 -TileSize 220 -NoTile
+New-HaloAsset -Name 'Wide310x150Logo.scale-200.png' -Width 620 -Height 300 -TileSize 220 -NoTile
+New-HaloAsset -Name 'SplashScreen.scale-200.png' -Width 1240 -Height 600 -TileSize 240 -NoTile
 
 # Used for the executable's own icon, the installer, and the shortcuts it
 # creates. Explorer, the taskbar, and the Alt+Tab list each pick a different

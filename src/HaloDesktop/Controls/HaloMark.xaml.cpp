@@ -77,9 +77,16 @@ namespace winrt::HaloDesktop::implementation
         {
             return;
         }
-        MarkBox().Width(m_size);
-        MarkBox().Height(m_size);
-        auto const weight = ::HaloDesktop::Controls::HaloMarkWeightFor(m_size);
+        // The tile fills Size; the mark sits on it at 80%, with corners at 22.3% of
+        // the side, as in the app icon.
+        auto const markSize = m_size * 0.8;
+        Tile().Width(m_size);
+        Tile().Height(m_size);
+        auto const corner = m_size * 0.223;
+        TileFill().CornerRadius(winrt::Microsoft::UI::Xaml::CornerRadius{ corner, corner, corner, corner });
+        MarkBox().Width(markSize);
+        MarkBox().Height(markSize);
+        auto const weight = ::HaloDesktop::Controls::HaloMarkWeightFor(markSize);
         if (m_weightApplied && weight == m_weight)
         {
             return;

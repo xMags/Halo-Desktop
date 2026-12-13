@@ -6,8 +6,9 @@
 
 namespace winrt::HaloDesktop::implementation
 {
-    // The Halo mark drawn from HaloMarkGeometry. Size picks the ring weight: a mark at
-    // or below 24 pixels gets the heavier ring and the narrower clearance.
+    // Halo Ember's logo: a tile of Size, with the mark drawn from HaloMarkGeometry at
+    // 80% of it. A mark at or below 24 pixels gets the heavier ring and the narrower
+    // clearance.
     struct HaloMark : HaloMarkT<HaloMark>
     {
         HaloMark() = default;
