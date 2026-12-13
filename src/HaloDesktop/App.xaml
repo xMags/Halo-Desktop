@@ -15,6 +15,22 @@
                 <ResourceDictionary Source="Styles/Downloads.xaml" />
                 <ResourceDictionary Source="Styles/SignIn.xaml" />
             </ResourceDictionary.MergedDictionaries>
+
+            <!--
+                The stock controls (switches, sliders, check boxes, radio buttons,
+                progress) take their colour from the Windows accent, which would
+                otherwise be whatever the user picked for Windows. Halo Ember's
+                ember ramp instead: the dark theme fills with Light2 (#FF6A3D, the
+                app's dark accent) and the light theme with Dark1 (#C2410C, its
+                light accent), matching HaloAccentColor in Styles/Tokens.xaml.
+            -->
+            <Color x:Key="SystemAccentColorDark3">#FF6E1B08</Color>
+            <Color x:Key="SystemAccentColorDark2">#FF962C0C</Color>
+            <Color x:Key="SystemAccentColorDark1">#FFC2410C</Color>
+            <Color x:Key="SystemAccentColor">#FFE3562E</Color>
+            <Color x:Key="SystemAccentColorLight1">#FFF46036</Color>
+            <Color x:Key="SystemAccentColorLight2">#FFFF6A3D</Color>
+            <Color x:Key="SystemAccentColorLight3">#FFFF9A73</Color>
         </ResourceDictionary>
     </Application.Resources>
 </Application>

@@ -30,9 +30,9 @@
   <SolidColorBrush x:Key="HaloSignInDetailsBrush" Color="#4D000000" />
   <SolidColorBrush x:Key="HaloSignInBarTrackBrush" Color="#1AFFFFFF" />
   <SolidColorBrush x:Key="HaloSignInSpinnerTrackBrush" Color="#2EFFFFFF" />
-  <!-- The poster chips: rgba(0,0,0,.7) with #7fdcff and #f4d27a ink. -->
+  <!-- The poster chips: rgba(0,0,0,.7) with #ff9a73 and #f4d27a ink. -->
   <SolidColorBrush x:Key="HaloSignInPosterChipBrush" Color="#B3000000" />
-  <SolidColorBrush x:Key="HaloSignInOfflineInkBrush" Color="#FF7FDCFF" />
+  <SolidColorBrush x:Key="HaloSignInOfflineInkBrush" Color="#FFFF9A73" />
   <SolidColorBrush x:Key="HaloSignInGoldInkBrush" Color="#FFF4D27A" />
   <SolidColorBrush x:Key="HaloSignInPosterGroundBrush" Color="#FF1A1C22" />
   <SolidColorBrush x:Key="HaloSignInPosterRingBrush" Color="#1AFFFFFF" />
@@ -98,20 +98,20 @@
   <!-- `inset 0 1px 0 rgba(255,255,255,.09)`: the glass's top edge. -->
   <SolidColorBrush x:Key="HaloSignInCardEdgeBrush" Color="#17FFFFFF" />
 
-  <!-- `.si-btn-primary`: #6fd2ff to #3db6f5 with #00131d ink. -->
+  <!-- The primary button: #ff8552 to #ff6a3d with #1a0800 ink. -->
   <LinearGradientBrush x:Key="HaloSignInPrimaryBrush" StartPoint="0.5,0" EndPoint="0.5,1">
-    <GradientStop Offset="0" Color="#FF6FD2FF" />
-    <GradientStop Offset="1" Color="#FF3DB6F5" />
+    <GradientStop Offset="0" Color="#FFFF8552" />
+    <GradientStop Offset="1" Color="#FFFF6A3D" />
   </LinearGradientBrush>
-  <SolidColorBrush x:Key="HaloSignInPrimaryInkBrush" Color="#FF00131D" />
+  <SolidColorBrush x:Key="HaloSignInPrimaryInkBrush" Color="#FF1A0800" />
   <!-- `filter: brightness(1.06)` on hover, as a faint white wash. -->
   <SolidColorBrush x:Key="HaloSignInPrimaryHoverBrush" Color="#10FFFFFF" />
   <SolidColorBrush x:Key="HaloSignInPrimaryEdgeBrush" Color="#73FFFFFF" />
 
-  <!-- `.si-avatar`: linear-gradient(140deg, #6fd2ff, #2b6fd6). -->
+  <!-- The avatar: a 140-degree gradient from #ffb347 to #e5484d. -->
   <LinearGradientBrush x:Key="HaloSignInAvatarBrush" StartPoint="0.18,0" EndPoint="0.82,1">
-    <GradientStop Offset="0" Color="#FF6FD2FF" />
-    <GradientStop Offset="1" Color="#FF2B6FD6" />
+    <GradientStop Offset="0" Color="#FFFFB347" />
+    <GradientStop Offset="1" Color="#FFE5484D" />
   </LinearGradientBrush>
 
   <!-- `.si-meta`: mono 500 11px, letter-spacing .14em, ink3. -->
